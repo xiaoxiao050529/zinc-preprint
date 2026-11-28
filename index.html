@@ -56,8 +56,8 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.18; letter-spacing: -
 .status { padding: clamp(1.1rem, 2.25vw, 1.8rem); border-radius: .85rem; background: var(--dark); color: #f5f7ff; scroll-margin-top: 1.25rem; }
 .status-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin-bottom: .75rem; }
 .status .eyebrow { margin: 0; color: #c0cbf5; text-transform: none; letter-spacing: .035em; }
-.status-tag { display: inline-flex; align-items: center; gap: .38rem; padding: .15rem .55rem; border-radius: 10rem; background: #55432f; color: #ffe6b8; font-size: .875rem; }
-.status-tag span { width: .45rem; height: .45rem; border-radius: 50%; background: #f5bc6d; }
+.status-tag { display: inline-flex; align-items: center; gap: .38rem; padding: .15rem .55rem; border-radius: 10rem; background: #254d43; color: #ddf7e9; font-size: .875rem; }
+.status-tag span { width: .45rem; height: .45rem; border-radius: 50%; background: #9ce1bc; }
 .status h2 { color: #fff; }
 .metadata { margin: 1.2rem 0 .9rem; }
 .metadata > div { padding: .8rem 0; border-top: 1px solid var(--dark-line); }
@@ -65,6 +65,7 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.18; letter-spacing: -
 .metadata dt { color: #c5d0ee; font-size: .875rem; }
 .metadata dd { margin: .15rem 0 0; font-weight: 650; }
 .metadata code { overflow-wrap: anywhere; color: #fff; font: 600 .9rem/1.45 ui-monospace, "SFMono-Regular", Consolas, monospace; }
+.metadata dd a { color: #f5f7ff; overflow-wrap: anywhere; text-underline-offset: .2em; }
 .status-note { margin: 0; color: #c5d0ee; font-size: .875rem; }
 .content-grid { padding-block: 3.2rem; }
 .manuscript, .supporting { scroll-margin-top: 1.25rem; }
@@ -110,6 +111,7 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.18; letter-spacing: -
       <a class="brand" href="/"><span class="monogram" aria-hidden="true">Zn</span><span>Qingchuan Xu <span class="brand-divider">/</span> Research</span></a>
       <nav aria-label="Sections">
         <a href="/">Home</a>
+        <a href="/publications.html">Publications</a>
         <a href="#manuscript">Manuscript</a>
         <a href="#supporting">Supporting information</a>
         <a href="#status">Submission</a>
@@ -133,14 +135,15 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.18; letter-spacing: -
       <aside id="status" class="status" aria-labelledby="status-title">
         <div class="status-head">
           <p class="eyebrow">bioRxiv</p>
-          <div class="status-tag"><span aria-hidden="true"></span> Screening pending</div>
+          <div class="status-tag"><span aria-hidden="true"></span> Posted on bioRxiv</div>
         </div>
-        <h2 id="status-title">Submission status</h2>
+        <h2 id="status-title">Preprint status</h2>
         <dl class="metadata">
           <div><dt>Submitted</dt><dd><time datetime="2026-11-26">November 26, 2026</time></dd></div>
-          <div><dt>Public DOI</dt><dd>Pending confirmation</dd></div>
+          <div><dt>Posted</dt><dd><time datetime="2026-11-27">November 27, 2026</time></dd></div>
+          <div><dt>DOI</dt><dd><a href="https://doi.org/10.64898/2026.11.25.769289">10.64898/2026.11.25.769289</a></dd></div>
         </dl>
-        <p class="status-note">Status checked <time datetime="2026-11-27">November 27, 2026</time>. Public posting has not been confirmed.</p>
+        <p class="status-note">Available as a bioRxiv preprint.</p>
       </aside>
     </div>
 
@@ -150,7 +153,7 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.18; letter-spacing: -
         <p>Advances in artificial metalloenzyme design have expanded the range of reactions accessible to enzymes, yet the diversity of available scaffolds remains limited. Experimental activity data for individual non-native reactions are scarce, making it difficult to establish how the environment around a metal center shapes catalysis across scaffolds.</p>
         <p>Using phenylsilane-driven asymmetric reduction of acetophenone as a model reaction, we developed a workflow that combines structure-guided mining, experimental activity assays, and small-sample machine learning. We used the Zn–His₃ coordination motif to mine experimental Protein Data Bank structures and AlphaFold predictions and grouped 2,660 candidate sequences into 200 structural clusters. Of 25 samples assayed, eight met the 10% apparent-yield threshold, including the positive enzymatic control.</p>
         <p>To evaluate small-sample learning, we assembled literature-derived training sets that differed in scaffold diversity. Training on the larger, more diverse dataset substantially improved recall on the experimental test set. Feature ablation identified contributions from pocket and tunnel geometry, hydrophobicity and solvent exposure, and local packing and metal coordination. These results provide a basis for discovering natural enzyme scaffolds with non-native activities from structural data.</p>
-        <p class="document-note">The PDF is an author manuscript copy. The bioRxiv posting and its public DOI will be linked here once confirmed.</p>
+        <p class="document-note">The PDF on this page is the author manuscript. The DOI links to the bioRxiv record.</p>
       </article>
 
       <section class="timeline" aria-labelledby="timeline-title">
@@ -161,10 +164,10 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.18; letter-spacing: -
             <strong>Submission received</strong>
             <p>bioRxiv acknowledged receipt of the submission.</p>
           </li>
-          <li class="upcoming">
-            <span class="timeline-date">Pending</span>
-            <strong>Public posting and DOI</strong>
-            <p>Publication date and DOI will be added when a public record is available.</p>
+          <li>
+            <time datetime="2026-11-27">Nov 27, 2026</time>
+            <strong>Posted on bioRxiv</strong>
+            <p><a class="text-link" href="https://doi.org/10.64898/2026.11.25.769289">DOI 10.64898/2026.11.25.769289</a></p>
           </li>
         </ol>
         <a class="text-link" href="https://connect.biorxiv.org/news/2025/11/18/preprint_dois" target="_blank" rel="noopener">How bioRxiv assigns DOIs</a>
