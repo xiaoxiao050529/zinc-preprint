@@ -1,0 +1,26 @@
+﻿Protein,PDB entity,UniProt,Protein name,EC,PDB deposited EC,UniProt EC,RCSB PDB,UniProtKB,Entity record
+9LIN,9LIN_1,,"dGCA1 (L83A), positive control",,,,https://www.rcsb.org/structure/9LIN,,https://data.rcsb.org/rest/v1/core/polymer_entity/9LIN/1
+1M65,1M65_1,P75914,Probable phosphatase YcdX,3.1.3.-,,3.1.3.-,https://www.rcsb.org/structure/1M65,https://www.uniprot.org/uniprotkb/P75914/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/1M65/1
+1KOP,1KOP_1,Q50940,Carbonic anhydrase,4.2.1.1,4.2.1.1,4.2.1.1,https://www.rcsb.org/structure/1KOP,https://www.uniprot.org/uniprotkb/Q50940/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/1KOP/1
+Q04RQ6,,Q04RQ6,Hydroxyacylglutathione hydrolase,3.1.2.6,,3.1.2.6,,https://www.uniprot.org/uniprotkb/Q04RQ6/entry,
+1JDI,1JDI_1,P08203,L-Ribulose-5-phosphate 4-epimerase AraD,5.1.3.4,5.1.3.4,5.1.3.4,https://www.rcsb.org/structure/1JDI,https://www.uniprot.org/uniprotkb/P08203/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/1JDI/1
+9DGH,9DGH_1,P32169,Rhamnulose-1-phosphate aldolase,4.1.2.19,4.1.2.19,4.1.2.19,https://www.rcsb.org/structure/9DGH,https://www.uniprot.org/uniprotkb/P32169/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/9DGH/1
+1PS6,1PS6_1,P19624,4-Hydroxythreonine-4-phosphate dehydrogenase,1.1.1.262,1.1.1.262,1.1.1.262,https://www.rcsb.org/structure/1PS6,https://www.uniprot.org/uniprotkb/P19624/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/1PS6/1
+Q49744,,Q49744,Putative ribonuclease Z,3.1.26.11,,3.1.26.11,,https://www.uniprot.org/uniprotkb/Q49744/entry,
+3LUO,3LUO_1,Q5SLE7,Peptidyl-prolyl cis-trans isomerase,5.2.1.8,5.2.1.8,5.2.1.8,https://www.rcsb.org/structure/3LUO,https://www.uniprot.org/uniprotkb/Q5SLE7/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/3LUO/1
+3FUA,3FUA_1,P0AB87,L-Fuculose-1-phosphate aldolase,4.1.2.17,4.1.2.17,4.1.2.17,https://www.rcsb.org/structure/3FUA,https://www.uniprot.org/uniprotkb/P0AB87/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/3FUA/1
+1QX0,1QX0_2,Q47673,TrwC,,,,https://www.rcsb.org/structure/1QX0,https://www.uniprot.org/uniprotkb/Q47673/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/1QX0/2
+4E5V,4E5V_1,A0ABW9S8I0,ThuA domain-containing protein,,,,https://www.rcsb.org/structure/4E5V,https://www.uniprot.org/uniprotkb/A0ABW9S8I0/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/4E5V/1
+2PEB,2PEB_1,B2J3V7,DOPA-dioxygenase-like protein,,,,https://www.rcsb.org/structure/2PEB,https://www.uniprot.org/uniprotkb/B2J3V7/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/2PEB/1
+2FQP,2FQP_1,Q7VWF8,Cupin type-2 domain-containing protein,,,,https://www.rcsb.org/structure/2FQP,https://www.uniprot.org/uniprotkb/Q7VWF8/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/2FQP/1
+1B57,1B57_1,P0AB71,Class II fructose-bisphosphate aldolase,4.1.2.13,4.1.2.13,4.1.2.13,https://www.rcsb.org/structure/1B57,https://www.uniprot.org/uniprotkb/P0AB71/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/1B57/1
+2P6Y,2P6Y_1,Q9KM02,PPC domain-containing protein,,,,https://www.rcsb.org/structure/2P6Y,https://www.uniprot.org/uniprotkb/Q9KM02/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/2P6Y/1
+Q21A54,,Q21A54,Phosphate propanoyltransferase,2.3.1.222,,2.3.1.222,,https://www.uniprot.org/uniprotkb/Q21A54/entry,
+6J4C,6J4C_1,A0ABQ3RSN6,Cupin superfamily protein,,,,https://www.rcsb.org/structure/6J4C,https://www.uniprot.org/uniprotkb/A0ABQ3RSN6/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/6J4C/1
+7Y7O,7Y7O_1,P67136,Endoribonuclease YbeY,3.1.-.-,3.1,3.1.-.-,https://www.rcsb.org/structure/7Y7O,https://www.uniprot.org/uniprotkb/P67136/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/7Y7O/1
+1TXL,1TXL_1,P76344,Metal-binding protein ZinT (YodA),,,,https://www.rcsb.org/structure/1TXL,https://www.uniprot.org/uniprotkb/P76344/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/1TXL/1
+6Z2D,6Z2D_1,B2UR60,O-glycan protease,,,,https://www.rcsb.org/structure/6Z2D,https://www.uniprot.org/uniprotkb/B2UR60/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/6Z2D/1
+Q9WYK8,,Q9WYK8,Phosphate propanoyltransferase,2.3.1.222,,2.3.1.222,,https://www.uniprot.org/uniprotkb/Q9WYK8/entry,
+3H3E,3H3E_1,Q9X207,Metallo-β-lactamase domain-containing protein,,,,https://www.rcsb.org/structure/3H3E,https://www.uniprot.org/uniprotkb/Q9X207/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/3H3E/1
+7U5Q,7U5Q_1,C0RLW1,GntR family transcriptional regulator,,,,https://www.rcsb.org/structure/7U5Q,https://www.uniprot.org/uniprotkb/C0RLW1/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/7U5Q/1
+1PQ4,1PQ4_1,P73085,Periplasmic zinc-binding protein of an ABC transporter,,,,https://www.rcsb.org/structure/1PQ4,https://www.uniprot.org/uniprotkb/P73085/entry,https://data.rcsb.org/rest/v1/core/polymer_entity/1PQ4/1

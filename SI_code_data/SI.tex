@@ -1,0 +1,1520 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{graphicx,booktabs,fontspec,amsmath,xcolor,hyperref}
+\IfFileExists{times.ttf}{\setmainfont{times.ttf}[BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf]\setsansfont{arial.ttf}[BoldFont=arialbd.ttf]\setmonofont{consola.ttf}}{\setmainfont{TeX Gyre Termes}\setsansfont{TeX Gyre Heros}\setmonofont{Latin Modern Mono}}
+\setlength{\textwidth}{415.25bp}\setlength{\textheight}{686bp}
+\setlength{\oddsidemargin}{18.02bp}\setlength{\topmargin}{4.8bp}
+\setlength{\headheight}{0pt}\setlength{\headsep}{0pt}\setlength{\topskip}{11bp}
+\setlength{\footskip}{15.5bp}
+\hypersetup{hidelinks,pdftitle={Supplementary Information}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\setlength{\heavyrulewidth}{1.55bp}\setlength{\lightrulewidth}{1.35bp}
+\setlength{\aboverulesep}{1.2bp}\setlength{\belowrulesep}{1.2bp}
+\pagenumbering{arabic}
+\makeatletter
+\def\ps@si{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\hfil\normalfont\fontsize{9bp}{11bp}\selectfont\hyperlink{home}{\thepage}\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{si}
+\newcommand{\bodyfont}{\fontsize{11.04bp}{23.25bp}\selectfont}
+\newcommand{\head}[1]{\par{\bfseries\fontsize{12bp}{23.25bp}\selectfont #1\par}\nobreak}
+\newcommand{\sub}[1]{\par\addvspace{4bp}{\bfseries\fontsize{11.04bp}{18bp}\selectfont #1\par}\nobreak}
+\newcommand{\sectionnameSI}[1]{\par{\bodyfont\bfseries #1\par}\nobreak}
+\newcommand{\bodytext}[1]{\par{\bodyfont\hspace*{19.8bp}#1\par}}
+\newcommand{\note}[1]{\par{\bodyfont #1\par}\nobreak\addvspace{7bp}}
+\newcommand{\tabtitle}[2]{\par\addvspace{6bp}{\bodyfont\bfseries Table #1. #2.\par}\nobreak\addvspace{1bp}}
+\newcommand{\legend}[3]{\par\nobreak\addvspace{6bp}{\bodyfont\textbf{Fig. #1. #2.} #3\par}}
+\newcommand{\tocrow}[3]{\noindent\hyperlink{#1}{\hbox to\linewidth{#2#3\kern2bp\cleaders\hbox to 2.8bp{\hss.\hss}\hfill\kern3bp\pageref*{pg#1}}}\par}
+\newcommand{\bibitemSI}[2]{\par{\fontsize{9.96bp}{14.2bp}\selectfont\interlinepenalty=10000\hangindent=36bp\hangafter=1\makebox[36bp][l]{#1}#2\par}}
+\raggedbottom\sloppy\hyphenpenalty=2000
+\newcommand{\ratioSI}[2]{\begingroup\fontsize{11bp}{13bp}\selectfont\begin{tabular}[c]{@{\hskip 5pt}c@{\hskip 5pt}}#1\\[-1pt]\hline #2\end{tabular}\endgroup}
+\newcommand{\caSI}[1]{\textit{C}\textsubscript{\textit{#1}}}
+\begin{document}\bodyfont\hypertarget{home}{}\pdfbookmark[0]{Table of Contents}{contents}
+\begingroup\setlength{\topskip}{16.58bp}
+{\centering\fontsize{15.96bp}{19bp}\selectfont Supplementary Information\par}
+\vspace{48.7bp}{\centering\fontsize{14.04bp}{18bp}\selectfont\bfseries Structure-guided discovery of zinc enzymes\\and prediction of acetophenone reduction activity\par}\vspace{11bp}
+{\fontsize{10.56bp}{15.5bp}\selectfont Qingchuan Xu, Yilei Han, Yinhuan Zhou, Zheng Liu, and Diannan Lu\textsuperscript{*}\par}
+{\centering\fontsize{9.96bp}{15.5bp}\selectfont *Corresponding author. Email: \href{mailto:ludiannan@tsinghua.edu.cn}{ludiannan@tsinghua.edu.cn}\par}
+\vspace{23.5bp}{\fontsize{12bp}{15bp}\selectfont\bfseries Table of Contents\par}\vspace{14bp}
+\fontsize{11.04bp}{23.25bp}\selectfont
+{\bfseries\tocrow{leaf1}{}{1. Structure-based enzyme mining}}
+\tocrow{leaf1}{\hskip11.04bp}{1.1 Screening of experimental structures and predicted models}
+\tocrow{leaf3}{\hskip11.04bp}{1.2 Selection of TestSet-1}
+\tocrow{leaf4}{\hskip11.04bp}{1.3 Enzyme classification by cluster and sequence}
+{\bfseries\tocrow{leaf11}{}{2. Experimental validation}}
+\tocrow{leaf11}{\hskip11.04bp}{2.1 Protein identities and amino acid sequences}
+\tocrow{leaf19}{\hskip11.04bp}{2.2 Protein electrophoresis and quantification}
+\tocrow{leaf26}{\hskip11.04bp}{2.3 Gas chromatography and calibration}
+\tocrow{leaf29}{\hskip11.04bp}{2.4 Apparent yield and enantiomeric excess}
+\tocrow{leaf33}{\hskip11.04bp}{2.5 Chromatograms by protein and preparation}
+\tocrow{leaf48}{\hskip11.04bp}{2.6 Native reactions and ketone reduction}
+{\bfseries\tocrow{leaf51}{}{3. Model training}}
+\tocrow{leaf51}{\hskip11.04bp}{3.1 Training datasets and activity labels}
+\tocrow{leaf55}{\hskip11.04bp}{3.2 Structural descriptors}
+\tocrow{leaf60}{\hskip11.04bp}{3.3 Classifier selection}
+{\bfseries\tocrow{leaf61}{}{4. Model performance and feature analysis}}
+\tocrow{leaf61}{\hskip11.04bp}{4.1 Classification performance and threshold choice}
+\tocrow{leaf63}{\hskip11.04bp}{4.2 Feature contributions and associations with activity}
+{\bfseries\tocrow{leaf65}{}{References}}
+{\bfseries\tocrow{leaf66}{}{Supplementary files}}
+\endgroup
+\clearpage\hypertarget{leaf1}{}\label{pgleaf1}
+\hypertarget{criteria}{}
+\pdfbookmark[0]{1. Structure-based enzyme mining}{bcriteria}
+\head{1. Structure-based enzyme mining}
+\pdfbookmark[1]{1.1 Screening of experimental structures and predicted models}{seccriteria}
+\sectionnameSI{1.1 Screening of experimental structures and predicted models}
+\bodytext{Each record was counted once, at the first failed check or at retention (\textit{R}). Both screens used the same chain length limit (L). The PDB screen used deposited metal coordinates, whereas the AlphaFold screen used geometry and local confidence.}
+\pdfbookmark[2]{Table S1. Screening criteria for the candidate library}{navTable1}
+\tabtitle{S1}{Screening criteria for the candidate library}
+\note{The PDB worksheet in \href{run:Library.xlsx}{\underline{Library.xlsx}} lists all 1,263 entries that passed the initial geometry screen. Of these, 1,125 passed all checks and represented 603 distinct sequences.}
+\sub{A. Protein Data Bank\textsuperscript{1}}
+\par\addvspace{5bp}{\fontsize{9.96}{11.96}\selectfont\renewcommand{\arraystretch}{1.44}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llp{209pt}rr@{}}\toprule
+\textbf{Code} & \textbf{Review} & \textbf{Outcome definition} & \textbf{Excluded} & \textbf{Remaining}\\\midrule
+S & Source & \raggedright Bacterial entries with deposited zinc. & — & 7,812\\
+G & Initial geometry & \raggedright At least three distinct histidines within 3.2 Å of a single zinc ion. & 6,549 & 1,263\\
+M & Metal identity & \raggedright Exclude sites with a competing metal within 5 Å of the candidate site. & 21 & 1,242\\
+A & Assembly & \raggedright At least one biological assembly must contain a zinc ion coordinated by three distinct histidines from bacterial chains. Count only atoms with positive occupancy. Exclude annotated tags and runs of five or more histidines overlapping the first or last 30 residues. Accept Zn–N distances of 1.8–2.6 Å. Distances above 2.6 Å and up to 2.8 Å require a deposited metal contact agreeing within 0.08 Å. & 60 & 1,182\\
+L & Chain length & \raggedright At least one site must still qualify when each donor chain is limited to 550 residues. & 57 & 1,125\\
+R & Retained & \raggedright Structures entering sequence deduplication. & — & 1,125\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf2}{}\label{pgleaf2}
+\tabtitle{S1 \textit{(continued)}}{Screening criteria for the candidate library}
+\sub{B. UniProt and AlphaFold\textsuperscript{2, 3}}
+\note{\href{run:Library.xlsx}{\underline{Library.xlsx}} lists the 2,635 UniProtKB entries with AlphaFold models that met all criteria.}
+\par\addvspace{5bp}{\fontsize{9.96}{11.96}\selectfont\renewcommand{\arraystretch}{1.44}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llp{209pt}rr@{}}\toprule
+\textbf{Code} & \textbf{Review} & \textbf{Outcome definition} & \textbf{Excluded} & \textbf{Remaining}\\\midrule
+S & Source & \raggedright Reviewed bacterial UniProt entries with the Zinc keyword (KW-0862). & — & 19,801\\
+V & Availability & \raggedright A linked AlphaFold model was available. & 41 & 19,760\\
+G & Initial geometry & \raggedright Three histidines in one chain had all three imidazole ring centroids within 8.0 Å of one another. & 13,395 & 6,365\\
+L & Chain length & \raggedright The chain contained at most 550 residues. & 1,419 & 4,946\\
+D & Distance & \raggedright The three pairwise distances between ring centroids were each at most 6.0 Å. & 2,085 & 2,861\\
+Q & Confidence & \raggedright At least one qualifying triplet had pLDDT ≥90 at each histidine. & 226 & 2,635\\
+R & Retained & \raggedright Models entering sequence deduplication. & — & 2,635\\
+\bottomrule\end{tabular*}\par}
+\bigskip
+\sub{C. Combined library after sequence deduplication}
+\note{We counted identical amino acid sequences once. When both sources contained the same sequence, the PDB structure represented it in the library. The two sets shared 26 sequences.}
+\par\addvspace{5bp}{\fontsize{9.96}{11.96}\selectfont\renewcommand{\arraystretch}{1.4}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}\toprule
+\textbf{Source} & \textbf{Records passing} & \textbf{Distinct sequences} & \textbf{Added to library}\\\midrule
+PDB & 1,125 & 603 & 603\\
+UniProtKB / AlphaFold & 2,635 & 2,083 & 2,057\\
+Combined & 3,760 & 2,660 & 2,660\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf3}{}\label{pgleaf3}
+\hypertarget{map}{}
+\pdfbookmark[1]{1.2 Selection of TestSet-1}{secmap}
+\sectionnameSI{1.2 Selection of TestSet-1}
+\medskip
+{\centering\includegraphics[width=416.7pt,height=315pt,keepaspectratio]{fig/Panels_BC.pdf}\par}
+\pdfbookmark[2]{Fig. S1. Structural clusters and experimental validation of TestSet-1}{navFigure1}
+\legend{S1}{Structural clusters and experimental validation of TestSet-1}{(A) Each tile represents one of 138 structural clusters\textsuperscript{4} and is scaled to its sequence count, as in main Fig. 2B. (B) We randomly selected 24 candidates from cluster representatives across EC categories. On the map, 19 clusters contain one tested candidate each, one contains two and one contains three. Experimental assays identified seven active (green) and 17 inactive (red) candidates. Grey dots indicate the other 2,636 sequences. The positive control 9LIN lies outside the library. All 25 TestSet-1 labels were withheld during model development. The insets show the training sets.}
+\medskip
+\clearpage\hypertarget{leaf4}{}\label{pgleaf4}
+\hypertarget{classes}{}
+\pdfbookmark[1]{1.3 Enzyme classification by cluster and sequence}{secclasses}
+\sectionnameSI{1.3 Enzyme classification by cluster and sequence}
+\pdfbookmark[2]{Table S2. EC classification of the 2,660 library sequences}{navTable2}
+\tabtitle{S2}{EC classification of the 2,660 library sequences}
+\note{Both columns report percentages of the 2,660 sequences. In the cluster count, each sequence takes the EC category of its tile in Fig. S1A (main Fig. 2B). In the sequence count, it retains its own annotation. Mixed indicates a cluster with heterogeneous annotations or a protein with more than one EC class, respectively.}
+\par\addvspace{5bp}{\fontsize{11.04}{13.04}\selectfont\renewcommand{\arraystretch}{1.76}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}\toprule
+\textbf{EC category} & \textbf{Clusters} & \textbf{By cluster, n (\%)} & \textbf{By sequence, n (\%)}\\\midrule
+1   Oxidoreductases & 6 & 58 (2.18) & 65 (2.44)\\
+2   Transferases & 9 & 34 (1.28) & 35 (1.32)\\
+3   Hydrolases & 31 & 1,446 (54.36) & 1,699 (63.87)\\
+4   Lyases & 9 & 229 (8.61) & 391 (14.70)\\
+5   Isomerases & 3 & 66 (2.48) & 97 (3.65)\\
+6   Ligases & 2 & 16 (0.60) & 16 (0.60)\\
+7   Translocases & 1 & 3 (0.11) & 3 (0.11)\\
+Mixed & 20 & 528 (19.85) & 1 (0.04)\\
+No EC annotation & 57 & 280 (10.53) & 353 (13.27)\\
+Total & 138 & 2,660 (100.00) & 2,660 (100.00)\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf5}{}\label{pgleaf5}
+\hypertarget{cluster}{}
+\pdfbookmark[2]{Table S3. EC annotations by cluster (138 clusters)}{navTable3}
+\tabtitle{S3}{EC annotations by cluster (138 clusters)}
+\note{Clusters are ranked by size, with ties ordered by original identifier. Each row gives the frequency of an EC annotation or combination within that cluster. Library percentages use all 2,660 sequences.}
+\par\addvspace{5bp}{\fontsize{9.6}{11.6}\selectfont\renewcommand{\arraystretch}{1.09}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrllrr@{}}\toprule
+\textbf{Cluster} & \textbf{Size} & \textbf{\% of library} & \textbf{Category} & \textbf{EC annotation} & \textbf{Sequences} & \textbf{\% of cluster}\\\midrule
+001 & 398 & 14.96 & EC 3 & 3.1.-.- & 398 & 100.00\\
+\addlinespace[0.35pt]
+002 & 235 & 8.83 & EC 3 & 3.5.2.7 & 217 & 92.34\\
+ &  &  &  & 3.5.4.42 & 4 & 1.70\\
+ &  &  &  & 3.5.4.28, 3.5.4.31 & 4 & 1.70\\
+ &  &  &  & 3.5.4.3 & 2 & 0.85\\
+ &  &  &  & No EC & 2 & 0.85\\
+ &  &  &  & 3.8.1.8 & 2 & 0.85\\
+ &  &  &  & 3.5.4.1 & 1 & 0.43\\
+ &  &  &  & 3.5.4.3, 3.5.4.43 & 1 & 0.43\\
+ &  &  &  & 3.5.2.- & 1 & 0.43\\
+ &  &  &  & 3.5.4.43 & 1 & 0.43\\
+\addlinespace[0.35pt]
+003 & 222 & 8.35 & EC 3 & 3.1.2.6 & 220 & 99.10\\
+ &  &  &  & 3.-.-.- & 2 & 0.90\\
+\addlinespace[0.35pt]
+004 & 209 & 7.86 & EC 3 & 3.1.26.11 & 175 & 83.73\\
+ &  &  &  & 3.1.-.- & 21 & 10.05\\
+ &  &  &  & No EC & 8 & 3.83\\
+ &  &  &  & 3.5.2.6 & 3 & 1.44\\
+ &  &  &  & 3.-.-.- & 1 & 0.48\\
+ &  &  &  & 3.1.11.- & 1 & 0.48\\
+\addlinespace[0.35pt]
+005 & 183 & 6.88 & Mixed & 4.2.1.109 & 72 & 39.34\\
+ &  &  &  & 4.1.2.19 & 53 & 28.96\\
+ &  &  &  & 5.1.3.4 & 31 & 16.94\\
+ &  &  &  & 4.1.2.17 & 19 & 10.38\\
+ &  &  &  & 4.1.1.104 & 4 & 2.19\\
+ &  &  &  & No EC & 3 & 1.64\\
+ &  &  &  & 4.1.1.104, 4.1.2.17 & 1 & 0.55\\
+\addlinespace[0.35pt]
+006 & 165 & 6.20 & Mixed & 3.5.4.4 & 98 & 59.39\\
+ &  &  &  & 3.5.4.2 & 57 & 34.55\\
+ &  &  &  & 3.5.4.- & 4 & 2.42\\
+ &  &  &  & 3.5.4.40 & 3 & 1.82\\
+ &  &  &  & 3.5.4.2, 3.5.4.4 & 2 & 1.21\\
+ &  &  &  & 3.5.4.46 & 1 & 0.61\\
+\addlinespace[0.35pt]
+007 & 162 & 6.09 & EC 4 & 4.2.3.4 & 162 & 100.00\\
+\addlinespace[0.35pt]
+008 & 160 & 6.01 & EC 3 & 3.5.2.6 & 152 & 95.00\\
+ &  &  &  & 3.1.26.-, 3.5.2.6 & 7 & 4.38\\
+ &  &  &  & No EC & 1 & 0.62\\
+\addlinespace[0.35pt]
+009 & 63 & 2.37 & EC 5 & 5.3.1.17 & 63 & 100.00\\
+\addlinespace[0.35pt]
+010 & 60 & 2.26 & EC 3 & 3.5.1.103 & 56 & 93.33\\
+ &  &  &  & 3.5.1.- & 3 & 5.00\\
+ &  &  &  & 3.5.1.112, 3.5.1.113 & 1 & 1.67\\
+\addlinespace[0.35pt]
+011 & 56 & 2.11 & EC 3 & 3.1.3.- & 56 & 100.00\\
+\addlinespace[0.35pt]
+012 & 56 & 2.11 & No EC & No EC & 56 & 100.00\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf6}{}\label{pgleaf6}
+\tabtitle{S3 \textit{(continued)}}{EC annotations by cluster (138 clusters)}
+\par\addvspace{5bp}{\fontsize{9.6}{11.6}\selectfont\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrllrr@{}}\toprule
+\textbf{Cluster} & \textbf{Size} & \textbf{\% of library} & \textbf{Category} & \textbf{EC annotation} & \textbf{Sequences} & \textbf{\% of cluster}\\\midrule
+013 & 54 & 2.03 & Mixed & 3.5.4.28, 3.5.4.31 & 39 & 72.22\\
+ &  &  &  & No EC & 4 & 7.41\\
+ &  &  &  & 3.5.4.40 & 2 & 3.70\\
+ &  &  &  & 3.5.4.42 & 2 & 3.70\\
+ &  &  &  & 3.5.3.13 & 1 & 1.85\\
+ &  &  &  & 3.8.1.8 & 1 & 1.85\\
+ &  &  &  & 3.5.4.4 & 1 & 1.85\\
+ &  &  &  & 3.5.4.11 & 1 & 1.85\\
+ &  &  &  & 3.-.-.- & 1 & 1.85\\
+ &  &  &  & 3.5.4.32 & 1 & 1.85\\
+ &  &  &  & 3.5.4.3 & 1 & 1.85\\
+\addlinespace[0.35pt]
+014 & 51 & 1.92 & No EC & No EC & 51 & 100.00\\
+\addlinespace[0.35pt]
+015 & 45 & 1.69 & EC 1 & 1.15.1.1 & 41 & 91.11\\
+ &  &  &  & No EC & 4 & 8.89\\
+\addlinespace[0.35pt]
+016 & 31 & 1.17 & EC 3 & 3.4.24.40 & 28 & 90.32\\
+ &  &  &  & 3.4.24.- & 2 & 6.45\\
+ &  &  &  & No EC & 1 & 3.23\\
+\addlinespace[0.35pt]
+017 & 28 & 1.05 & No EC & No EC & 28 & 100.00\\
+\addlinespace[0.35pt]
+018 & 27 & 1.01 & Mixed & 3.5.2.6 & 16 & 59.26\\
+ &  &  &  & No EC & 11 & 40.74\\
+\addlinespace[0.35pt]
+019 & 24 & 0.90 & EC 2 & 2.3.1.222 & 24 & 100.00\\
+\addlinespace[0.35pt]
+020 & 24 & 0.90 & No EC & No EC & 24 & 100.00\\
+\addlinespace[0.35pt]
+021 & 22 & 0.83 & No EC & No EC & 22 & 100.00\\
+\addlinespace[0.35pt]
+022 & 19 & 0.71 & EC 4 & 4.1.2.50 & 17 & 89.47\\
+ &  &  &  & 4.2.3.12 & 1 & 5.26\\
+ &  &  &  & 4.1.2.50, 4.2.3.12 & 1 & 5.26\\
+\addlinespace[0.35pt]
+023 & 19 & 0.71 & EC 3 & 3.1.1.81 & 15 & 78.95\\
+ &  &  &  & 3.1.1.27 & 2 & 10.53\\
+ &  &  &  & No EC & 1 & 5.26\\
+ &  &  &  & 3.-.-.- & 1 & 5.26\\
+\addlinespace[0.35pt]
+024 & 17 & 0.64 & EC 3 & 3.-.-.- & 17 & 100.00\\
+\addlinespace[0.35pt]
+025 & 17 & 0.64 & EC 4 & 4.1.2.13 & 12 & 70.59\\
+ &  &  &  & 4.1.2.40 & 2 & 11.76\\
+ &  &  &  & 4.1.2.- & 1 & 5.88\\
+ &  &  &  & No EC & 1 & 5.88\\
+ &  &  &  & 4.1.2.29 & 1 & 5.88\\
+\addlinespace[0.35pt]
+026 & 16 & 0.60 & EC 4 & 4.2.1.1 & 16 & 100.00\\
+\addlinespace[0.35pt]
+027 & 15 & 0.56 & EC 6 & 6.1.1.16 & 15 & 100.00\\
+\addlinespace[0.35pt]
+028 & 15 & 0.56 & Mixed & 4.1.1.45 & 8 & 53.33\\
+ &  &  &  & 4.2.1.83 & 5 & 33.33\\
+ &  &  &  & No EC & 2 & 13.33\\
+\addlinespace[0.35pt]
+029 & 13 & 0.49 & Mixed & 3.-.-.- & 8 & 61.54\\
+ &  &  &  & 3.1.2.6 & 3 & 23.08\\
+ &  &  &  & No EC & 2 & 15.38\\
+\addlinespace[0.35pt]
+030 & 13 & 0.49 & No EC & No EC & 13 & 100.00\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf7}{}\label{pgleaf7}
+\tabtitle{S3 \textit{(continued)}}{EC annotations by cluster (138 clusters)}
+\par\addvspace{5bp}{\fontsize{9.6}{11.6}\selectfont\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrllrr@{}}\toprule
+\textbf{Cluster} & \textbf{Size} & \textbf{\% of library} & \textbf{Category} & \textbf{EC annotation} & \textbf{Sequences} & \textbf{\% of cluster}\\\midrule
+031 & 11 & 0.41 & Mixed & 3.1.-.- & 9 & 81.82\\
+ &  &  &  & 3.1.21.1 & 2 & 18.18\\
+\addlinespace[0.35pt]
+032 & 9 & 0.34 & Mixed & No EC & 8 & 88.89\\
+ &  &  &  & 4.2.1.1 & 1 & 11.11\\
+\addlinespace[0.35pt]
+033 & 9 & 0.34 & Mixed & No EC & 7 & 77.78\\
+ &  &  &  & 3.1.8.1 & 1 & 11.11\\
+ &  &  &  & 3.1.1.- & 1 & 11.11\\
+\addlinespace[0.35pt]
+034 & 8 & 0.30 & No EC & No EC & 8 & 100.00\\
+\addlinespace[0.35pt]
+035 & 7 & 0.26 & No EC & No EC & 7 & 100.00\\
+\addlinespace[0.35pt]
+036 & 7 & 0.26 & Mixed & 1.1.1.2 & 2 & 28.57\\
+ &  &  &  & 1.1.1.77 & 2 & 28.57\\
+ &  &  &  & 1.1.1.- & 1 & 14.29\\
+ &  &  &  & 1.1.1.1 & 1 & 14.29\\
+ &  &  &  & 1.1.1.244 & 1 & 14.29\\
+\addlinespace[0.35pt]
+037 & 7 & 0.26 & EC 4 & 4.1.1.5 & 7 & 100.00\\
+\addlinespace[0.35pt]
+038 & 7 & 0.26 & EC 1 & 1.1.1.262 & 7 & 100.00\\
+\addlinespace[0.35pt]
+039 & 6 & 0.23 & EC 3 & 3.1.3.1 & 5 & 83.33\\
+ &  &  &  & 3.1.3.39 & 1 & 16.67\\
+\addlinespace[0.35pt]
+040 & 6 & 0.23 & EC 3 & 3.4.-.- & 6 & 100.00\\
+\addlinespace[0.35pt]
+041 & 6 & 0.23 & Mixed & 3.4.24.74 & 3 & 50.00\\
+ &  &  &  & No EC & 3 & 50.00\\
+\addlinespace[0.35pt]
+042 & 6 & 0.23 & Mixed & No EC & 5 & 83.33\\
+ &  &  &  & 1.13.11.50 & 1 & 16.67\\
+\addlinespace[0.35pt]
+043 & 5 & 0.19 & EC 4 & 4.2.2.- & 5 & 100.00\\
+\addlinespace[0.35pt]
+044 & 5 & 0.19 & No EC & No EC & 5 & 100.00\\
+\addlinespace[0.35pt]
+045 & 5 & 0.19 & Mixed & No EC & 3 & 60.00\\
+ &  &  &  & 3.-.-.- & 2 & 40.00\\
+\addlinespace[0.35pt]
+046 & 4 & 0.15 & No EC & No EC & 4 & 100.00\\
+\addlinespace[0.35pt]
+047 & 4 & 0.15 & EC 3 & 3.1.-.- & 4 & 100.00\\
+\addlinespace[0.35pt]
+048 & 4 & 0.15 & Mixed & No EC & 3 & 75.00\\
+ &  &  &  & 3.1.4.55 & 1 & 25.00\\
+\addlinespace[0.35pt]
+049 & 4 & 0.15 & Mixed & No EC & 2 & 50.00\\
+ &  &  &  & 1.14.18.1 & 1 & 25.00\\
+ &  &  &  & 2.7.10.2 & 1 & 25.00\\
+\addlinespace[0.35pt]
+050 & 4 & 0.15 & EC 3 & 3.4.24.- & 4 & 100.00\\
+\addlinespace[0.35pt]
+051 & 4 & 0.15 & No EC & No EC & 4 & 100.00\\
+\addlinespace[0.35pt]
+052 & 3 & 0.11 & Mixed & 3.5.1.- & 2 & 66.67\\
+ &  &  &  & 3.5.1.16 & 1 & 33.33\\
+\addlinespace[0.35pt]
+053 & 3 & 0.11 & EC 2 & 2.7.7.12 & 3 & 100.00\\
+\addlinespace[0.35pt]
+054 & 3 & 0.11 & EC 3 & 3.4.24.33 & 3 & 100.00\\
+\addlinespace[0.35pt]
+055 & 3 & 0.11 & Mixed & 1.13.11.24 & 2 & 66.67\\
+ &  &  &  & No EC & 1 & 33.33\\
+\addlinespace[0.35pt]
+056 & 3 & 0.11 & No EC & No EC & 3 & 100.00\\
+\addlinespace[0.35pt]
+057 & 3 & 0.11 & No EC & No EC & 3 & 100.00\\
+\addlinespace[0.35pt]
+058 & 3 & 0.11 & No EC & No EC & 3 & 100.00\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf8}{}\label{pgleaf8}
+\tabtitle{S3 \textit{(continued)}}{EC annotations by cluster (138 clusters)}
+\par\addvspace{5bp}{\fontsize{9.6}{11.6}\selectfont\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrllrr@{}}\toprule
+\textbf{Cluster} & \textbf{Size} & \textbf{\% of library} & \textbf{Category} & \textbf{EC annotation} & \textbf{Sequences} & \textbf{\% of cluster}\\\midrule
+059 & 3 & 0.11 & EC 7 & 7.2.2.20 & 3 & 100.00\\
+\addlinespace[0.35pt]
+060 & 2 & 0.08 & EC 1 & 1.8.4.12 & 2 & 100.00\\
+\addlinespace[0.35pt]
+061 & 2 & 0.08 & No EC & No EC & 2 & 100.00\\
+\addlinespace[0.35pt]
+062 & 2 & 0.08 & EC 5 & 5.2.1.8 & 2 & 100.00\\
+\addlinespace[0.35pt]
+063 & 2 & 0.08 & No EC & No EC & 2 & 100.00\\
+\addlinespace[0.35pt]
+064 & 2 & 0.08 & No EC & No EC & 2 & 100.00\\
+\addlinespace[0.35pt]
+065 & 2 & 0.08 & No EC & No EC & 2 & 100.00\\
+\addlinespace[0.35pt]
+066 & 2 & 0.08 & No EC & No EC & 2 & 100.00\\
+\addlinespace[0.35pt]
+067 & 2 & 0.08 & No EC & No EC & 2 & 100.00\\
+\addlinespace[0.35pt]
+068 & 2 & 0.08 & EC 1 & 1.1.1.308 & 2 & 100.00\\
+\addlinespace[0.35pt]
+069 & 2 & 0.08 & Mixed & 3.4.24.74 & 1 & 50.00\\
+ &  &  &  & No EC & 1 & 50.00\\
+\addlinespace[0.35pt]
+070 & 1 & 0.04 & EC 2 & 2.4.2.29 & 1 & 100.00\\
+\addlinespace[0.35pt]
+071 & 1 & 0.04 & EC 3 & 3.7.1.4 & 1 & 100.00\\
+\addlinespace[0.35pt]
+072 & 1 & 0.04 & EC 3 & 3.5.1.- & 1 & 100.00\\
+\addlinespace[0.35pt]
+073 & 1 & 0.04 & EC 3 & 3.4.24.- & 1 & 100.00\\
+\addlinespace[0.35pt]
+074 & 1 & 0.04 & EC 3 & 3.1.-.- & 1 & 100.00\\
+\addlinespace[0.35pt]
+075 & 1 & 0.04 & EC 3 & 3.1.-.- & 1 & 100.00\\
+\addlinespace[0.35pt]
+076 & 1 & 0.04 & EC 3 & 3.4.24.76 & 1 & 100.00\\
+\addlinespace[0.35pt]
+077 & 1 & 0.04 & EC 3 & 3.5.1.112 & 1 & 100.00\\
+\addlinespace[0.35pt]
+078 & 1 & 0.04 & Mixed & 3.1.3.87, 4.2.1.109 & 1 & 100.00\\
+\addlinespace[0.35pt]
+079 & 1 & 0.04 & EC 3 & 3.7.1.- & 1 & 100.00\\
+\addlinespace[0.35pt]
+080 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+081 & 1 & 0.04 & Mixed & 3.4.24.-, 3.4.99.- & 1 & 100.00\\
+\addlinespace[0.35pt]
+082 & 1 & 0.04 & EC 4 & 4.1.1.39 & 1 & 100.00\\
+\addlinespace[0.35pt]
+083 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+084 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+085 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+086 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+087 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+088 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+089 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+090 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+091 & 1 & 0.04 & EC 1 & 1.13.11.29 & 1 & 100.00\\
+\addlinespace[0.35pt]
+092 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+093 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+094 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+095 & 1 & 0.04 & EC 5 & 5.3.1.15 & 1 & 100.00\\
+\addlinespace[0.35pt]
+096 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+097 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+098 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+099 & 1 & 0.04 & EC 3 & 3.4.11.- & 1 & 100.00\\
+\addlinespace[0.35pt]
+100 & 1 & 0.04 & EC 3 & 3.4.24.25 & 1 & 100.00\\
+\addlinespace[0.35pt]
+101 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+102 & 1 & 0.04 & EC 2 & 2.7.7.65 & 1 & 100.00\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf9}{}\label{pgleaf9}
+\tabtitle{S3 \textit{(continued)}}{EC annotations by cluster (138 clusters)}
+\par\addvspace{5bp}{\fontsize{9.6}{11.6}\selectfont\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrllrr@{}}\toprule
+\textbf{Cluster} & \textbf{Size} & \textbf{\% of library} & \textbf{Category} & \textbf{EC annotation} & \textbf{Sequences} & \textbf{\% of cluster}\\\midrule
+103 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+104 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+105 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+106 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+107 & 1 & 0.04 & EC 2 & 2.7.7.65 & 1 & 100.00\\
+\addlinespace[0.35pt]
+108 & 1 & 0.04 & EC 3 & 3.4.24.- & 1 & 100.00\\
+\addlinespace[0.35pt]
+109 & 1 & 0.04 & EC 4 & 4.2.1.106 & 1 & 100.00\\
+\addlinespace[0.35pt]
+110 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+111 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+112 & 1 & 0.04 & EC 3 & 3.1.4.- & 1 & 100.00\\
+\addlinespace[0.35pt]
+113 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+114 & 1 & 0.04 & EC 2 & 2.3.1.288 & 1 & 100.00\\
+\addlinespace[0.35pt]
+115 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+116 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+117 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+118 & 1 & 0.04 & EC 3 & 3.5.1.23 & 1 & 100.00\\
+\addlinespace[0.35pt]
+119 & 1 & 0.04 & EC 3 & 3.1.21.- & 1 & 100.00\\
+\addlinespace[0.35pt]
+120 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+121 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+122 & 1 & 0.04 & EC 2 & 2.3.1.234 & 1 & 100.00\\
+\addlinespace[0.35pt]
+123 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+124 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+125 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+126 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+127 & 1 & 0.04 & EC 6 & 6.3.2.8 & 1 & 100.00\\
+\addlinespace[0.35pt]
+128 & 1 & 0.04 & EC 2 & 2.6.1.16 & 1 & 100.00\\
+\addlinespace[0.35pt]
+129 & 1 & 0.04 & EC 2 & 2.7.8.37 & 1 & 100.00\\
+\addlinespace[0.35pt]
+130 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+131 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+132 & 1 & 0.04 & EC 4 & 4.2.1.1 & 1 & 100.00\\
+\addlinespace[0.35pt]
+133 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+134 & 1 & 0.04 & EC 3 & 3.4.24.3 & 1 & 100.00\\
+\addlinespace[0.35pt]
+135 & 1 & 0.04 & EC 1 & 1.15.1.1 & 1 & 100.00\\
+\addlinespace[0.35pt]
+136 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\addlinespace[0.35pt]
+137 & 1 & 0.04 & EC 3 & 3.5.1.25 & 1 & 100.00\\
+\addlinespace[0.35pt]
+138 & 1 & 0.04 & No EC & No EC & 1 & 100.00\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf10}{}\label{pgleaf10}
+\hypertarget{library}{}
+\pdfbookmark[2]{Table S4. EC annotations by sequence (n = 2,660)}{navTable4}
+\tabtitle{S4}{EC annotations by sequence (n = 2,660)}
+\note{Of 2,660 sequences, 2,307 had an EC annotation and 353 had none. The 102 distinct EC numbers include 83 complete and 19 partial assignments. A hyphen marks an unspecified level. Each EC number counts once per sequence, so 58 sequences contribute to more than one row.}
+\par\addvspace{5bp}{\fontsize{9.96}{11.96}\selectfont\renewcommand{\arraystretch}{1.21}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccccccc@{}}\toprule
+\textbf{EC number} & \textbf{n} & \textbf{\% of 2,660} & \textbf{EC number} & \textbf{n} & \textbf{\% of 2,660} & \textbf{EC number} & \textbf{n} & \textbf{\% of 2,660}\\\midrule
+3.1.-.- & 434 & 16.32 & 3.1.3.1 & 5 & 0.19 & 2.6.1.16 & 1 & 0.04\\
+3.1.2.6 & 223 & 8.38 & 3.5.4.40 & 5 & 0.19 & 2.7.10.2 & 1 & 0.04\\
+3.5.2.7 & 217 & 8.16 & 4.1.1.104 & 5 & 0.19 & 2.7.8.37 & 1 & 0.04\\
+3.5.2.6 & 178 & 6.69 & 4.2.1.83 & 5 & 0.19 & 3.1.1.- & 1 & 0.04\\
+3.1.26.11 & 175 & 6.58 & 4.2.2.- & 5 & 0.19 & 3.1.11.- & 1 & 0.04\\
+4.2.3.4 & 162 & 6.09 & 3.4.24.74 & 4 & 0.15 & 3.1.21.- & 1 & 0.04\\
+3.5.4.4 & 101 & 3.80 & 3.5.4.- & 4 & 0.15 & 3.1.3.39 & 1 & 0.04\\
+4.2.1.109 & 73 & 2.74 & 3.5.4.3 & 4 & 0.15 & 3.1.3.87 & 1 & 0.04\\
+5.3.1.17 & 63 & 2.37 & 2.7.7.12 & 3 & 0.11 & 3.1.4.- & 1 & 0.04\\
+3.5.4.2 & 59 & 2.22 & 3.4.24.33 & 3 & 0.11 & 3.1.4.55 & 1 & 0.04\\
+3.1.3.- & 56 & 2.11 & 3.8.1.8 & 3 & 0.11 & 3.1.8.1 & 1 & 0.04\\
+3.5.1.103 & 56 & 2.11 & 7.2.2.20 & 3 & 0.11 & 3.4.11.- & 1 & 0.04\\
+4.1.2.19 & 53 & 1.99 & 1.1.1.2 & 2 & 0.08 & 3.4.24.25 & 1 & 0.04\\
+3.5.4.28 & 43 & 1.62 & 1.1.1.308 & 2 & 0.08 & 3.4.24.3 & 1 & 0.04\\
+3.5.4.31 & 43 & 1.62 & 1.1.1.77 & 2 & 0.08 & 3.4.24.76 & 1 & 0.04\\
+1.15.1.1 & 42 & 1.58 & 1.13.11.24 & 2 & 0.08 & 3.4.99.- & 1 & 0.04\\
+3.-.-.- & 32 & 1.20 & 1.8.4.12 & 2 & 0.08 & 3.5.1.113 & 1 & 0.04\\
+5.1.3.4 & 31 & 1.17 & 2.7.7.65 & 2 & 0.08 & 3.5.1.16 & 1 & 0.04\\
+3.4.24.40 & 28 & 1.05 & 3.1.1.27 & 2 & 0.08 & 3.5.1.23 & 1 & 0.04\\
+2.3.1.222 & 24 & 0.90 & 3.1.21.1 & 2 & 0.08 & 3.5.1.25 & 1 & 0.04\\
+4.1.2.17 & 20 & 0.75 & 3.5.1.112 & 2 & 0.08 & 3.5.2.- & 1 & 0.04\\
+4.1.2.50 & 18 & 0.68 & 3.5.4.43 & 2 & 0.08 & 3.5.3.13 & 1 & 0.04\\
+4.2.1.1 & 18 & 0.68 & 4.1.2.40 & 2 & 0.08 & 3.5.4.1 & 1 & 0.04\\
+3.1.1.81 & 15 & 0.56 & 4.2.3.12 & 2 & 0.08 & 3.5.4.11 & 1 & 0.04\\
+6.1.1.16 & 15 & 0.56 & 5.2.1.8 & 2 & 0.08 & 3.5.4.32 & 1 & 0.04\\
+4.1.2.13 & 12 & 0.45 & 1.1.1.- & 1 & 0.04 & 3.5.4.46 & 1 & 0.04\\
+3.4.24.- & 9 & 0.34 & 1.1.1.1 & 1 & 0.04 & 3.7.1.- & 1 & 0.04\\
+4.1.1.45 & 8 & 0.30 & 1.1.1.244 & 1 & 0.04 & 3.7.1.4 & 1 & 0.04\\
+1.1.1.262 & 7 & 0.26 & 1.13.11.29 & 1 & 0.04 & 4.1.1.39 & 1 & 0.04\\
+3.1.26.- & 7 & 0.26 & 1.13.11.50 & 1 & 0.04 & 4.1.2.- & 1 & 0.04\\
+4.1.1.5 & 7 & 0.26 & 1.14.18.1 & 1 & 0.04 & 4.1.2.29 & 1 & 0.04\\
+3.4.-.- & 6 & 0.23 & 2.3.1.234 & 1 & 0.04 & 4.2.1.106 & 1 & 0.04\\
+3.5.1.- & 6 & 0.23 & 2.3.1.288 & 1 & 0.04 & 5.3.1.15 & 1 & 0.04\\
+3.5.4.42 & 6 & 0.23 & 2.4.2.29 & 1 & 0.04 & 6.3.2.8 & 1 & 0.04\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf11}{}\label{pgleaf11}
+\hypertarget{seq}{}
+\pdfbookmark[0]{2. Experimental validation}{bseq}
+\head{2. Experimental validation}
+\pdfbookmark[1]{2.1 Protein identities and amino acid sequences}{secseq}
+\sectionnameSI{2.1 Protein identities and amino acid sequences}
+\pdfbookmark[2]{Table S5. Protein identities and EC annotations in TestSet-1}{navTable5}
+\tabtitle{S5}{Protein identities and EC annotations in TestSet-1}
+\note{Accessions link to the PDB\textsuperscript{1} and UniProtKB\textsuperscript{3}. A dash denotes an unavailable accession or EC number. A hyphen marks an unspecified EC level. \href{run:Proteins.xlsx}{\underline{Proteins.xlsx}} provides the individual records.}
+\sub{A. Protein identities}
+\par\addvspace{5bp}{\fontsize{9.1}{11.1}\selectfont\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllp{182pt}l@{}}\toprule
+\textbf{Protein} & \textbf{PDB entity} & \textbf{UniProtKB} & \textbf{Protein name} & \textbf{EC number}\\\midrule
+9LIN & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/9LIN/1}{9LIN\_1} & — & \raggedright dGCA1 (L83A), positive control & —\\
+1M65 & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/1M65/1}{1M65\_1} & \href{https://www.uniprot.org/uniprotkb/P75914/entry}{P75914} & \raggedright Probable phosphatase YcdX & 3.1.3.-\\
+1KOP & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/1KOP/1}{1KOP\_1} & \href{https://www.uniprot.org/uniprotkb/Q50940/entry}{Q50940} & \raggedright Carbonic anhydrase & 4.2.1.1\\
+Q04RQ6 & — & \href{https://www.uniprot.org/uniprotkb/Q04RQ6/entry}{Q04RQ6} & \raggedright Hydroxyacylglutathione hydrolase & 3.1.2.6\\
+1JDI & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/1JDI/1}{1JDI\_1} & \href{https://www.uniprot.org/uniprotkb/P08203/entry}{P08203} & \raggedright L-Ribulose-5-phosphate 4-epimerase AraD & 5.1.3.4\\
+9DGH & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/9DGH/1}{9DGH\_1} & \href{https://www.uniprot.org/uniprotkb/P32169/entry}{P32169} & \raggedright Rhamnulose-1-phosphate aldolase & 4.1.2.19\\
+1PS6 & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/1PS6/1}{1PS6\_1} & \href{https://www.uniprot.org/uniprotkb/P19624/entry}{P19624} & \raggedright 4-Hydroxythreonine-4-phosphate dehydrogenase & 1.1.1.262\\
+Q49744 & — & \href{https://www.uniprot.org/uniprotkb/Q49744/entry}{Q49744} & \raggedright Putative ribonuclease Z & 3.1.26.11\\
+3LUO & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/3LUO/1}{3LUO\_1} & \href{https://www.uniprot.org/uniprotkb/Q5SLE7/entry}{Q5SLE7} & \raggedright Peptidyl-prolyl cis-trans isomerase & 5.2.1.8\\
+3FUA & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/3FUA/1}{3FUA\_1} & \href{https://www.uniprot.org/uniprotkb/P0AB87/entry}{P0AB87} & \raggedright L-Fuculose-1-phosphate aldolase & 4.1.2.17\\
+1QX0 & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/1QX0/2}{1QX0\_2} & \href{https://www.uniprot.org/uniprotkb/Q47673/entry}{Q47673} & \raggedright TrwC & —\\
+4E5V & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/4E5V/1}{4E5V\_1} & \href{https://www.uniprot.org/uniprotkb/A0ABW9S8I0/entry}{A0ABW9S8I0} & \raggedright ThuA domain-containing protein & —\\
+2PEB & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/2PEB/1}{2PEB\_1} & \href{https://www.uniprot.org/uniprotkb/B2J3V7/entry}{B2J3V7} & \raggedright DOPA-dioxygenase-like protein & —\\
+2FQP & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/2FQP/1}{2FQP\_1} & \href{https://www.uniprot.org/uniprotkb/Q7VWF8/entry}{Q7VWF8} & \raggedright Cupin type-2 domain-containing protein & —\\
+1B57 & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/1B57/1}{1B57\_1} & \href{https://www.uniprot.org/uniprotkb/P0AB71/entry}{P0AB71} & \raggedright Class II fructose-bisphosphate aldolase & 4.1.2.13\\
+2P6Y & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/2P6Y/1}{2P6Y\_1} & \href{https://www.uniprot.org/uniprotkb/Q9KM02/entry}{Q9KM02} & \raggedright PPC domain-containing protein & —\\
+Q21A54 & — & \href{https://www.uniprot.org/uniprotkb/Q21A54/entry}{Q21A54} & \raggedright Phosphate propanoyltransferase & 2.3.1.222\\
+6J4C & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/6J4C/1}{6J4C\_1} & \href{https://www.uniprot.org/uniprotkb/A0ABQ3RSN6/entry}{A0ABQ3RSN6} & \raggedright Cupin superfamily protein & —\\
+7Y7O & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/7Y7O/1}{7Y7O\_1} & \href{https://www.uniprot.org/uniprotkb/P67136/entry}{P67136} & \raggedright Endoribonuclease YbeY & 3.1.-.-\\
+1TXL & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/1TXL/1}{1TXL\_1} & \href{https://www.uniprot.org/uniprotkb/P76344/entry}{P76344} & \raggedright Metal-binding protein ZinT (YodA) & —\\
+6Z2D & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/6Z2D/1}{6Z2D\_1} & \href{https://www.uniprot.org/uniprotkb/B2UR60/entry}{B2UR60} & \raggedright O-glycan protease & —\\
+Q9WYK8 & — & \href{https://www.uniprot.org/uniprotkb/Q9WYK8/entry}{Q9WYK8} & \raggedright Phosphate propanoyltransferase & 2.3.1.222\\
+3H3E & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/3H3E/1}{3H3E\_1} & \href{https://www.uniprot.org/uniprotkb/Q9X207/entry}{Q9X207} & \raggedright Metallo-β-lactamase domain-containing protein & —\\
+7U5Q & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/7U5Q/1}{7U5Q\_1} & \href{https://www.uniprot.org/uniprotkb/C0RLW1/entry}{C0RLW1} & \raggedright GntR family transcriptional regulator & —\\
+1PQ4 & \href{https://data.rcsb.org/rest/v1/core/polymer_entity/1PQ4/1}{1PQ4\_1} & \href{https://www.uniprot.org/uniprotkb/P73085/entry}{P73085} & \raggedright Periplasmic zinc-binding protein of an ABC transporter & —\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf12}{}\label{pgleaf12}
+\tabtitle{S5 \textit{(continued)}}{EC annotations in TestSet-1}
+\sub{B. EC frequencies and experimental activity}
+\note{Each of the 25 proteins, including the positive control, is counted once. Activity was measured independently of EC annotation (Table S12).}
+\par\addvspace{5bp}{\fontsize{9.96}{11.96}\selectfont\renewcommand{\arraystretch}{1.56}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{203pt}rrr@{}}\toprule
+\textbf{EC number} & \textbf{Proteins} & \textbf{n} & \textbf{Active} & \textbf{Inactive}\\\midrule
+2.3.1.222 & \raggedright Q21A54, Q9WYK8 & 2 & 0 & 2\\
+1.1.1.262 & \raggedright 1PS6 & 1 & 1 & 0\\
+3.1.-.- & \raggedright 7Y7O & 1 & 0 & 1\\
+3.1.2.6 & \raggedright Q04RQ6 & 1 & 1 & 0\\
+3.1.26.11 & \raggedright Q49744 & 1 & 1 & 0\\
+3.1.3.- & \raggedright 1M65 & 1 & 1 & 0\\
+4.1.2.13 & \raggedright 1B57 & 1 & 0 & 1\\
+4.1.2.17 & \raggedright 3FUA & 1 & 0 & 1\\
+4.1.2.19 & \raggedright 9DGH & 1 & 1 & 0\\
+4.2.1.1 & \raggedright 1KOP & 1 & 1 & 0\\
+5.1.3.4 & \raggedright 1JDI & 1 & 1 & 0\\
+5.2.1.8 & \raggedright 3LUO & 1 & 0 & 1\\
+No EC annotation & \raggedright 9LIN, 1QX0, 4E5V, 2PEB, 2FQP, 2P6Y, 6J4C, 1TXL, 6Z2D, 3H3E, 7U5Q, 1PQ4 & 12 & 1 & 11\\
+Total & \raggedright  & 25 & 8 & 17\\
+\bottomrule\end{tabular*}\par}
+
+\medskip
+\sub{C. Structure sources and functions of selected candidates}
+\bodytext{The structures of Q04RQ6, Q49744, Q21A54 and Q9WYK8 came from AlphaFold DB. The other 21 structures came from the PDB. Part A lists PDB entities and UniProt accessions separately.}
+{\fontsize{9.6}{12.3}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llp{285pt}@{}}\toprule
+\textbf{Protein} & \textbf{Source} & \textbf{Native or annotated function}\\\midrule
+1M65 & PDB & YcdX hydrolyzes 4-nitrophenyl phosphate in vitro. Its physiological substrate is unknown.\\
+Q04RQ6 & AlphaFold DB & Glyoxalase II is predicted to hydrolyze \textit{S}-D-lactoylglutathione to D-lactate and glutathione.\\
+1JDI & PDB & AraD converts L-ribulose 5-phosphate to D-xylulose 5-phosphate.\\
+9DGH & PDB & The parent aldolase cleaves L-rhamnulose 1-phosphate to form dihydroxyacetone phosphate and L-lactaldehyde.\\
+1PS6 & PDB & PdxA produces aminoacetone phosphate during vitamin B6 biosynthesis.\\
+Q49744 & AlphaFold DB & The predicted RNase Z removes the 3′ trailer from precursor tRNA.\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf13}{}\label{pgleaf13}
+\hypertarget{sequences}{}
+\pdfbookmark[2]{Table S6. Amino acid sequences of TestSet-1}{navTable6}
+\tabtitle{S6}{TestSet-1 amino acid sequences, entries 01–04}
+\note{Five constructs include an N-terminal His tag and a TEV cleavage site. The other 20 lack this extension. The core sequences match the PDB entities or UniProtKB records in Table S5.}
+{\bodyfont\raggedright >9LIN\hfill 213 aa\par}
+{\bodyfont\raggedright HVLVIDENSNIRENPITPWNPTPKKPKIHPSAYIDPQASVIGEVTIGENVMVSPMASIR\\SDEGMPIYVGDNSNVQDGVVLHAARTIDENGNIIEDNVVEVDGEKFAVYIGKNVSL\\AHQSQVHGPAAVGDNTFIGMQAFVFKSRVGKNCVLEPRSAAIGVTIPDGRYIPAGM\\VVTSQAEADKLPKVTPDYAYANLNESVVKVNIALARGYLETS\par}
+\vspace{16bp}
+{\bodyfont\raggedright >1M65\hfill 245 aa\par}
+{\bodyfont\raggedright MYPVDLHMHTVASTHAYSTLSDYIAQAKQKGIKLFAITDHGPDMEDAPHHWHFIN\\MRIWPRVVDGVGILRGIEANIKNVDGEIDCSGKMFDSLDLIIAGFHEPVFAPHDKAT\\NTQAMIATIASGNVHIISHPGNPKYEIDVKAVAEAAAKHQVALEINNSSFLHSRKGSE\\DNCREVAAAVRDAGGWVALGSDSHTAFTMGEFEECLKILDAVDFPPERILNVSPRR\\LLNFLESRGMAPIAEFADL\par}
+\vspace{16bp}
+{\bodyfont\raggedright >1KOP\hfill 223 aa\par}
+{\bodyfont\raggedright HTHWGYTGHDSPESWGNLSEEFRLCSTGKNQSPVNITETVSGKLPAIKVNYKPSMV\\DVENNGHTIQVNYPEGGNTLTVNGRTYTLKQFHFHVPSENQIKGRTFPMEAHFVHL\\DENKQPLVLAVLYEAGKTNGRLSSIWNVMPMTAGKVKLNQPFDASTLLPKRLKYY\\RFAGSLTTPPCTEGVSWLVLKTYDHIDQAQAEKFTRAVGSENNRPVQPLNARVVIE\par}
+\vspace{16bp}
+{\bodyfont\raggedright >Q04RQ6\hfill 282 aa\par}
+{\bodyfont\raggedright HHHHHHENLYFQSMEVFRIYTNSPLRNFTYILRNSETSETLSIDPYDSEQIEKFLDSKG\\WTLDFLLNTHEHEDHTSGNTGLVQRYGCTVYSHPEGIGKIPHATHPLKKGDFLLRSS\\KEYLEILDTPGHTFCHVCLLLVENQKPKAIFTGDTIFNAGVGNCHHGGDPEVLAKTI\\LEQFYPLEEEILLYPGHDYLETNLKFTLSLDPSNQDAIRTLEECSRLSKNVEFLTTDLR\\KERKINTFFQCDKPSLELRKNVSKKIPFKQLLDNDPTSFFISLRSLRDQW\par}
+\clearpage\hypertarget{leaf14}{}\label{pgleaf14}
+\tabtitle{S6 \textit{(continued)}}{TestSet-1 amino acid sequences, entries 05–08}
+{\bodyfont\raggedright >1JDI\hfill 231 aa\par}
+{\bodyfont\raggedright MLEDLKRQVLEANLALPKHNLVTLTWGNVSAVDRERGVFVIKPSGVDYSIMTADD\\MVVVSIETGEVVEGAKKPSSDTPTHRLLYQAFPSIGGIVHTHSRHATIWAQAGQSIPA\\TGTTHADYFYGTIPCTRKMTDAEINGEYEWETGNVIVETFEKQGIDAAQMPGVLVH\\SHGPFAWGKNAEDAVHNAIVLEEVAYMGIFCRQLAPQLPDMQQTLLNKHYLRKHG\\AKAYYGQ\par}
+\vspace{16bp}
+{\bodyfont\raggedright >9DGH\hfill 274 aa\par}
+{\bodyfont\raggedright MQNITQSWFVQGMIKATTDAWLKGWDERNGGNLTLRLDDADIAPYHDNFHQQPR\\YIPLSQPMPLLANTPFIVTGSGKFFRNVQLDPAANLGIVKVDSCGAGYHILWGLTNE\\AVPTSELPAHFLSHSERIKATNGKDRVIMHCHATNLIALTYVLENDTAVFTRQLWEG\\STECLVVFPDGVGILPWMVPGTDAIGQATAQEMQKHSLVLWPFHGVFGSGPTLDET\\FGLIDTAEKSAQVLVKVYSMGGMKQTISREELIALGKRFGVTPLASALAL\par}
+\vspace{16bp}
+{\bodyfont\raggedright >1PS6\hfill 328 aa\par}
+{\bodyfont\raggedright VKTQRVVITPGEPAGIGPDLVVQLAQREWPVELVVCADATLLTNRAAMLGLPLTLR\\PYSPNSPAQPQTAGTLTLLPVALRAPVTAGQLAVENGHYVVETLARACDGCLNGEF\\AALITGPVHKGVINDAGIPFTGHTEFFEERSQAKKVVMMLATEELRVALATTHLPLR\\DIADAITPALLHEVIAILHHDLRTKFGIAEPRILVCGLNPHAGEGGHMGTEEIDTIIPVL\\NELRAQGMKLNGPLPADTLFQPKYLDNADAVLAMYHDQGLPVLKYQGFGRGVNI\\TLGLPFIRTSVDHGTALELAGRGKADVGSFITALNLAIKMIVNTQ\par}
+\vspace{16bp}
+{\bodyfont\raggedright >Q49744\hfill 233 aa\par}
+{\bodyfont\raggedright HHHHHHENLYFQSMQAGRQLFLVDCWLGVLQRASAGPTHTPAVCQRCCSTHLHG\\DRISDLGDLLITHWVTTFALDPPPLPIIGSPDTAETVEAKLKASGHDIEYQITHHTYLN\\TPPLIEVYEYTKGFVGAPPDGVSIRGSTNHGPVTPTIGFRIESGPTSVVLTGGTVPCAS\\LDELAAEADALVHTIIRKNIVIRVHQQADQGHLQPPLVNRASDSNRGARGHRHPGH\\NVLCP\par}
+\clearpage\hypertarget{leaf15}{}\label{pgleaf15}
+\tabtitle{S6 \textit{(continued)}}{TestSet-1 amino acid sequences, entries 09–12}
+{\bodyfont\raggedright >3LUO\hfill 158 aa\par}
+{\bodyfont\raggedright MKVGQDKVVTIRYTLQVEGEVLDQGELSYLHGHRNLIPGLEEALEGREEGEAFQAH\\VPAEKAYGPHDPEGVQVVPLSAFPEDAEVVPGAQFYAQDMEGNPMPLTVVAVEGE\\EVTVDFNHPLAGKDLDFQVEVVKVREATPEELLHGHAHPSGHHHHHH\par}
+\vspace{16bp}
+{\bodyfont\raggedright >3FUA\hfill 215 aa\par}
+{\bodyfont\raggedright MERNKLARQIIDTCLEMTRLGLNQGTAGNVSVRYQDGMLITPTGIPYEKLTESHIVFI\\DGNGKHEEGKLPSSEWRFHMAAYQSRPDANAVVHNHAVHCTAVSILNRSIPAIHY\\MIAAAGGNSIPCAPYATFGTRELSEHVALALKNRKATLLQHHGLIACEVNLEKALW\\LAHEVEVLAQLYLTTLAITDPVPVLSDEEIAVVLEKFKTYGLRIEE\par}
+\vspace{16bp}
+{\bodyfont\raggedright >1QX0\hfill 293 aa\par}
+{\bodyfont\raggedright MLSHMVLTRQDIGRAASYYEDGADDYYAKDGDASEWQGKGAEELGLSGEVDSKR\\FRELLAGNIGEGHRIMRSATRQDSKERIGLDLTFSAPKSVSLQALVAGDAEIIKAHDR\\AVARTLEQAEARAQARQKIQGKTRIETTGNLVIGKFRHETSRERDPQLHTHAVILNM\\TKRSDGQWRALKNDEIVKATRYLGAVYNAELAHELQKLGYQLRYGKDGNFDLAHI\\DRQQIEGFSKRTEQIAEWYAARGLDPNSVSLEQKQAAKVLSRAKKTSVDREALRAE\\WQATAKELGIDFS\par}
+\vspace{16bp}
+{\bodyfont\raggedright >4E5V\hfill 281 aa\par}
+{\bodyfont\raggedright GRKPIKTLLITGQNNHNWQVSHVVLKQILENSGRFDVDFVISPEQGKDMSGFVLDFS\\PYQLVVLDYNGDSWPEETNRRFLEYVQNGGGVVIYHAADNAFSKWPEFNRICALG\\GWEGRNENSGPYVYWKDGKLVKDSSAGPGGSHGRQHEYVLNGRDKVHPVVKGLP\\LKWRHAKDELYDRMRGPGNIRDILYTAYSDKETNGSGREEPLVFTVDYGNARIFHT\\MLGHAGATTEDNIAMQCTGFQVLLLRGAEWAATGKVTQKVPKDFPTETTCSYRKD\\YKEN\par}
+\clearpage\hypertarget{leaf16}{}\label{pgleaf16}
+\tabtitle{S6 \textit{(continued)}}{TestSet-1 amino acid sequences, entries 13–17}
+{\bodyfont\raggedright >2PEB\hfill 121 aa\par}
+{\bodyfont\raggedright MKEDTIEIAGFHAHVYFDAASRDVAARVREGLGARFEVQLGRWFDKPIGPHPKGM\\YQVAFLPNQFDKVVPWLMLNREGLDILVHPETGDAVSDHAVYSLWLGEQLDLNIE\\FLRQLSSTSSN\par}
+\vspace{16bp}
+{\bodyfont\raggedright >2FQP\hfill 96 aa\par}
+{\bodyfont\raggedright MKRPGAIPTVQIDNERVKVTEWRFPPGGETGWHRHSMDYVVVPMTTGPLLLETPE\\GSVTSQLTRGVSYTRPEGVEHNVINPSDTEFVFVEIEIKAA\par}
+\vspace{16bp}
+{\bodyfont\raggedright >1B57\hfill 359 aa\par}
+{\bodyfont\raggedright MSKIFDFVKPGVITGDDVQKVFQVAKENNFALPAVNCVGTDSINAVLETAAKVKAP\\VIVQFSNGGASFIAGKGVKSDVPQGAAILGAISGAHHVHQMAEHYGVPVILHTDHC\\AKKLLPWIDGLLDAGEKHFAATGKPLFSSHMIDLSEESLQENIEICSKYLERMSKIGM\\TLEIELGCTGGEEDGVDNSHMDASALYTQPEDVDYAYTELSKISPRFTIAASFGNVH\\GVYKPGNVVLTPTILRDSQEYVSKKHNLPHNSLNFVFHGGSGSTAQEIKDSVSYGV\\VKMNIDTDTQWATWEGVLNYYKANEAYLQGQLGNPKGEDQPNKKYYDPRVWLR\\AGQTSMIARLEKAFQELNAIDVL\par}
+\vspace{16bp}
+{\bodyfont\raggedright >2P6Y\hfill 130 aa\par}
+{\bodyfont\raggedright MIHLIALRLTRGMDLKQQIVQLVQQHRIHAGSIASCVGCLSTLHIRLADSVSTLQVSA\\PFEILSLSGTLTYQHCHLHIAVADAQGRVWGGHLLEGNLINTTAELMIHHYPQHHFT\\REFDPNTGYSELVVS\par}
+\vspace{16bp}
+{\bodyfont\raggedright >Q21A54\hfill 239 aa\par}
+{\bodyfont\raggedright HHHHHHENLYFQSMDMQQETIERIIRQVLGQVGPAGGSIATLSGDAGVDPFQVAVG\\VSNRHIHLSRTDMDTLFGPGAELQRKKAMKQPGQFAAEETVTLKGPKGSLSKVRVL\\GPLRRETQVEVSVADGFALGITPPLRQSGQLDDTPGLTIIGPQGSVTKDHGVIVAQRH\\IHMHPSTAAKLGLRNGDEVDVEAGGERGGVMHRVLIRVAEASADEMHIDVEEANA\\LCLKNDDVVRICKK\par}
+\clearpage\hypertarget{leaf17}{}\label{pgleaf17}
+\tabtitle{S6 \textit{(continued)}}{TestSet-1 amino acid sequences, entries 18–21}
+{\bodyfont\raggedright >6J4C\hfill 126 aa\par}
+{\bodyfont\raggedright GSRPADPEIVEGLPIPLAVAGHHQPAPFYLTADMFGGLPVQLAGGELSTLVGKPVAA\\PHTHPVDELYLLVSPNKGGARIEVQLDGRRHELLSPAVMRIPAGSEHCFLTLEAEVG\\SYCFGILLGDRL\par}
+\vspace{16bp}
+{\bodyfont\raggedright >7Y7O\hfill 169 aa\par}
+{\bodyfont\raggedright HHHHHHENLYFQSMAFTIDFSDHTGLVKDAWYKQIEDLLEFAKKEEHIEDDAELSV\\TFVDKQEIQEINRTYRDKDKVTDVISFALEEDEPEIDFSGLDIPRVLGDIIICTDVAQEQ\\ANNYGHSFERELGFLALHGFLHLLGYDHMTEADEKEMFGRQDTILNAYGLTRD\par}
+\vspace{16bp}
+{\bodyfont\raggedright >1TXL\hfill 215 aa\par}
+{\bodyfont\raggedright AIRLYKLAVALGVFIVSAPAFSHGHHSHGKPLTEVEQKAANGVFDDANVQNRTLSD\\WDGVWQSVYPLLQSGKLDPVFQKKADADKTKTFAEIKDYYHKGYATDIEMIGIED\\GIVEFHRNNETTSCKYDYDGYKILTYKSGKKGVRYLFECKDPESKAPKYIQFSDHIIA\\PRKSSHFHIFMGNDSQQSLLNEMENWPTYYPYQLSSEEVVEEMMSH\par}
+\vspace{16bp}
+{\bodyfont\raggedright >6Z2D\hfill 385 aa\par}
+{\bodyfont\raggedright MLKRLLSAFFSLFFLGAASGTSFAEVTVPDALKDRIALKKTARQLNIVYFLGSDTEPV\\PDYERRLSELLLYLQQFYGKEMQRHGYGARSFGLDIKSPGRVNIIEYKAKNPAAHYP\\YENGGGWKAAQELDEFFKAHPDRKKSQHTLIIMPTWNDEKNGPDNPGGVPFYGMG\\RNCFALDYPAFDIKHLGQKTREGRLLTKWYGGMAHELGHGLNLPHNHQTASDGK\\KYGTALMGSGNYTFGTSPTFLTPASCALLDACEVFSVTPSQQFYEGKPEVEVGDVAI\\SFKGDQILVSGNYKSPQTVKALNVYIQDPPYAVNQDYDAVSFSRRLGKKSGKFSMK\\IDKKELEGLNNNEFRISLMFILANGLHMQKHFTFHWDALQDYRDGSKS\par}
+\clearpage\hypertarget{leaf18}{}\label{pgleaf18}
+\tabtitle{S6 \textit{(continued)}}{TestSet-1 amino acid sequences, entries 22–25}
+{\bodyfont\raggedright >Q9WYK8\hfill 223 aa\par}
+{\bodyfont\raggedright HHHHHHENLYFQSMITDGIMHKVREVYQLLRKEPGIIVGVSNRHVHLSREDLETLFG\\EGYELTPVKELRQPGQYAAKETVTIVGPKGAIENVRVLGPVRKETQVEISRTDAFRL\\GVRPPVRDSGDLEGTPGIVIIGPNGILVKEKGVIIAKRHIHMHPKDAEYYGVKDKDIV\\KVIVESGDRRLIFDDVLIRVREDFALEFHVDTDEANAAMLNTGDLVYIVEF\par}
+\vspace{16bp}
+{\bodyfont\raggedright >3H3E\hfill 255 aa\par}
+{\bodyfont\raggedright MRIHVLCDDSSQNGFESEHGFSVLVDSVLFDTGKSDVFLKNARKLGIDLPKDVLISH\\GHYDHAGGLLYLSGKRVWLRKEALDQKYSGERYAGADWNEVLKKNTGKFVIERI\\TEIGKNMFLLGPANLRGKVPTGDFFVERNGERRKDLFEDEQTLVVRTKEGLVVITG\\CSHRGIDNILLDIAETFNERIKMVVGGFHLLKSSDDEIEKIVKAFNELGVETVVPCHC\\TGERAVDIFKREFLGKIMDCYAGLKLEVSD\par}
+\vspace{16bp}
+{\bodyfont\raggedright >7U5Q\hfill 265 aa\par}
+{\bodyfont\raggedright MAHHHHHHMRGRSAQPALEKQKNVADTESGAATGVKARTLPSRVAGVQRVTTAK\\LIYHELQQQIIRMELLPGTPLNEKALTEKYGVSRTPVREALIRLAEDRLVDVFPQSGT\\FVARIPVDAIPEAVVIRQALEGETAERAAANSTAAAIEKLDELIHLQTFYARKDKPGP\\FHETDDAFHETIAEIAGYPGIWQHLKPVKMQIDRARRMTMPILGRMEQVLREHHAI\\RDAISARDVHAAREAMKHHLSAVLPDIDELRKSRPDYFA\par}
+\vspace{16bp}
+{\bodyfont\raggedright >1PQ4\hfill 338 aa\par}
+{\bodyfont\raggedright MFIFPAVPRFVQPLGVAFVLGLSTLGCQPAVEQVGQNGQVEDAPVADAMDITVSIPP\\QQYFLEKIGGDLVRVSVLVPGNNDPHTYEPKPQQLAALSEAEAYVLIGLGFEQPWL\\EKLKAANANMKLIDSAQGITPLEMEKHDHSHGEEEGHDDHSHDGHDHGSESEKEK\\AKGALMVADPHIWLSPTLVKRQATTIAKELAELDPDNRDQYEANLAAFLAELERLN\\QELGQILQPLPQRKFIVFHPSWAYFARDYNLVQIPIEVEGQEPSAQELKQLIDTAKEN\\NLTMVFGETQFSTKSSEAIAAEIGAGVELLDPLAADWSSNLKAVAQKIANANSAQP\par}
+\clearpage\hypertarget{leaf19}{}\label{pgleaf19}
+\hypertarget{reg}{}
+\pdfbookmark[1]{2.2 Protein electrophoresis and quantification}{secreg}
+\sectionnameSI{2.2 Protein electrophoresis and quantification}
+\pdfbookmark[2]{Table S7. Gel labels and protein concentrations}{navTable7}
+\tabtitle{S7}{Gel labels and protein concentrations}
+\note{Protein concentrations were obtained from plate-specific calibrations (mean ± SD for replicates). BCA absorbance was measured at 562 nm\textsuperscript{5}. Chain concentrations (µM) equal 1,000 times the concentration in mg/mL divided by the reference mass in kDa. Estimates (est.) reflect an assumed standard unit of mg/mL or a reading below the lowest nonzero standard. For CN, this gives a nominal 1JDI equivalent based on total protein. A dash denotes an unavailable value.}
+\par\addvspace{5bp}{\fontsize{10}{12}\selectfont\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+\textbf{Protein} & \textbf{Label} & \textbf{Length (aa)} & \textbf{Mass (kDa)} & \textbf{Conc. (mg/mL)} & \textbf{Chains (µM)}\\\midrule
+9LIN & C5 & 213 & 22.899 & 0.830 ± 0.007 & 36.25\\
+1M65 & F4 & 245 & 26.89 & 2.459 ± 0.037 & 91.45\\
+1KOP & F2 & 223 & 25.01 & 0.379 & 15.16\\
+Q04RQ6 & H2 & 269 & 31.016 & 0.035 ± 0.011 (est.) & 1.13\\
+1JDI & C2 & 231 & 25.50 & 2.606 & 102.19\\
+9DGH & J9 & 274 & 30.06 & 0.271 ± 0.026 & 9.01\\
+1PS6 & F5 & 328 & 34.98 & 2.517 & 71.96\\
+Q49744 & J4 & 220 & 23.63 & 0.031 (est.) & 1.30\\
+3LUO & A3 & 158 & 17.38 & 1.126 ± 0.020 & 64.77\\
+3FUA & C4 & 215 & 23.78 & 3.695 & 155.36\\
+1QX0 & A4 & 293 & 32.84 & 0.725 & 22.09\\
+4E5V & F1 & 281 & 31.70 & 2.454 & 77.42\\
+2PEB & V1 & 121 & 13.70 & 1.811 & 132.22\\
+2FQP & V3 & 96 & 10.72 & 0.949 & 88.55\\
+1B57 & U7 & 359 & 39.15 & 3.611 ± 0.185 & 92.22\\
+2P6Y & V4 & 130 & 14.44 & 0.505 ± 0.038 & 34.99\\
+Q21A54 & A5 & 226 & 24.10 & 0.332 (est.) & 13.76\\
+6J4C & F6 & 126 & 13.31 & 0.861 & 64.67\\
+7Y7O & J7 & 162 & 18.85 & 1.065 ± 0.033 & 56.49\\
+1TXL & F7 & 215 & 24.63 & 0.075 & 3.04\\
+6Z2D & U5 & 385 & 43.20 & 0.206 & 4.76\\
+Q9WYK8 & A1 & 210 & 23.54 & 0.071 ± 0.006 & 3.01\\
+3H3E & V2 & 255 & 28.68 & 1.342 ± 0.058 & 46.79\\
+7U5Q & F3 & 265 & 29.75 & 0.130 & 4.36\\
+1PQ4 & U6 & 338 & 36.99 & 0.160 ± 0.012 & 4.33\\
+P64262 & J2 & 224 & 24.20 & 0.034 ± 0.004 & 1.42\\
+1JDI (no IPTG) & CN & 231 & 25.50 & 1.714 ± 0.004 & 67.22\\
+Empty vector & OC & — & — & 0.742 & —\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf20}{}\label{pgleaf20}
+\hypertarget{gel}{}
+\pdfbookmark[2]{Fig. S2. SDS–PAGE of the 25 TestSet-1 proteins}{navFigure2}
+\bodytext{We mixed the protein fractions with reducing SDS–PAGE loading buffer (5× stock) and separated them on 15\% SurePAGE Bis-Tris gels (10 × 8 cm, 12 wells). Each gel included a Rainbow 180 protein ladder (11–180 kDa). We pooled fractions with a band at the expected molecular mass (Table S7).}
+\par\addvspace{7bp}{\centering\fontsize{10bp}{13bp}\selectfont\textbf{A}\quad 9LIN (C5), Q04RQ6 (H2), 9DGH (J9)\par}
+{\centering\setlength{\unitlength}{1pt}\begin{picture}(275.95,235.00)
+\put(0,0){\includegraphics[width=275.95pt]{fig/i9.png}}
+\put(35.60,227.00){\makebox(0,0){\sffamily\fontsize{9}{9}\selectfont\bfseries M}}\end{picture}\par}
+\par\addvspace{7bp}{\centering\fontsize{10bp}{13bp}\selectfont\textbf{B}\quad 1JDI (C2), 1M65 (F4), 3LUO (A3), 7Y7O (J7), 1JDI (CN, no IPTG)\par}
+{\centering\setlength{\unitlength}{1pt}\begin{picture}(260.11,235.00)
+\put(0,0){\includegraphics[width=260.11pt]{fig/i10.png}}
+\put(71.27,227.00){\makebox(0,0){\sffamily\fontsize{9}{9}\selectfont\bfseries M}}\end{picture}\par}
+\clearpage\hypertarget{leaf21}{}\label{pgleaf21}
+\head{}
+\par\addvspace{7bp}{\centering\fontsize{10bp}{13bp}\selectfont\textbf{C}\quad 1KOP (F2), Q49744 (J4), 1QX0 (A4)\par}
+{\centering\setlength{\unitlength}{1pt}\begin{picture}(357.29,280.00)
+\put(0,0){\includegraphics[width=357.29pt]{fig/i11.png}}
+\put(319.06,272.00){\makebox(0,0){\sffamily\fontsize{9}{9}\selectfont\bfseries M}}\end{picture}\par}
+\par\addvspace{7bp}{\centering\fontsize{10bp}{13bp}\selectfont\textbf{D}\quad 1TXL (F7), 1PS6 (F5), Q21A54 (A5)\par}
+{\centering\setlength{\unitlength}{1pt}\begin{picture}(320.98,280.00)
+\put(0,0){\includegraphics[width=320.98pt,trim=0 100.5 0 0,clip]{fig/i12.png}}\sffamily\fontsize{9.2}{10}\selectfont
+\put(31.56,6){\makebox(0,0){F7}}
+\put(75.99,6){\makebox(0,0){F7}}
+\put(101.11,6){\makebox(0,0){F7}}
+\put(126.03,6){\makebox(0,0){F7E}}
+\put(147.20,6){\makebox(0,0){F5}}
+\put(169.21,6){\makebox(0,0){F5}}
+\put(192.26,6){\makebox(0,0){F5}}
+\put(217.38,6){\makebox(0,0){A5}}
+\put(242.92,6){\makebox(0,0){A5}}
+\put(266.58,6){\makebox(0,0){A5}}
+\put(290.46,6){\makebox(0,0){A5E}}
+\put(52.64,272.00){\makebox(0,0){\sffamily\fontsize{9}{9}\selectfont\bfseries M}}\end{picture}\par}
+\clearpage\hypertarget{leaf22}{}\label{pgleaf22}
+\head{}
+\par\addvspace{7bp}{\centering\fontsize{10bp}{13bp}\selectfont\textbf{E}\quad 1JDI (C2), Q9WYK8 (A1), 3H3E (V2)\par}
+{\centering\setlength{\unitlength}{1pt}\begin{picture}(368.82,280.00)
+\put(0,0){\includegraphics[width=368.82pt]{fig/i13.png}}
+\put(76.71,272.00){\makebox(0,0){\sffamily\fontsize{9}{9}\selectfont\bfseries M}}\end{picture}\par}
+\par\addvspace{7bp}{\centering\fontsize{10bp}{13bp}\selectfont\textbf{F}\quad 1JDI (C2), 1B57 (U7), 1PQ4 (U6)\par}
+{\centering\setlength{\unitlength}{1pt}\begin{picture}(354.02,280.00)
+\put(0,0){\includegraphics[width=354.02pt]{fig/i14.png}}
+\put(88.15,272.00){\makebox(0,0){\sffamily\fontsize{9}{9}\selectfont\bfseries M}}\end{picture}\par}
+\clearpage\hypertarget{leaf23}{}\label{pgleaf23}
+\head{}
+\par\addvspace{7bp}{\centering\fontsize{10bp}{13bp}\selectfont\textbf{G}\quad 2P6Y (V4), P64262 (J2)\par}
+{\centering\setlength{\unitlength}{1pt}\begin{picture}(363.07,280.00)
+\put(0,0){\includegraphics[width=363.07pt]{fig/i15.png}}
+\put(109.65,272.00){\makebox(0,0){\sffamily\fontsize{9}{9}\selectfont\bfseries M}}\end{picture}\par}
+\par\addvspace{7bp}{\centering\fontsize{10bp}{13bp}\selectfont\textbf{H}\quad 3FUA (C4), 2FQP (V3), Empty vector (OC), 2PEB (V1)\par}
+{\centering\setlength{\unitlength}{1pt}\begin{picture}(344.38,280.00)
+\put(0,0){\includegraphics[width=344.38pt]{fig/i16.png}}
+\put(31.68,272.00){\makebox(0,0){\sffamily\fontsize{9}{9}\selectfont\bfseries M}}\end{picture}\par}
+\clearpage\hypertarget{leaf24}{}\label{pgleaf24}
+\head{}
+\par\addvspace{7bp}{\centering\fontsize{10bp}{13bp}\selectfont\textbf{I}\quad 7U5Q (F3), 4E5V (F1), 6J4C (F6), 6Z2D (U5)\par}
+{\centering\setlength{\unitlength}{1pt}\begin{picture}(353.89,280.00)
+\put(0,0){\includegraphics[width=353.89pt]{fig/i17.png}}
+\put(60.87,272.00){\makebox(0,0){\sffamily\fontsize{9}{9}\selectfont\bfseries M}}\end{picture}\par}
+\legend{S2}{SDS–PAGE of the 25 TestSet-1 proteins}{(A–I) Each panel shows a single gel with the original lane order. M identifies the molecular mass marker. Lane codes in parentheses correspond to Table S7. C2 denotes 1JDI, C2-37 denotes 1JDI induced at 37 °C and CN denotes the same construct without IPTG. F7E, J4E and A5E denote crude extracts of F7, J4 and A5. OC denotes the empty vector.}
+\clearpage\hypertarget{leaf25}{}\label{pgleaf25}
+\bodytext{We incubated samples and bovine serum albumin (BSA) standards with BCA reagent at 37 °C for 30 min on all three plates and read absorbance at 562 nm\textsuperscript{5}. A linear fit described plate A because absorbance rose approximately proportionally with concentration. On plates B and C, the response flattened at high BSA concentrations. A quadratic fit allowed the slope to decrease over this range.}
+{\centering\includegraphics[width=416.7pt,height=418pt,keepaspectratio]{fig/BCA.pdf}\par}
+\pdfbookmark[2]{Fig. S3. Plate-specific protein calibration}{navFigure3}
+\legend{S3}{Plate-specific protein calibration}{A is absorbance and c is BSA concentration (mg/mL). Points show means ± sample SD for three wells (A, B) or single wells (C). The short dashed segment in B shows low-end interpolation.}
+\clearpage\hypertarget{leaf26}{}\label{pgleaf26}
+\hypertarget{gc}{}
+\pdfbookmark[1]{2.3 Gas chromatography and calibration}{secgc}
+\sectionnameSI{2.3 Gas chromatography and calibration}
+\head{}
+\bodytext{We used external standards to identify peaks and convert flame ionization detector (FID) areas to concentrations. A 400-fold dilution gave 21.25 mM acetophenone (8.50 M) and 20.50 mM of each alcohol (8.20 M). We analyzed 2.5, 5, 10, 20, 40, 60 and 100\% of each diluted standard.}
+{\centering\includegraphics[width=416.7pt,height=380pt,keepaspectratio]{fig/GCstd.pdf}\par}
+\pdfbookmark[2]{Fig. S4. GC–FID traces of the 2.5\% standards}{navFigure4}
+\legend{S4}{GC–FID traces of the 2.5\% standards}{Left, complete runs. Right, expanded peaks labeled with the retention time of the displayed injection. The minimum and maximum peak times across seven concentrations were (A) 5.235–5.361 min for acetophenone, (B) 8.485–8.766 min for (\textit{R})-1-phenylethanol and (C) 8.974–9.293 min for (\textit{S})-1-phenylethanol.}
+\clearpage\hypertarget{leaf27}{}\label{pgleaf27}
+\head{}
+\bodytext{We fitted integrated area y against concentration x by least squares through the origin, assuming zero analyte response at zero concentration. The calibration used peak areas directly, without normalization to an internal standard. For each analyte,}
+{\centering \textit{y} = \textit{kx},\quad \textit{k} = Σ\textit{xy}/Σ\textit{x}²,\quad \textit{R}² = 1 − Σ(\textit{y} − \textit{kx})²/Σ(\textit{y} − ȳ)².\par}
+\pdfbookmark[2]{Table S8. External standards and integrated FID peak areas}{navTable8}
+\tabtitle{S8}{External standards and integrated FID peak areas}
+\note{T denotes acetophenone. \textit{R} and \textit{S} denote the 1-phenylethanol enantiomers. FID peak areas are given in µV s.}
+\par\addvspace{5bp}{\fontsize{9.96}{11.96}\selectfont\renewcommand{\arraystretch}{1.48}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccccc@{}}\toprule
+\textbf{T (mM)} & \textbf{T area} & \textbf{R (mM)} & \textbf{R area} & \textbf{S (mM)} & \textbf{S area}\\\midrule
+0.53125 & 59,759.1 & 0.5125 & 57,857.3 & 0.5125 & 54,711.6\\
+1.0625 & 114,987.2 & 1.025 & 100,995.9 & 1.025 & 99,936.5\\
+2.125 & 219,324.3 & 2.05 & 194,803.1 & 2.05 & 194,105.4\\
+4.25 & 499,419.0 & 4.1 & 404,447.1 & 4.1 & 458,427.1\\
+8.5 & 967,098.4 & 8.2 & 840,333.2 & 8.2 & 924,250.3\\
+12.75 & 1,471,705.1 & 12.3 & 1,273,824.6 & 12.3 & 1,405,650.7\\
+21.25 & 2,537,739.6 & 20.5 & 2,234,799.5 & 20.5 & 2,331,129.5\\
+\bottomrule\end{tabular*}\par}
+\medskip
+\pdfbookmark[2]{Table S9a. Sample integration windows and external calibration equations}{navTable9a}
+\tabtitle{S9a}{Sample integration windows and external calibration equations}
+\note{The windows apply to samples. Concentrations were calculated as x = y/k. \href{run:Assays.xlsx}{\underline{Assays.xlsx}} gives the corresponding peak areas. The mean area across the seven standards is denoted by ȳ.}
+\par\addvspace{5bp}{\fontsize{9.96}{11.96}\selectfont\renewcommand{\arraystretch}{1.48}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}\toprule
+\textbf{Analyte} & \textbf{Window (min)} & \textbf{Range (mM)} & \textbf{Fitted equation}\\\midrule
+Acetophenone & 5.15–5.50 & 0.53125–21.25 & y = 117,762.20 x\\
+(\textit{R})-1-Phenylethanol & 8.60–9.00 & 0.5125–20.50 & y = 106,734.69 x\\
+(\textit{S})-1-Phenylethanol & 9.05–9.50 & 0.5125–20.50 & y = 113,543.79 x\\
+\bottomrule\end{tabular*}\par}
+\medskip
+{\centering\includegraphics[width=416.7pt,height=143pt,keepaspectratio]{fig/GCfit.pdf}\par}
+\pdfbookmark[2]{Fig. S5. External calibration curves}{navFigure5}
+\legend{S5}{External calibration curves}{One injection per concentration for (A) acetophenone, (B) (\textit{R})-1-phenylethanol and (C) (\textit{S})-1-phenylethanol. Lines give the fits in Table S9a.}
+\clearpage\hypertarget{leaf28}{}\label{pgleaf28}
+{\centering\includegraphics[width=416.7pt,height=475pt,keepaspectratio]{fig/baselines.pdf}\par}
+\pdfbookmark[2]{Fig. S6. GC–FID baselines, controls and enantiomer standards}{navFigure6}
+\legend{S6}{GC–FID baselines, controls and enantiomer standards}{(A) Zero standard. (B) Ethyl acetate blank. (C) Water control. (D) Purified empty-vector preparation. (E) Purified 9LIN. The left column shows the full run. The other columns expand the substrate and product regions on independent FID scales (mV). An asterisk denotes undetectable product. (F) Separate injections of the (\textit{R})- and (\textit{S})-alcohol standards (0.5125 mM each) are overlaid at their measured retention times.}
+\clearpage\hypertarget{leaf29}{}\label{pgleaf29}
+\hypertarget{yield}{}
+\pdfbookmark[1]{2.4 Apparent yield and enantiomeric excess}{secyield}
+\sectionnameSI{2.4 Apparent yield and enantiomeric excess}
+\head{}
+\bodytext{We disrupted the washed cells by high-pressure homogenization in 20 mM phosphate and 500 mM NaCl (pH 7.4). Centrifugation removed insoluble material. We filtered the supernatant and applied it to a 5 mL HisTrap FF column at 5 mL/min. After washing with 20 mM imidazole, we eluted bound proteins with a linear gradient of 20–500 mM imidazole over 15 column volumes and monitored absorbance at 280 nm.}
+\bodytext{We pooled fractions selected by SDS–PAGE and dialyzed them against 10 mM Tris and 150 mM NaCl (pH 7.4) at 4 °C for at least 12 h using a 14 kDa cutoff membrane. Purified protein was used for P, P++ and PP.}
+\pdfbookmark[2]{Table S9b. Enzyme preparations for acetophenone reduction}{navTable9b}
+\tabtitle{S9b}{Enzyme preparations for acetophenone reduction}
+\note{Zinc equivalents are relative to the enzyme. The codes apply to Tables S10 and S11 and Figs. S7 and S8.}
+\par\addvspace{5bp}{\fontsize{10.2}{12.2}\selectfont\renewcommand{\arraystretch}{1.58}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{30pt}p{132pt}p{220pt}@{}}\toprule
+\textbf{Code} & \textbf{Preparation} & \textbf{Treatment}\\\midrule
+E & Crude extract & Clarified lysate before affinity purification.\\
+P & Purified enzyme & No added zinc.\\
+P++ & Direct zinc addition & Add 1.5 equivalents of zinc immediately before the assay.\\
+PP & Zinc treatment and dialysis & Add 10 equivalents of zinc and dialyze for 12 h before the assay.\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf30}{}\label{pgleaf30}
+\head{}
+\bodytext{We calculated apparent yield from the concentrations of acetophenone (T) and the two 1-phenylethanol enantiomers (R and \textit{S}).}
+{\centering Apparent yield (\%) = 100 × \ratioSI{\caSI{R} + \caSI{S}}{\caSI{T} + \caSI{R} + \caSI{S}}\par}
+\pdfbookmark[2]{Table S10. Maximum apparent yield and paired enantiomeric excess (\%)}{navTable10}
+\tabtitle{S10}{Maximum apparent yield and paired enantiomeric excess (\%)}
+\note{Bold marks the highest unrounded yield. Ties retain both paired values. An absent substrate peak was assigned zero concentration. 0\textsuperscript{*} denotes undetectable product, <1 a nonzero yield rounded to zero, and a dash a missing or undefined result.}
+\par\addvspace{5bp}{\fontsize{9.96}{11.96}\selectfont\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccccccc@{}}\toprule
+\textbf{Protein} & \textbf{E} & \textbf{P} & \textbf{P++} & \textbf{PP} & \textbf{Max.} & \textbf{Preparation} & \textbf{Paired |\textit{ee}|}\\\midrule
+9LIN & 100 & 99 & \textbf{100} & \textbf{100} & 100 & P++ / PP & \textit{R} 98 / \textit{R} 97\\
+1M65 & 55 & 55 & \textbf{100} & \textbf{100} & 100 & P++ / PP & \textit{S} 21 / \textit{S} 50\\
+1KOP & 29 & 64 & \textbf{74} & 71 & 74 & P++ & \textit{S} 83\\
+Q04RQ6 & 1 & 51 & 54 & \textbf{62} & 62 & PP & \textit{R} 97\\
+1JDI & 4 & 4 & 7 & \textbf{19} & 19 & PP & \textit{S} 31\\
+9DGH & 3 & 1 & 3 & \textbf{29} & 29 & PP & \textit{S} 10\\
+1PS6 & 1 & 1 & 3 & \textbf{17} & 17 & PP & \textit{S} 6\\
+Q49744 & 1 & 3 & 4 & \textbf{10} & 10 & PP & \textit{S} 77\\
+3LUO & 4 & 4 & \textbf{7} & 6 & 7 & P++ & \textit{R} 17\\
+3FUA & 0\textsuperscript{*} & 0\textsuperscript{*} & 0\textsuperscript{*} & \textbf{7} & 7 & PP & \textit{R} 6\\
+1QX0 & 1 & 1 & 3 & \textbf{6} & 6 & PP & \textit{S} 35\\
+4E5V & 0\textsuperscript{*} & 0\textsuperscript{*} & 2 & \textbf{6} & 6 & PP & \textit{S} 21\\
+2PEB & 0\textsuperscript{*} & 0\textsuperscript{*} & 0\textsuperscript{*} & \textbf{6} & 6 & PP & \textit{R} 9\\
+2FQP & 0\textsuperscript{*} & <1 & 1 & \textbf{3} & 3 & PP & \textit{R} 10\\
+1B57 & — & 0\textsuperscript{*} & 1 & \textbf{3} & 3 & PP & \textit{S} 8\\
+2P6Y & 0\textsuperscript{*} & 0\textsuperscript{*} & 2 & \textbf{2} & 2 & PP & \textit{R} 3\\
+Q21A54 & 1 & <1 & 1 & \textbf{2} & 2 & PP & —\\
+6J4C & 0\textsuperscript{*} & 0\textsuperscript{*} & \textbf{2} & 2 & 2 & P++ & —\\
+7Y7O & \textbf{2} & 0\textsuperscript{*} & 1 & 1 & 2 & E & —\\
+1TXL & 1 & 1 & \textbf{1} & 1 & 1 & P++ & —\\
+6Z2D & \textbf{<1} & 0\textsuperscript{*} & 0\textsuperscript{*} & <1 & <1 & E & —\\
+Q9WYK8 & \textbf{<1} & 0\textsuperscript{*} & 0\textsuperscript{*} & 0\textsuperscript{*} & <1 & E & —\\
+3H3E & 0\textsuperscript{*} & \textbf{<1} & 0\textsuperscript{*} & 0\textsuperscript{*} & <1 & P & —\\
+7U5Q & 0\textsuperscript{*} & 0\textsuperscript{*} & 0\textsuperscript{*} & 0\textsuperscript{*} & 0\textsuperscript{*} & — & —\\
+1PQ4 & — & 0\textsuperscript{*} & 0\textsuperscript{*} & 0\textsuperscript{*} & 0\textsuperscript{*} & — & —\\
+1JDI (no IPTG) & 32 & 19 & 37 & \textbf{43} & 43 & PP & \textit{R} 58\\
+Empty vector & \textbf{1} & 0\textsuperscript{*} & — & 0\textsuperscript{*} & 1 & E & —\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf31}{}\label{pgleaf31}
+\head{}
+\bodytext{For each preparation, we calculated the absolute enantiomeric excess from the same injection that gave the maximum apparent yield. The larger concentration identifies the tentative major enantiomer.}
+{\centering |\textit{ee}| (\%) = 100 × \ratioSI{|\caSI{R} − \caSI{S}|}{\caSI{R} + \caSI{S}}\par}
+\pdfbookmark[2]{Table S11. Enantiomeric excess (\%) at each maximum yield}{navTable11}
+\tabtitle{S11}{Enantiomeric excess (\%) at each maximum yield}
+\note{\textit{R} and \textit{S} identify the major enantiomer. Bold marks the result paired with the highest yield. A dash indicates a missing run or an undefined or unreported \textit{ee}. We did not assign \textit{ee} below 2\% yield or when either product peak was absent.}
+\par\addvspace{5bp}{\fontsize{10.2}{12.2}\selectfont\renewcommand{\arraystretch}{1.32}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccc@{}}\toprule
+\textbf{Protein} & \textbf{E} & \textbf{P} & \textbf{P++} & \textbf{PP}\\\midrule
+9LIN & \textit{R} 98 & \textit{R} 99 & \textbf{R 98} & \textbf{R 97}\\
+1M65 & \textit{S} 10 & \textit{R} 4 & \textbf{S 21} & \textbf{S 50}\\
+1KOP & \textit{S} 83 & \textit{S} 83 & \textbf{S 83} & \textit{S} 80\\
+Q04RQ6 & — & \textit{R} 98 & \textit{R} 97 & \textbf{R 97}\\
+1JDI & — & \textit{S} 42 & \textit{S} 60 & \textbf{S 31}\\
+9DGH & \textit{R} 56 & — & \textit{R} 17 & \textbf{S 10}\\
+1PS6 & — & — & \textit{S} 7 & \textbf{S 6}\\
+Q49744 & — & \textit{S} 75 & \textit{S} 80 & \textbf{S 77}\\
+3LUO & \textit{R} 66 & \textit{R} 28 & \textbf{R 17} & \textit{R} 7\\
+3FUA & — & — & — & \textbf{R 6}\\
+1QX0 & — & — & \textit{S} 23 & \textbf{S 35}\\
+4E5V & — & — & \textit{S} 9 & \textbf{S 21}\\
+2PEB & — & — & — & \textbf{R 9}\\
+2FQP & — & — & — & \textbf{R 10}\\
+1B57 & — & — & — & \textbf{S 8}\\
+2P6Y & — & — & — & \textbf{R 3}\\
+Q21A54 & — & — & — & \textbf{—}\\
+6J4C & — & — & \textbf{—} & —\\
+7Y7O & \textbf{—} & — & — & —\\
+1TXL & — & — & \textbf{—} & —\\
+6Z2D & \textbf{—} & — & — & —\\
+Q9WYK8 & \textbf{—} & — & — & —\\
+3H3E & — & \textbf{—} & — & —\\
+7U5Q & — & — & — & —\\
+1PQ4 & — & — & — & —\\
+1JDI (no IPTG) & \textit{R} 93 & \textit{R} 90 & \textit{R} 83 & \textbf{R 58}\\
+Empty vector & \textbf{—} & — & — & —\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf32}{}\label{pgleaf32}
+\hypertarget{profiles}{}
+\noindent\textbf{Mean apparent yield}\quad E 8.80\%\quad P 11.35\%\quad P++ 14.63\%\quad PP 18.15\%\par
+{\fontsize{9.5}{12}\selectfont Means include 9LIN and exclude uninduced 1JDI. Sample sizes were 23 for E and 25 each for P, P++ and PP.\par}
+\smallskip
+{\centering\includegraphics[width=416.7pt,height=277pt,keepaspectratio]{fig/lines.pdf}\par}
+\pdfbookmark[2]{Fig. S7. Maximum apparent yields by preparation}{navFigure7}
+\legend{S7}{Maximum apparent yields by preparation}{E, crude extract. P, purified enzyme. P++, purified enzyme with direct zinc addition. PP, zinc-treated enzyme after dialysis (Table S9b). The inset expands the lower end of the yield scale.}
+\bigskip
+\pdfbookmark[2]{Table S12. Activity labels in TestSet-1}{navTable12}
+\tabtitle{S12}{Activity labels in TestSet-1}
+\note{Proteins with a maximum apparent yield of at least 10\% after rounding to the nearest whole percentage point were classified as active.}
+\par\addvspace{5bp}{\fontsize{9.96}{11.96}\selectfont\renewcommand{\arraystretch}{1.48}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}\toprule
+\textbf{Group} & \textbf{Active} & \textbf{Inactive} & \textbf{Total}\\\midrule
+Library candidates & 7 & 17 & 24\\
+Positive control & 1 & 0 & 1\\
+TestSet-1 & 8 & 17 & 25\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf33}{}\label{pgleaf33}
+\hypertarget{traces}{}
+\pdfbookmark[1]{2.5 Chromatograms by protein and preparation}{sectraces}
+\sectionnameSI{2.5 Chromatograms by protein and preparation}
+\head{}
+\pdfbookmark[2]{Fig. S8. GC–FID traces by protein and preparation}{navFigure8}
+{\centering\includegraphics[width=416.7pt,height=575pt,keepaspectratio]{fig/overlay0.pdf}\par}
+\clearpage\hypertarget{leaf34}{}\label{pgleaf34}
+\head{}
+{\centering\includegraphics[width=416.7pt,height=575pt,keepaspectratio]{fig/overlay1.pdf}\par}
+\clearpage\hypertarget{leaf35}{}\label{pgleaf35}
+\head{}
+{\centering\includegraphics[width=416.7pt,height=574pt,keepaspectratio]{fig/trace00.pdf}\par}
+\clearpage\hypertarget{leaf36}{}\label{pgleaf36}
+\head{}
+{\centering\includegraphics[width=416.7pt,height=574pt,keepaspectratio]{fig/trace01.pdf}\par}
+\clearpage\hypertarget{leaf37}{}\label{pgleaf37}
+\head{}
+{\centering\includegraphics[width=416.7pt,height=574pt,keepaspectratio]{fig/trace02.pdf}\par}
+\clearpage\hypertarget{leaf38}{}\label{pgleaf38}
+\head{}
+{\centering\includegraphics[width=416.7pt,height=574pt,keepaspectratio]{fig/trace03.pdf}\par}
+\clearpage\hypertarget{leaf39}{}\label{pgleaf39}
+\head{}
+{\centering\includegraphics[width=416.7pt,height=574pt,keepaspectratio]{fig/trace04.pdf}\par}
+\clearpage\hypertarget{leaf40}{}\label{pgleaf40}
+\head{}
+{\centering\includegraphics[width=416.7pt,height=574pt,keepaspectratio]{fig/trace05.pdf}\par}
+\clearpage\hypertarget{leaf41}{}\label{pgleaf41}
+\head{}
+{\centering\includegraphics[width=416.7pt,height=574pt,keepaspectratio]{fig/trace06.pdf}\par}
+\clearpage\hypertarget{leaf42}{}\label{pgleaf42}
+\head{}
+{\centering\includegraphics[width=416.7pt,height=574pt,keepaspectratio]{fig/trace07.pdf}\par}
+\clearpage\hypertarget{leaf43}{}\label{pgleaf43}
+\head{}
+{\centering\includegraphics[width=416.7pt,height=574pt,keepaspectratio]{fig/trace08.pdf}\par}
+\clearpage\hypertarget{leaf44}{}\label{pgleaf44}
+\head{}
+{\centering\includegraphics[width=416.7pt,height=574pt,keepaspectratio]{fig/trace09.pdf}\par}
+\clearpage\hypertarget{leaf45}{}\label{pgleaf45}
+\head{}
+{\centering\includegraphics[width=416.7pt,height=574pt,keepaspectratio]{fig/trace10.pdf}\par}
+\clearpage\hypertarget{leaf46}{}\label{pgleaf46}
+\head{}
+{\centering\includegraphics[width=416.7pt,height=574pt,keepaspectratio]{fig/trace11.pdf}\par}
+\clearpage\hypertarget{leaf47}{}\label{pgleaf47}
+\head{}
+{\centering\includegraphics[width=416.7pt,height=574pt,keepaspectratio]{fig/trace12.pdf}\par}
+\legend{S8}{GC–FID traces for the 25 TestSet-1 proteins}{The first two pages overlay the 98 runs selected in Table S10. Within each window, traces share a signal scale and retain their original retention times. The individual traces that follow show E and P above P++ and PP (Table S9b), with independent scales for substrate and product. Yield and |\textit{ee}| come from the same run. An asterisk denotes undetectable product. A dash denotes an unavailable trace or undetermined \textit{ee}.}
+\par\addvspace{5bp}{\bodyfont\href{run:GC_traces.pdf}{\underline{Supplementary File 8. Full chromatograms and repeat injections}}\par}
+\par\addvspace{5bp}{\bodyfont\href{run:GC_raw.zip}{\underline{Supplementary File 7. Original GC–FID files}}\par}
+\clearpage\hypertarget{leaf48}{}\label{pgleaf48}
+\hypertarget{native}{}
+\pdfbookmark[1]{2.6 Native reactions and ketone reduction}{secnative}
+\sectionnameSI{2.6 Native reactions and ketone reduction}
+\head{}
+\pdfbookmark[2]{Fig. S9. Native reactions of the selected zinc enzymes and their mechanistic similarities to zinc-mediated ketone reduction}{navFigure9}
+\bodytext{YcdX (1M65) hydrolyzes 4-nitrophenyl phosphate in vitro (Fig. S9A). Its physiological substrate remains uncertain\textsuperscript{46}. Q04RQ6 is annotated as glyoxalase II. In this reaction, metal-bound hydroxide attacks the thioester carbonyl of \textit{S}-D-lactoylglutathione. Collapse of the tetrahedral intermediate releases D-lactate and glutathione (Fig. S9B)\textsuperscript{26, 27}.}
+\bodytext{AraD (1JDI) cleaves the C3–C4 bond of L-ribulose 5-phosphate. The zinc-stabilized enolate adds to the opposite face of the aldehyde, restoring the bond with inversion at C4 (Fig. S9C)\textsuperscript{28, 45}.}
+\medskip
+{\centering\includegraphics[width=416.7pt,height=396pt,keepaspectratio]{fig/native1.pdf}\par}
+\clearpage\hypertarget{leaf49}{}\label{pgleaf49}
+\head{}
+\bodytext{The parent aldolase of the engineered variant 9DGH cleaves L-rhamnulose 1-phosphate to give lactaldehyde and dihydroxyacetone phosphate (Fig. S9D). In the reverse reaction, a metal-stabilized enolate adds to the aldehyde\textsuperscript{1, 47}.}
+\bodytext{PdxA (1PS6) oxidizes the C3 alcohol of 4-phosphooxy-L-threonine. A nicotinamide cofactor accepts hydride. Decarboxylation yields aminoacetone phosphate (Fig. S9E)\textsuperscript{48}. Q49744 is annotated as a putative RNase Z. The family reaction cleaves the phosphodiester bond at the 3′ end of a tRNA precursor (Fig. S9F)\textsuperscript{3, 49}.}
+\medskip
+{\centering\includegraphics[width=416.7pt,height=392pt,keepaspectratio]{fig/native2.pdf}\par}
+\clearpage\hypertarget{leaf50}{}\label{pgleaf50}
+\head{}
+\sub{Comparison with acetophenone reduction}
+\bodytext{Ji and co-workers proposed that phenylsilane reacts with zinc-bound hydroxide in human carbonic anhydrase II (hCAII) to form a zinc hydride (Fig. S9G). Addition of hydride to acetophenone gives an alkoxide that releases 1-phenylethanol upon protonation\textsuperscript{8}. Designed metallo-ketoreductases (dMKRs) also catalyze this net reduction with phenylsilane\textsuperscript{6}.}
+\bodytext{The closest analogy is the change in geometry at the electrophilic carbonyl carbon. Hydroxide in B, an enolate in C and in the reverse of D, and hydride in G each convert a planar carbonyl into a tetrahedral center. In both AraD and asymmetric ketone reduction, the face of carbonyl attack determines the configuration at the hydroxyl-bearing carbon. In A and F the nucleophile attacks phosphorus. In E the alcohol donates hydride to the cofactor. Activity toward acetophenone alone does not establish a zinc hydride intermediate in any of the six candidates.}
+\medskip
+{\centering\includegraphics[width=416.7pt,height=201pt,keepaspectratio]{fig/native3.pdf}\par}
+\legend{S9}{Native reactions of the selected zinc enzymes and their mechanistic similarities to zinc-mediated ketone reduction}{(A) Phosphate ester hydrolysis. (B) Thioester hydrolysis. HS–R denotes glutathione. (C) C4 epimerization. (D) Retro-aldol cleavage by the parent aldolase. (E) Oxidation and decarboxylation. (F) Pre-tRNA processing inferred from family annotation. (G) Proposed mechanism of silane-mediated ketone reduction catalyzed by human carbonic anhydrase II, involving a zinc hydride intermediate, as reported by Ji et al.\textsuperscript{8}}
+\clearpage\hypertarget{leaf51}{}\label{pgleaf51}
+\hypertarget{models}{}
+\pdfbookmark[0]{3. Model training}{bmodels}
+\head{3. Model training}
+\pdfbookmark[1]{3.1 Training datasets and activity labels}{secmodels}
+\sectionnameSI{3.1 Training datasets and activity labels}
+\pdfbookmark[2]{Table S13. Dataset-1 activities of designed metallo-ketoreductases}{navTable13}
+\tabtitle{S13}{Dataset-1 activities of designed metallo-ketoreductases}
+\note{Xu et al.\textsuperscript{6} tested 52 designs with acetophenone. Roman numerals identify design families. These designs have no natural parent enzyme or assigned EC number. In both training sets, a reported yield or conversion of at least 10\% before rounding defined an active protein. Substrates and conditions varied across studies.}
+\par\addvspace{5bp}{\fontsize{9.96}{11.96}\selectfont\renewcommand{\arraystretch}{1.32}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccccccc@{}}\toprule
+\textbf{Design} & \textbf{Family} & \textbf{Yield (\%)} & \textbf{Class} & \textbf{Design} & \textbf{Family} & \textbf{Yield (\%)} & \textbf{Class}\\\midrule
+dMKR-1 & I & 55 & active & dMKR-27 & VII & 3 & inactive\\
+dMKR-2 & I & 12 & active & dMKR-28 & VII & 2 & inactive\\
+dMKR-3 & II & 2 & inactive & dMKR-29 & VII & 3 & inactive\\
+dMKR-4 & II & 7 & inactive & dMKR-30 & VII & 24 & active\\
+dMKR-5 & II & 2 & inactive & dMKR-31 & VII & 5 & inactive\\
+dMKR-6 & III & 2 & inactive & dMKR-32 & VII & 6 & inactive\\
+dMKR-7 & VII & 23 & active & dMKR-33 & VII & 6 & inactive\\
+dMKR-8 & VII & 6 & inactive & dMKR-34 & VII & 2 & inactive\\
+dMKR-9 & VII & 9 & inactive & dMKR-35 & VII & 11 & active\\
+dMKR-10 & VII & 2 & inactive & dMKR-36 & VII & 1 & inactive\\
+dMKR-11 & VII & 13 & active & dMKR-37 & VII & 1 & inactive\\
+dMKR-12 & VII & 2 & inactive & dMKR-38 & VII & 1 & inactive\\
+dMKR-13 & VII & 51 & active & dMKR-39 & VII & 1 & inactive\\
+dMKR-14 & VII & 1 & inactive & dMKR-40 & VII & 7 & inactive\\
+dMKR-15 & VII & 12 & active & dMKR-41 & VII & 1 & inactive\\
+dMKR-16 & IV & 3 & inactive & dMKR-42 & VII & 29 & active\\
+dMKR-17 & V & 2 & inactive & dMKR-43 & VII & 1 & inactive\\
+dMKR-18 & V & 1 & inactive & dMKR-44 & VII & 9 & inactive\\
+dMKR-19 & V & 2 & inactive & dMKR-45 & VII & 1 & inactive\\
+dMKR-20 & V & 1 & inactive & dMKR-46 & VII & 26 & active\\
+dMKR-21 & V & 2 & inactive & dMKR-47 & VII & 1 & inactive\\
+dMKR-22 & V & 4 & inactive & dMKR-48 & VII & 19 & active\\
+dMKR-23 & V & 1 & inactive & dMKR-49 & VII & 28 & active\\
+dMKR-24 & VI & 1 & inactive & dMKR-50 & VII & 83 & active\\
+dMKR-25 & VII & 1 & inactive & dMKR-51 & VII & 19 & active\\
+dMKR-26 & VII & 5 & inactive & dMKR-52 & VII & 2 & inactive\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf52}{}\label{pgleaf52}
+\pdfbookmark[2]{Table S14a. Dataset-2 proteins and reported activities}{navTable14a}
+\tabtitle{S14a}{Dataset-2 proteins and reported activities}
+\note{Maxima are reported yields or conversions. Conversion measures substrate consumption and yield measures product formation. The two coincide for selective, stoichiometric conversion with complete recovery. We retained the published endpoints (\href{run:Proteins.xlsx}{\underline{Proteins.xlsx}}). A dagger marks calculated yields, > a lower bound and a dash an unassigned EC number.}
+\par\addvspace{5bp}{\fontsize{8.9}{10.9}\selectfont\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{119pt}lllllp{58pt}@{}}\toprule
+\textbf{Protein or variant} & \textbf{Parent} & \textbf{Accession} & \textbf{Parent EC} & \textbf{Max. (\%)} & \textbf{Class} & \textbf{Refs.}\\\midrule
+3D92 & hCAII & P00918 & 4.2.1.1 & >99 & active & 8, 31, 41\\
+3MDZ & hCAVII & P43166 & 4.2.1.1 & 67 & active & 8\\
+3D0N & hCAXIII & Q8N1Q1 & 4.2.1.1 & 21 & active & 8\\
+1YKF & TbSADH & P14941 & 1.1.1.80 & >99 & active & 9, 37, 40\\
+3JV7 & RrADH-A & 3JV7 & 1.1.1.1 & >99 & active & 29, 30, 33, 38, 39, 44\\
+GcAPRD F56I W288A & GcAPRD & 6ISV & — & 96 & active & 34, 35\\
+GcAPRD W288A & GcAPRD & 6ISV & — & 85 & active & 34, 35\\
+TbSADH A85G I86A & TbSADH & P14941 & 1.1.1.80 & >99 & active & 9\\
+TbSADH A85G I86A C295A & TbSADH & P14941 & 1.1.1.80 & 99 & active & 9\\
+TbSADH A85G I86A Q101A & TbSADH & P14941 & 1.1.1.80 & >99 & active & 9\\
+4C4O & CPCR2 & 4C4O & 1.1.1.1 & 97.1 & active & 43\\
+TbSADH A85G & TbSADH & P14941 & 1.1.1.80 & 6 & inactive & 9\\
+TbSADH A85G I86A C295S & TbSADH & P14941 & 1.1.1.80 & 86 & active & 9\\
+TbSADH A85G I86A L294A & TbSADH & P14941 & 1.1.1.80 & 38 & active & 9\\
+TbSADH A85G I86A L294S & TbSADH & P14941 & 1.1.1.80 & 28 & active & 9\\
+TbSADH A85G I86A Q101S & TbSADH & P14941 & 1.1.1.80 & 79 & active & 9\\
+TbSADH A85G I86A W110A & TbSADH & P14941 & 1.1.1.80 & 42 & active & 9\\
+TbSADH A85G I86A W110S & TbSADH & P14941 & 1.1.1.80 & 17 & active & 9\\
+TbSADH I86A & TbSADH & P14941 & 1.1.1.80 & 13 & active & 9\\
+6IE0 & BsBDHA & 6IE0 & 1.1.1.4 & 99 & active & 36\\
+GcAPRD F56A W288A & GcAPRD & 6ISV & — & 83 & active & 34\\
+SsADH 1R37 & SsADH & 1R37 & 1.1.1.1 & 9.6 & inactive & 42\\
+hCAII ILKW & hCAII & P00918 & 4.2.1.1 & 0 & inactive & 8\\
+hCAII IVVW & hCAII & P00918 & 4.2.1.1 & 1.5 & inactive & 8\\
+hCAII LIVW & hCAII & P00918 & 4.2.1.1 & 0 & inactive & 8\\
+hCAII LLVW & hCAII & P00918 & 4.2.1.1 & 0 & inactive & 8\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf53}{}\label{pgleaf53}
+\tabtitle{S14a \textit{(continued)}}{Dataset-2 proteins and reported activities}
+\par\addvspace{5bp}{\fontsize{8.9}{10.9}\selectfont\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{119pt}lllllp{58pt}@{}}\toprule
+\textbf{Protein or variant} & \textbf{Parent} & \textbf{Accession} & \textbf{Parent EC} & \textbf{Max. (\%)} & \textbf{Class} & \textbf{Refs.}\\\midrule
+hCAII VIIW & hCAII & P00918 & 4.2.1.1 & 6 & inactive & 8\\
+hCAII VVKL & hCAII & P00918 & 4.2.1.1 & 0 & inactive & 8\\
+CpCR WT & CpCR & 3WLE & 1.1.1.1 & 28 & active & 7\\
+CpCR L34A & CpCR & 3WLE & 1.1.1.1 & 35 & active & 7\\
+CpCR L34A W116A & CpCR & 3WLE & 1.1.1.1 & 99 & active & 7\\
+CpCR L34A W116C & CpCR & 3WLE & 1.1.1.1 & 30 & active & 7\\
+CpCR L34A W116D & CpCR & 3WLE & 1.1.1.1 & 28 & active & 7\\
+CpCR L34A W116N & CpCR & 3WLE & 1.1.1.1 & 10 & active & 7\\
+CpCR L34A W116T & CpCR & 3WLE & 1.1.1.1 & 26 & active & 7\\
+CpCR L34A L262A & CpCR & 3WLE & 1.1.1.1 & 43 & active & 7\\
+CpCR L34A L262G & CpCR & 3WLE & 1.1.1.1 & 12 & active & 7\\
+CpCR L34A L262H & CpCR & 3WLE & 1.1.1.1 & 5 & inactive & 7\\
+CpCR L34A F285C & CpCR & 3WLE & 1.1.1.1 & 20 & active & 7\\
+CpCR L34A W286S & CpCR & 3WLE & 1.1.1.1 & 30 & active & 7\\
+CpCR L34A F285C W286S & CpCR & 3WLE & 1.1.1.1 & 35 & active & 7\\
+CpCR L34A W116T F285C W286S & CpCR & 3WLE & 1.1.1.1 & 39 & active & 7\\
+CpCR L34A F285A W286A & CpCR & 3WLE & 1.1.1.1 & 8 & inactive & 7\\
+CpCR L34A W116V & CpCR & 3WLE & 1.1.1.1 & 33 & active & 7\\
+CpCR L34A L262W & CpCR & 3WLE & 1.1.1.1 & 12 & active & 7\\
+hCAII VFFW & hCAII & P00918 & 4.2.1.1 & 0 & inactive & 8\\
+hCAII ILFK & hCAII & P00918 & 4.2.1.1 & 0 & inactive & 8\\
+hCAII IFFK & hCAII & P00918 & 4.2.1.1 & 0 & inactive & 8\\
+hCAII LVFR & hCAII & P00918 & 4.2.1.1 & 0 & inactive & 8\\
+KRED39 & KRED39 & Q2MJT8 & 1.1.1.2 & 14† & active & 32\\
+KRED37 & KRED37 & Q6YBW1 & 1.1.1.1 & 45† & active & 32\\
+\bottomrule\end{tabular*}\par}
+\pdfbookmark[2]{Table S14b. Activity counts by dataset}{navTable14b}
+\tabtitle{S14b}{Activity counts by dataset}
+\note{\href{run:Proteins.xlsx}{\underline{Proteins.xlsx}} lists all 128 proteins and their activity labels. TestSet-1 follows the criterion in Table S12.}
+\par\addvspace{5bp}{\fontsize{9.96}{11.96}\selectfont\renewcommand{\arraystretch}{1.48}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}\toprule
+\textbf{Dataset} & \textbf{Active} & \textbf{Inactive} & \textbf{Total}\\\midrule
+Dataset-1 & 14 & 38 & 52\\
+Dataset-2 & 37 & 14 & 51\\
+Combined training set & 51 & 52 & 103\\
+TestSet-1 & 8 & 17 & 25\\
+All proteins & 59 & 69 & 128\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf54}{}\label{pgleaf54}
+\pdfbookmark[2]{Table S14c. Functions and source organisms of training proteins}{navTable14c}
+\tabtitle{S14c}{Functions and source organisms of training proteins}
+\note{The 103 training records are grouped by parent enzyme. The 52 \textit{de novo} designs have no natural parent or source species\textsuperscript{6}. Functions and EC numbers describe the reference enzymes\textsuperscript{1, 3}. The Training 103 worksheet in \href{run:Proteins.xlsx}{\underline{Proteins.xlsx}} lists each protein. GcAPRD lacks a complete EC assignment. The KRED39 annotation is from UniSave (Q2MJT8, version 69).}
+{\fontsize{9.7bp}{12bp}\selectfont\renewcommand{\arraystretch}{1.09}\setlength{\tabcolsep}{3.3bp}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{75bp}rp{86bp}lp{146bp}@{}}\toprule
+\textbf{Protein} & \textbf{n} & \textbf{Source species} & \textbf{EC} & \textbf{Reference function}\\\midrule
+\raggedright dMKR 1–52 & 52 & \raggedright — & — & \raggedright Designed for ketone reduction\tabularnewline[6bp]
+\raggedright hCAII\newline\href{https://www.rcsb.org/structure/3D92}{3D92} & 11 & \raggedright \textit{Homo sapiens} & 4.2.1.1 & \raggedright Carbonic anhydrase II. Reversible hydration of CO\textsubscript{2}.\tabularnewline[6bp]
+\raggedright hCAVII\newline\href{https://www.rcsb.org/structure/3MDZ}{3MDZ} & 1 & \raggedright \textit{Homo sapiens} & 4.2.1.1 & \raggedright Carbonic anhydrase VII. Reversible hydration of CO\textsubscript{2}.\tabularnewline[6bp]
+\raggedright hCAXIII\newline\href{https://www.rcsb.org/structure/3D0N}{3D0N} & 1 & \raggedright \textit{Homo sapiens} & 4.2.1.1 & \raggedright Carbonic anhydrase XIII. Reversible hydration of CO\textsubscript{2}.\tabularnewline[6bp]
+\raggedright TbSADH\newline\href{https://www.rcsb.org/structure/1YKF}{1YKF} & 12 & \raggedright \textit{Thermoanaerobacter brockii} & 1.1.1.80 & \raggedright Reversible oxidation of secondary alcohols to ketones\tabularnewline[6bp]
+\raggedright RrADH-A\newline\href{https://www.rcsb.org/structure/3JV7}{3JV7} & 1 & \raggedright \textit{Rhodococcus ruber} & 1.1.1.1 & \raggedright Alcohol dehydrogenase. Reversible alcohol oxidation.\tabularnewline[6bp]
+\raggedright GcAPRD\newline\href{https://www.rcsb.org/structure/6ISV}{6ISV} & 3 & \raggedright \textit{Geotrichum candidum} & — & \raggedright Acetophenone reduction to 1-phenylethanol\tabularnewline[6bp]
+\raggedright CPCR2\newline\href{https://www.rcsb.org/structure/4C4O}{4C4O} & 1 & \raggedright \textit{Candida parapsilosis} & 1.1.1.1 & \raggedright Reduction of ketones to secondary alcohols\tabularnewline[6bp]
+\raggedright BsBDHA\newline\href{https://www.rcsb.org/structure/6IE0}{6IE0} & 1 & \raggedright \textit{Bacillus subtilis} & 1.1.1.4 & \raggedright Reversible reduction of acetoin to (2R,3R)-butanediol\tabularnewline[6bp]
+\raggedright SsADH\newline\href{https://www.rcsb.org/structure/1R37}{1R37} & 1 & \raggedright \textit{Sulfolobus solfataricus} & 1.1.1.1 & \raggedright Alcohol dehydrogenase. Reversible alcohol oxidation.\tabularnewline[6bp]
+\raggedright CpCR\newline\href{https://www.rcsb.org/structure/3WLE}{3WLE} & 17 & \raggedright \textit{Candida parapsilosis} & 1.1.1.1 & \raggedright Stereoselective reduction of ketones to alcohols\tabularnewline[6bp]
+\raggedright KRED39\newline\href{https://rest.uniprot.org/unisave/Q2MJT8?format=txt&versions=69}{Q2MJT8} & 1 & \raggedright \textit{Thermoanaerobacter ethanolicus} & 1.1.1.2 & \raggedright Reversible oxidation of secondary alcohols to ketones\tabularnewline[6bp]
+\raggedright KRED37\newline\href{https://www.uniprot.org/uniprotkb/Q6YBW1/entry}{Q6YBW1} & 1 & \raggedright \textit{Rhodococcus erythropolis} & 1.1.1.1 & \raggedright Alcohol dehydrogenase. Reversible alcohol oxidation.\tabularnewline[6bp]
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf55}{}\label{pgleaf55}
+\hypertarget{inputs}{}
+\pdfbookmark[1]{3.2 Structural descriptors}{secinputs}
+\sectionnameSI{3.2 Structural descriptors}
+\pdfbookmark[2]{Table S15. Structural descriptors for the 128 proteins}{navTable15}
+\tabtitle{S15}{Structural descriptors for the 128 proteins}
+\note{The 118 descriptors are grouped by the properties they describe\textsuperscript{11–21}. Each column summarizes the unscaled values for Dataset-1 (52 proteins), Dataset-1\&2 (103) or TestSet-1 (25). The first number is the arithmetic mean. The second is the sample standard deviation (SD) across proteins, in the same units as the descriptor. \href{run:Features.xlsx}{\underline{Features.xlsx}} follows the same order and contains the complete 128 × 118 matrix.}
+{\centering Mean = Σ\textit{x}/\textit{n},\qquad SD = [Σ(\textit{x} − mean)²/(\textit{n} − 1)]\textsuperscript{1/2}.\par}
+\note{For each descriptor, x is its value for one protein and n is the number of proteins in the column. A negative mean denotes a negative average value of a signed descriptor, such as net charge.}
+\par\addvspace{5bp}{\fontsize{9.9}{11.9}\selectfont\renewcommand{\arraystretch}{1.63}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{150pt}rp{216pt}@{}}\toprule
+\textbf{Category} & \textbf{Features} & \textbf{Example or definition}\\\midrule
+\hyperlink{catA}{A. Local structure and metal coordination} & 40 & Contacts per atom (5 Å), heavy-atom density (8 Å), and Zn geometry\\
+\hyperlink{catB}{B. Hydrophobicity and solvent exposure} & 32 & KD hydropathy standard deviation (15 Å) and hydrophobic burial proxy (8 Å)\\
+\hyperlink{catC}{C. Acidic or basic residues and second coordination shell} & 21 & Buried ionizable fraction and local ionizable-residue measures\\
+\hyperlink{catD}{D. Pockets and channels} & 15 & fpocket α-sphere count and CAVER channel count\\
+\hyperlink{catE}{E. Charge and electrostatics} & 10 & Reference charge and nearest negative group\\
+Total & 118 & Complete across the training and test sets\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf56}{}\label{pgleaf56}
+\tabtitle{S15 \textit{(continued)}}{Structural descriptors}
+\hypertarget{catA}{}
+\sub{A. Local structure and metal coordination (n = 40)}
+\par\addvspace{5bp}{\fontsize{9.12}{11.12}\selectfont\renewcommand{\arraystretch}{1.27}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}\toprule
+\textbf{Feature (mean ± SD)} & \textbf{Dataset-1} & \textbf{Dataset-1\&2} & \textbf{TestSet-1}\\\midrule
+CarbonCentroid\_15A\_Residues & 71.8 ± 3.32 & 81.8 ± 11.3 & 68.3 ± 13.7\\
+Clean\_3His & 1 ± 0 & 0.631 ± 0.485 & 1 ± 0\\
+Coordination\_Donors2.5A\_Count & 3.15 ± 0.364 & 2.94 ± 0.461 & 3.12 ± 0.332\\
+Coordination\_Donors2.5A\_N & 3 ± 0 & 2.26 ± 0.97 & 2.96 ± 0.2\\
+Coordination\_Donors2.5A\_O & 0.154 ± 0.364 & 0.427 ± 0.497 & 0.16 ± 0.374\\
+Coordination\_Donors2.5A\_S & 0 ± 0 & 0.252 ± 0.458 & 0 ± 0\\
+Coordination\_Donors3A\_Count & 3.17 ± 0.382 & 3.08 ± 0.303 & 3.24 ± 0.523\\
+Coordination\_Donors3A\_N & 3 ± 0 & 2.26 ± 0.97 & 3.04 ± 0.2\\
+Coordination\_Donors3A\_O & 0.173 ± 0.382 & 0.437 ± 0.498 & 0.2 ± 0.5\\
+Coordination\_Donors3A\_S & 0 ± 0 & 0.379 ± 0.507 & 0 ± 0\\
+Coordination\_FourthDonorDistance\_A & 3.78 ± 0.691 & 3.69 ± 0.507 & 3.59 ± 0.654\\
+Density\_AtomsPerA3\_5A & 0.0345 ± 0.00448 & 0.0343 ± 0.00366 & 0.0394 ± 0.00596\\
+Density\_AtomsPerA3\_8A & 0.042 ± 0.00328 & 0.0415 ± 0.00288 & 0.0413 ± 0.00662\\
+Density\_AtomsPerA3\_10A & 0.0459 ± 0.00377 & 0.0463 ± 0.00374 & 0.0417 ± 0.00771\\
+Density\_AtomsPerA3\_15A & 0.0371 ± 0.0025 & 0.0424 ± 0.00572 & 0.0369 ± 0.0077\\
+Density\_HeavyAtoms\_5A & 18.1 ± 2.35 & 18 ± 1.92 & 20.6 ± 3.12\\
+Density\_HeavyAtoms\_8A & 90 ± 7.03 & 89 ± 6.17 & 88.6 ± 14.2\\
+Density\_HeavyAtoms\_10A & 192 ± 15.8 & 194 ± 15.6 & 175 ± 32.3\\
+Density\_HeavyAtoms\_15A & 524 ± 35.4 & 599 ± 80.9 & 522 ± 109\\
+Density\_InterResidueContactsPerAtom\_5A & 3.64 ± 0.689 & 3.66 ± 0.68 & 3.91 ± 1.07\\
+Density\_InterResidueContactsPerAtom\_8A & 6.47 ± 0.519 & 6.62 ± 0.457 & 6.8 ± 0.894\\
+Density\_InterResidueContactsPerAtom\_10A & 8.37 ± 0.388 & 8.26 ± 0.508 & 8.19 ± 0.959\\
+Density\_InterResidueContactsPerAtom\_15A & 10 ± 0.233 & 9.94 ± 0.283 & 9.45 ± 0.625\\
+Density\_Residues\_5A & 4.25 ± 1.27 & 4.76 ± 1.08 & 5.04 ± 1.43\\
+Density\_Residues\_8A & 23.2 ± 1.85 & 21.6 ± 2.44 & 19.5 ± 3.83\\
+Density\_Residues\_10A & 40.1 ± 2.73 & 41.3 ± 2.46 & 34.1 ± 6.84\\
+Density\_Residues\_15A & 83.4 ± 4.99 & 101 ± 19.5 & 86.5 ± 18.3\\
+dmkr50\_core\_similarity & 0.934 ± 0.185 & 0.623 ± 0.445 & 0.872 ± 0.22\\
+dmkr50\_distance\_similarity & 0.982 ± 0.0213 & 0.872 ± 0.171 & 0.884 ± 0.0441\\
+dmkr50\_mixed\_similarity & 83.3 ± 9.37 & 63.1 ± 26.4 & 73 ± 10.6\\
+dmkr50\_residue\_similarity & 0.564 ± 0.164 & 0.416 ± 0.213 & 0.427 ± 0.118\\
+HeavyAtom\_15A\_Residues & 83.4 ± 4.99 & 101 ± 19.5 & 86.8 ± 18.4\\
+Interaction\_DispersionContactProxy8A & 97.8 ± 15 & 97.5 ± 15.6 & 108 ± 29.4\\
+Interaction\_PolarContactCount8A & 13.5 ± 2.15 & 14.3 ± 1.94 & 14.2 ± 5.74\\
+Interaction\_VdWOverlapSquared8A\_A2 & 0.404 ± 0.152 & 0.543 ± 0.3 & 0.628 ± 0.669\\
+kop1\_shell2\_similarity & 49 ± 9.45 & 51.9 ± 10.3 & 42.5 ± 17.5\\
+Zn\_5A\_ResidueCount & 4.25 ± 1.27 & 4.76 ± 1.08 & 5 ± 1.44\\
+Zn\_His\_D1\_A & 2.14 ± 0.0102 & 2.1 ± 0.058 & 2.03 ± 0.112\\
+Zn\_Shell5\_Residues & 4.25 ± 1.27 & 4.76 ± 1.08 & 5.08 ± 1.41\\
+Zn\_Shell8\_Residues & 23.2 ± 1.85 & 21.6 ± 2.44 & 19.6 ± 3.85\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf57}{}\label{pgleaf57}
+\tabtitle{S15 \textit{(continued)}}{Structural descriptors}
+\hypertarget{catB}{}
+\sub{B. Hydrophobicity and solvent exposure (n = 32)}
+\par\addvspace{5bp}{\fontsize{9.12}{11.12}\selectfont\renewcommand{\arraystretch}{1.52}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}\toprule
+\textbf{Feature (mean ± SD)} & \textbf{Dataset-1} & \textbf{Dataset-1\&2} & \textbf{TestSet-1}\\\midrule
+Hydrophobicity\_Eisenberg\_Max\_8A & 1.34 ± 0.103 & 1.26 ± 0.131 & 1.2 ± 0.167\\
+Hydrophobicity\_Eisenberg\_Mean\_8A & 0.32 ± 0.133 & 0.2 ± 0.163 & -0.0298 ± 0.176\\
+Hydrophobicity\_Eisenberg\_Mean\_15A & 0.216 ± 0.094 & 0.285 ± 0.0993 & 0.129 ± 0.109\\
+Hydrophobicity\_Eisenberg\_Min\_8A & -2 ± 0.813 & -1.95 ± 0.738 & -1.54 ± 0.785\\
+Hydrophobicity\_Eisenberg\_Std\_8A & 0.814 ± 0.141 & 0.814 ± 0.127 & 0.81 ± 0.21\\
+Hydrophobicity\_Eisenberg\_Std\_15A & 1.01 ± 0.0714 & 0.929 ± 0.107 & 0.934 ± 0.107\\
+Hydrophobicity\_KD\_Max\_8A & 4.46 ± 0.103 & 4.29 ± 0.262 & 3.94 ± 0.682\\
+Hydrophobicity\_KD\_Mean\_8A & 0.642 ± 0.404 & 0.147 ± 0.606 & -0.928 ± 0.555\\
+Hydrophobicity\_KD\_Mean\_15A & 0.487 ± 0.298 & 0.531 ± 0.237 & -0.0599 ± 0.315\\
+Hydrophobicity\_KD\_Min\_8A & -4.2 ± 0.458 & -4.17 ± 0.424 & -3.91 ± 0.471\\
+Hydrophobicity\_KD\_Std\_8A & 2.86 ± 0.155 & 2.81 ± 0.238 & 2.71 ± 0.437\\
+Hydrophobicity\_KD\_Std\_15A & 3.06 ± 0.0858 & 2.97 ± 0.13 & 3.01 ± 0.192\\
+Hydrophobicity\_PositiveKDFraction\_8A & 0.539 ± 0.0715 & 0.439 ± 0.118 & 0.278 ± 0.11\\
+Hydrophobicity\_PositiveKDFraction\_15A & 0.514 ± 0.058 & 0.496 ± 0.0507 & 0.392 ± 0.0563\\
+Solvation\_BuriedFraction\_5A & 0.519 ± 0.239 & 0.643 ± 0.223 & 0.53 ± 0.34\\
+Solvation\_BuriedFraction\_8A & 0.549 ± 0.103 & 0.634 ± 0.12 & 0.557 ± 0.191\\
+Solvation\_BuriedFraction\_10A & 0.488 ± 0.0545 & 0.614 ± 0.137 & 0.548 ± 0.165\\
+Solvation\_BuriedFraction\_15A & 0.41 ± 0.0361 & 0.542 ± 0.137 & 0.495 ± 0.142\\
+Solvation\_LocalSASA\_5A\_A2 & 95.9 ± 31.4 & 82.2 ± 28.8 & 123 ± 67.7\\
+Solvation\_LocalSASA\_8A\_A2 & 592 ± 133 & 448 ± 183 & 511 ± 179\\
+Solvation\_LocalSASA\_10A\_A2 & 1.32e+03 ± 110 & 940 ± 400 & 955 ± 287\\
+Solvation\_LocalSASA\_15A\_A2 & 3.42e+03 ± 286 & 2.73e+03 ± 745 & 2.82e+03 ± 700\\
+Solvation\_MeanRSA\_5A & 0.114 ± 0.0381 & 0.0916 ± 0.0376 & 0.122 ± 0.0776\\
+Solvation\_MeanRSA\_8A & 0.14 ± 0.0321 & 0.109 ± 0.0413 & 0.139 ± 0.0667\\
+Solvation\_MeanRSA\_10A & 0.173 ± 0.0198 & 0.12 ± 0.0564 & 0.15 ± 0.0623\\
+Solvation\_MeanRSA\_15A & 0.219 ± 0.0132 & 0.155 ± 0.0657 & 0.176 ± 0.0576\\
+SolvEnergy\_HydrophobicBurialProxy\_8A & 6.09e+03 ± 1.06e+03 & 4.92e+03 ± 1.65e+03 & 3.04e+03 ± 1.57e+03\\
+SolvEnergy\_HydrophobicBurialProxy\_15A & 2.19e+04 ± 1.79e+03 & 2.74e+04 ± 5.92e+03 & 1.96e+04 ± 5.72e+03\\
+zn\_depth\_A & 3.27 ± 0.233 & 3.44 ± 0.271 & 3.46 ± 0.248\\
+Zn\_SASA\_A2 & 19.8 ± 5.7 & 17.3 ± 5.46 & 14.2 ± 6.23\\
+Zn\_Shell5\_Hydrophobic & 0.75 ± 0.86 & 0.515 ± 0.726 & 0.56 ± 0.821\\
+Zn\_Shell5\_Polar & 3.15 ± 0.415 & 3.21 ± 0.435 & 3.68 ± 0.802\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf58}{}\label{pgleaf58}
+\tabtitle{S15 \textit{(continued)}}{Structural descriptors}
+\hypertarget{catC}{}
+\sub{C. Acidic or basic residues and second coordination shell (n = 21)}
+\par\addvspace{5bp}{\fontsize{9.12}{11.12}\selectfont\renewcommand{\arraystretch}{1.65}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}\toprule
+\textbf{Feature (mean ± SD)} & \textbf{Dataset-1} & \textbf{Dataset-1\&2} & \textbf{TestSet-1}\\\midrule
+AcidBase\_ARG\_Count\_8A & 0.846 ± 0.724 & 0.67 ± 0.648 & 0.68 ± 0.988\\
+AcidBase\_ARG\_Count\_15A & 6.02 ± 2.09 & 4.63 ± 2.11 & 3.56 ± 2.16\\
+AcidBase\_ASP\_Count\_8A & 0.0962 ± 0.298 & 0.767 ± 0.941 & 1.36 ± 1.19\\
+AcidBase\_ASP\_Count\_15A & 2.85 ± 1.21 & 4.1 ± 2.93 & 4.28 ± 2.82\\
+AcidBase\_BuriedIonizableFraction\_8A & 0.389 ± 0.188 & 0.603 ± 0.264 & 0.477 ± 0.21\\
+AcidBase\_BuriedIonizableFraction\_15A & 0.13 ± 0.0702 & 0.328 ± 0.213 & 0.339 ± 0.137\\
+AcidBase\_GLU\_Count\_8A & 1.31 ± 0.506 & 1.29 ± 0.478 & 1.44 ± 1.08\\
+AcidBase\_GLU\_Count\_15A & 6.58 ± 1.26 & 5.15 ± 1.75 & 4.64 ± 2.23\\
+AcidBase\_HIS\_Count\_8A & 3.15 ± 0.5 & 2.71 ± 0.976 & 3.88 ± 1.33\\
+AcidBase\_HIS\_Count\_15A & 3.4 ± 0.664 & 4.28 ± 1.24 & 5.92 ± 1.61\\
+AcidBase\_IntrinsicPKaMean\_8A & 6.69 ± 0.807 & 6.58 ± 0.615 & 6.4 ± 0.879\\
+AcidBase\_IntrinsicPKaMean\_15A & 7.4 ± 0.585 & 7.38 ± 0.501 & 7.31 ± 0.546\\
+AcidBase\_IonizableCount\_8A & 5.77 ± 1.5 & 6.5 ± 1.36 & 8.44 ± 2.55\\
+AcidBase\_IonizableCount\_15A & 20.8 ± 4.3 & 23.2 ± 4.98 & 25.4 ± 7.22\\
+AcidBase\_LYS\_Count\_8A & 0.0769 ± 0.334 & 0.214 ± 0.435 & 0.16 ± 0.374\\
+AcidBase\_LYS\_Count\_15A & 0.942 ± 1.61 & 1.19 ± 1.9 & 2.56 ± 2.08\\
+SecondShell\_Ionizable\_Count & 5.44 ± 1.55 & 5.64 ± 1.27 & 6.88 ± 3.48\\
+SecondShell\_Ionizable\_MeanRSA & 0.306 ± 0.0819 & 0.194 ± 0.13 & 0.168 ± 0.0701\\
+SecondShell\_Ionizable\_WeightedRSA & 0.293 ± 0.0841 & 0.18 ± 0.13 & 0.157 ± 0.0645\\
+Zn\_Shell5\_Acidic & 0.308 ± 0.466 & 0.777 ± 0.671 & 0.64 ± 0.49\\
+Zn\_Shell5\_Basic & 0.0192 ± 0.139 & 0.243 ± 0.431 & 0.08 ± 0.277\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf59}{}\label{pgleaf59}
+\tabtitle{S15 \textit{(continued)}}{Structural descriptors}
+\hypertarget{catD}{}
+\sub{D. Pockets and channels (n = 15)}
+\par\addvspace{5bp}{\fontsize{9.12}{11.12}\selectfont\renewcommand{\arraystretch}{1.59}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}\toprule
+\textbf{Feature (mean ± SD)} & \textbf{Dataset-1} & \textbf{Dataset-1\&2} & \textbf{TestSet-1}\\\midrule
+caver\_channel\_count & 3.42 ± 1.13 & 8.36 ± 8.2 & 5.56 ± 12.7\\
+Fpocket\_NearestAlphaSphere\_A & 2.38 ± 0.487 & 2.81 ± 0.606 & 4.8 ± 2.43\\
+Fpocket\_ZnSlice\_ProjectedArea\_A2 & 21.9 ± 12 & 52.9 ± 69.9 & 20.7 ± 43\\
+Fpocket\_ZnSlice\_Vertices & 36.2 ± 12.8 & 40.5 ± 25.5 & 15.7 ± 25.7\\
+Pocket\_AlphaSpheres & 112 ± 31.5 & 158 ± 92.8 & 100 ± 84.2\\
+Pocket\_ApolarSASA\_A2 & 188 ± 64.6 & 292 ± 208 & 212 ± 136\\
+Pocket\_Druggability & 0.723 ± 0.102 & 0.583 ± 0.235 & 0.289 ± 0.282\\
+Pocket\_LocalFreeVolume8A\_Probe1p4\_A3 & 163 ± 68.8 & 151 ± 56.3 & 279 ± 210\\
+Pocket\_MinDistToZn\_A & 2.14 ± 0.043 & 1.08 ± 1.08 & 1.73 ± 2.64\\
+Pocket\_PolarSASA\_A2 & 132 ± 69.9 & 195 ± 142 & 183 ± 142\\
+Pocket\_RayBestBottleneckProxy\_A & 1.07 ± 0.391 & 0.88 ± 0.414 & 1.32 ± 0.638\\
+Pocket\_RayOpenFraction\_Probe0A & 0.0823 ± 0.0339 & 0.0603 ± 0.0347 & 0.114 ± 0.0896\\
+Pocket\_RayOpenFraction\_Probe1.4A & 0.000977 ± 0.00217 & 0.000493 ± 0.00161 & 0.0142 ± 0.02\\
+Pocket\_TotalSASA\_A2 & 319 ± 123 & 487 ± 342 & 394 ± 269\\
+Pocket\_Volume\_A3 & 630 ± 264 & 962 ± 686 & 877 ± 668\\
+\bottomrule\end{tabular*}\par}
+\bigskip
+\hypertarget{catE}{}
+\sub{E. Charge and electrostatics (n = 10)}
+\par\addvspace{5bp}{\fontsize{9.12}{11.12}\selectfont\renewcommand{\arraystretch}{1.59}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}\toprule
+\textbf{Feature (mean ± SD)} & \textbf{Dataset-1} & \textbf{Dataset-1\&2} & \textbf{TestSet-1}\\\midrule
+Electrostatic\_ReferenceChargeSum\_8A & -0.192 ± 0.864 & -0.949 ± 1.02 & -1.62 ± 1.77\\
+Electrostatic\_ReferenceChargeSum\_15A & -2.14 ± 2.76 & -3.04 ± 4.42 & -2.32 ± 3.02\\
+Electrostatic\_ZnFieldMagnitudeProxy\_8A & 0.0405 ± 0.0338 & 0.0734 ± 0.0475 & 0.0639 ± 0.0565\\
+Electrostatic\_ZnFieldMagnitudeProxy\_15A & 0.0453 ± 0.0337 & 0.0763 ± 0.047 & 0.0661 ± 0.0514\\
+Electrostatic\_ZnPotentialProxy\_8A & -0.0474 ± 0.117 & -0.241 ± 0.238 & -0.245 ± 0.259\\
+Electrostatic\_ZnPotentialProxy\_15A & -0.206 ± 0.214 & -0.387 ± 0.376 & -0.302 ± 0.301\\
+nearest\_negative\_A & 5.11 ± 1.43 & 3.8 ± 1.76 & 4.29 ± 1.23\\
+net\_charge\_5A & -0.223 ± 0.351 & -0.975 ± 0.997 & -0.54 ± 0.51\\
+SolvEnergy\_ChargeBurialPenaltyProxy\_8A & 1.68 ± 0.869 & 2.57 ± 1.2 & 3.09 ± 1.71\\
+SolvEnergy\_ChargeBurialPenaltyProxy\_15A & 10.3 ± 2.11 & 10.9 ± 2.27 & 10.7 ± 4.9\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf60}{}\label{pgleaf60}
+\hypertarget{dev}{}
+\pdfbookmark[1]{3.3 Classifier selection}{secdev}
+\sectionnameSI{3.3 Classifier selection}
+\pdfbookmark[2]{Table S16. Model families and development grid}{navTable16}
+\tabtitle{S16}{Model families and development grid}
+\note{We evaluated the same 1,440 configurations for each training set using ten repeats of five-fold cross-validation. Scaling and feature selection used only the training folds. All configurations were valid for Dataset-1. For Dataset-1\&2, 72 could not select 13 descriptors at the 0.50 correlation limit, leaving 1,368 valid configurations.}
+\par\addvspace{5bp}{\fontsize{9.2}{11.2}\selectfont\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{101pt}p{248pt}r@{}}\toprule
+\textbf{Component} & \textbf{Choices or settings} & \textbf{Count}\\\midrule
+Scaling & Z-score, robust, uniform quantile, normal quantile & 4\\
+Absolute Pearson threshold & 0.50, 0.60, 0.70, 0.80 & 4\\
+Number of features & 5, 7, 9, 11, 13 & 5\\
+L2 logistic regression & C = 0.005, 0.02, 0.05, 0.2, 1.0. L-BFGS, initial limit 5,000 iterations. & 5\\
+Linear SVM & C = 0.015, 0.05, 0.15, 0.5, 1.0. L2 penalty, squared hinge loss, inverse-frequency class weights. & 5\\
+Random forest & 200 bootstrap trees, Gini criterion and floor(√k) features per split. Maximum leaves (3 or 5) × minimum samples per leaf (3 or 5) gives four combinations. & 4\\
+Gradient boosting & 25 or 50 rounds and minimum leaf size 3 or 5. Learning rate 0.05, 80\% subsampling, at most 3 leaves per tree. & 4\\
+Total & 4 scalings × 4 correlation limits × 5 feature counts × 18 classifier settings (5 LR + 5 SVM + 4 RF + 4 GBT). & 1440\\
+\bottomrule\end{tabular*}\par}
+\sub{Selection score}
+{\centering \textit{G} = mean validation AP − 0.03 (\textit{k} − 5)/8 − 0.30 max(0, \textit{d} − 0.05) − 0.30 max(0, \textit{s} − 0.04).\par}
+\note{We ranked configurations by mean validation average precision (AP) after three penalties. The penalty for k descriptors rises from 0 at five to 0.03 at thirteen. The mean training minus validation AP gap d penalizes overfitting above 0.05. The SD s of the ten repeat means penalizes instability above 0.04. Each excess is weighted by 0.30.}
+\note{\href{run:Models.xlsx}{\underline{Models.xlsx}} contains 1,440 rows in each of Grid 1 (Dataset-1) and Grid 1 and 2 (Dataset-1\&2). The Figure 5 sheet gives the best valid G per classifier, feature count and correlation limit in main Fig. 5A and B.}
+\clearpage\hypertarget{leaf61}{}\label{pgleaf61}
+\hypertarget{compare}{}
+\pdfbookmark[0]{4. Model performance and feature analysis}{bcompare}
+\head{4. Model performance and feature analysis}
+\pdfbookmark[1]{4.1 Classification performance and threshold choice}{seccompare}
+\sectionnameSI{4.1 Classification performance and threshold choice}
+\pdfbookmark[2]{Table S17. Development and test performance by classifier}{navTable17}
+\tabtitle{S17}{Development and test performance by classifier}
+\note{We selected the highest G within each classifier family (Table S16). Bold indicates the overall winner for each training set. Average precision (AP) weights precision at each cutoff by the gain in recall. Dev. AP measures validation performance and Test AP measures performance on TestSet-1. The Matthews correlation coefficient (MCC) ranges from −1 for complete disagreement to +1 for perfect agreement. F1 is the harmonic mean of precision and recall.}
+\par\addvspace{5bp}{\fontsize{9.1}{11.1}\selectfont\renewcommand{\arraystretch}{1.47}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrrrr@{}}\toprule
+\textbf{Training set} & \textbf{Model} & \textbf{k} & \textbf{Dev. AP} & \textbf{G} & \textbf{Test AP} & \textbf{MCC} & \textbf{F1} & \textbf{TP} & \textbf{FN} & \textbf{FP} & \textbf{TN}\\\midrule
+Dataset-1 & \textbf{LR} & 5 & 0.6802 & 0.6793 & 0.3454 & -0.1400 & 0.0000 & 0 & 8 & 1 & 16\\
+Dataset-1 & SVM & 5 & 0.6634 & 0.6597 & 0.3326 & -0.2368 & 0.1333 & 1 & 7 & 6 & 11\\
+Dataset-1 & RF & 5 & 0.6558 & 0.5977 & 0.3380 & -0.1400 & 0.0000 & 0 & 8 & 1 & 16\\
+Dataset-1 & GBT & 5 & 0.6396 & 0.5555 & 0.3330 & -0.1400 & 0.0000 & 0 & 8 & 1 & 16\\
+Dataset-1\&2 & LR & 9 & 0.7516 & 0.7127 & 0.4106 & 0.1991 & 0.5000 & 5 & 3 & 7 & 10\\
+Dataset-1\&2 & SVM & 11 & 0.7563 & 0.7115 & 0.3464 & -0.2533 & 0.0000 & 0 & 8 & 3 & 14\\
+Dataset-1\&2 & \textbf{RF} & 13 & 0.8086 & 0.7458 & 0.6687 & 0.4901 & 0.6667 & 6 & 2 & 4 & 13\\
+Dataset-1\&2 & GBT & 7 & 0.7765 & 0.7328 & 0.3827 & -0.0275 & 0.3810 & 4 & 4 & 9 & 8\\
+\bottomrule\end{tabular*}\par}
+\bigskip
+{\centering\includegraphics[width=416.7pt,height=210pt,keepaspectratio]{fig/conf.pdf}\par}
+\pdfbookmark[2]{Fig. S10. Confusion matrices for the eight models}{navFigure10}
+\legend{S10}{Confusion matrices for the eight models}{Rows give observed classes and columns give predictions for TestSet-1. Active proteins are true positives (TP) or false negatives (FN). Inactive proteins are false positives (FP) or true negatives (TN). Activity required a probability above 0.50 or an SVM margin above zero.}
+\clearpage\hypertarget{leaf62}{}\label{pgleaf62}
+\hypertarget{roc}{}
+\bodytext{The ideal ROC point is (0, 1), with no false positives and all active proteins recovered. Model-1 tracks the chance diagonal (Fig. S11A, AUC 0.515). Model-2 ranks active proteins higher (Fig. S11B, AUC 0.750). At 0.50, it recovers 6/8 active proteins with 4/17 false positives.}
+\bodytext{At 0.50, Model-1 selects only one inactive protein (Fig. S11C). The last active protein ranks 22nd. Selecting the top 22 maximizes F1 (0.533), but precision is only 8/22. Lowering the threshold improves recall without correcting the weak ranking.}
+\bodytext{For Model-2 (Fig. S11D), selecting ten at 0.50 gives precision 0.600 and recall 0.750. Selecting seven gives 0.714 and 0.625. Both maximize F1 (0.667) on the observed Pareto frontier. Neither improves one metric without sacrificing the other. We retained 0.50 for both models to avoid tuning on the test set. A new cutoff should be chosen on validation predictions using the assay budget or the cost of missed hits, then evaluated on independent proteins.}
+{\centering\includegraphics[width=416.7pt,height=265pt,keepaspectratio]{fig/curves.pdf}\par}
+\pdfbookmark[2]{Fig. S11. ROC and precision–recall curves}{navFigure11}
+\legend{S11}{ROC and precision–recall curves}{(A, B) Receiver operating characteristic curves and area under the curve (AUC). (C, D) Precision versus recall. Circles mark 0.50 and stars mark maximum F1. Dashed lines indicate chance performance or equal F1.}
+\clearpage\hypertarget{leaf63}{}\label{pgleaf63}
+\hypertarget{assoc}{}
+\pdfbookmark[1]{4.2 Feature contributions and associations with activity}{secassoc}
+\sectionnameSI{4.2 Feature contributions and associations with activity}
+\pdfbookmark[2]{Table S18. Feature ablation and validation performance}{navTable18}
+\tabtitle{S18}{Feature ablation and validation performance}
+\note{In this ablation experiment, we removed one descriptor at a time and refitted the model to assess how much that descriptor added beyond the remaining features. ΔAP is validation average precision after removing a descriptor minus that of the full model on the same split. Negative values indicate poorer ranking after removal. Means use 50 paired splits. SD measures variation among the ten repeat means.}
+\par\addvspace{5bp}{\fontsize{8.8}{10.8}\selectfont\renewcommand{\arraystretch}{1.4}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{174pt}rrr@{}}\toprule
+\textbf{Training set} & \textbf{Omitted descriptor} & \textbf{AP after omission} & \textbf{Mean ΔAP} & \textbf{SD of ΔAP}\\\midrule
+Dataset-1 & \raggedright Ray bottleneck (Å) & 0.6854 & −0.0657 & 0.0474\\
+Dataset-1 & \raggedright Free volume (8 Å) & 0.7500 & −0.0011 & 0.0164\\
+Dataset-1 & \raggedright Buried ionizable fraction (15 Å) & 0.7553 & +0.0042 & 0.0167\\
+Dataset-1 & \raggedright Charge burial penalty (8 Å) & 0.7560 & +0.0049 & 0.0253\\
+Dataset-1 & \raggedright Distance to nearest negative group (Å) & 0.7593 & +0.0082 & 0.0112\\
+Dataset-1\&2 & \raggedright Pocket α-sphere count & 0.7739 & −0.0402 & 0.0072\\
+Dataset-1\&2 & \raggedright Contacts per atom (5 Å) & 0.7932 & −0.0210 & 0.0159\\
+Dataset-1\&2 & \raggedright Heavy-atom density (8 Å) & 0.8009 & −0.0132 & 0.0245\\
+Dataset-1\&2 & \raggedright KD hydropathy SD (15 Å) & 0.8036 & −0.0105 & 0.0150\\
+Dataset-1\&2 & \raggedright Hydrophobic burial (8 Å) & 0.8082 & −0.0060 & 0.0180\\
+Dataset-1\&2 & \raggedright CAVER channel count & 0.8105 & −0.0037 & 0.0121\\
+Dataset-1\&2 & \raggedright dMKR-50 similarity & 0.8120 & −0.0022 & 0.0155\\
+Dataset-1\&2 & \raggedright His count (8 Å) & 0.8150 & +0.0009 & 0.0143\\
+Dataset-1\&2 & \raggedright Heavy-atom density (10 Å) & 0.8153 & +0.0011 & 0.0169\\
+Dataset-1\&2 & \raggedright Reference charge sum (8 Å) & 0.8172 & +0.0030 & 0.0132\\
+Dataset-1\&2 & \raggedright Glu count (15 Å) & 0.8192 & +0.0050 & 0.0168\\
+Dataset-1\&2 & \raggedright Eisenberg mean (15 Å) & 0.8210 & +0.0068 & 0.0181\\
+Dataset-1\&2 & \raggedright Hydrophobic burial (15 Å) & 0.8222 & +0.0080 & 0.0153\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf64}{}\label{pgleaf64}
+\head{}
+\pdfbookmark[2]{Table S19. Feature weights and activity across all 128 proteins}{navTable19}
+\tabtitle{S19}{Feature weights and activity across all 128 proteins}
+\note{Training r correlates a descriptor with the binary activity label. Logistic regression β gives the change in log odds per training SD. Random forest importance (MDI) measures the mean decrease in impurity and has no direction. A near-zero correlation can mask a nonlinear response.}
+\note{We coded active as 1 and inactive as 0. Pooled r is the point-biserial correlation for all 128 records. Within r uses values and labels centered within Dataset-1, Dataset-2 and TestSet-1 to remove differences in group means. These exploratory comparisons include training data.}
+\note{Two-sided P estimates how often shuffling labels within each set gives an equally large absolute within-set correlation (100,000 shuffles). Smaller P values give stronger evidence against random association. Adjusted P controls the false discovery rate across 18 comparisons by the Benjamini–Hochberg method.}
+\sub{Dataset-1, logistic regression (n = 52)}
+\par\addvspace{5bp}{\fontsize{9.2}{11.2}\selectfont\renewcommand{\arraystretch}{1.19}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccccc@{}}\toprule
+\textbf{Descriptor} & \textbf{Train r} & \textbf{β} & \textbf{Pooled r} & \textbf{Within r} & \textbf{P} & \textbf{Adj. P}\\\midrule
+Ray bottleneck (Å) & 0.442 & 0.223 & −0.110 & 0.111 & 0.224 & 0.289\\
+Free volume (8 Å) & 0.422 & 0.193 & 0.041 & 0.175 & 0.057 & 0.103\\
+Buried ionizable fraction (15 Å) & −0.394 & −0.190 & 0.357 & −0.024 & 0.798 & 0.877\\
+Charge burial penalty (8 Å) & −0.304 & −0.150 & 0.238 & 0.014 & 0.877 & 0.877\\
+Distance to nearest negative group (Å) & 0.386 & 0.201 & −0.298 & 0.016 & 0.861 & 0.877\\
+\bottomrule\end{tabular*}\par}
+\sub{Dataset-1\&2, random forest (n = 103)}
+\par\addvspace{5bp}{\fontsize{9.2}{11.2}\selectfont\renewcommand{\arraystretch}{1.19}\setlength{\tabcolsep}{2.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccccc@{}}\toprule
+\textbf{Descriptor} & \textbf{Train r} & \textbf{MDI} & \textbf{Pooled r} & \textbf{Within r} & \textbf{P} & \textbf{Adj. P}\\\midrule
+Pocket α-sphere count & 0.450 & 0.058 & 0.344 & 0.161 & 0.072 & 0.118\\
+Contacts per atom (5 Å) & −0.336 & 0.045 & −0.210 & −0.221 & 0.013 & 0.034\\
+Heavy-atom density (8 Å) & −0.413 & 0.067 & −0.255 & −0.238 & 0.008 & 0.026\\
+KD hydropathy SD (15 Å) & −0.561 & 0.140 & −0.533 & −0.380 & <0.001 & <0.001\\
+Hydrophobic burial (8 Å) & −0.479 & 0.090 & −0.318 & −0.213 & 0.017 & 0.038\\
+CAVER channel count & 0.490 & 0.062 & 0.428 & 0.272 & <0.001 & 0.004\\
+dMKR-50 similarity & −0.378 & 0.065 & −0.336 & −0.082 & 0.360 & 0.431\\
+His count (8 Å) & −0.582 & 0.101 & −0.429 & −0.300 & <0.001 & 0.004\\
+Heavy-atom density (10 Å) & −0.383 & 0.050 & −0.175 & −0.307 & <0.001 & 0.004\\
+Reference charge sum (8 Å) & −0.452 & 0.174 & −0.301 & −0.140 & 0.130 & 0.180\\
+Glu count (15 Å) & −0.406 & 0.024 & −0.362 & −0.141 & 0.126 & 0.180\\
+Eisenberg mean (15 Å) & 0.456 & 0.060 & 0.430 & 0.232 & 0.009 & 0.026\\
+Hydrophobic burial (15 Å) & 0.512 & 0.064 & 0.454 & 0.191 & 0.036 & 0.071\\
+\bottomrule\end{tabular*}\par}
+\clearpage\hypertarget{leaf65}{}\label{pgleaf65}
+\hypertarget{refs}{}
+\pdfbookmark[0]{References}{brefs}
+\head{References}
+\bibitemSI{1}{Berman, H. M.; Westbrook, J.; Feng, Z.; et al. The Protein Data Bank. Nucleic Acids Res. 2000, 28, 235–242. \href{https://doi.org/10.1093/nar/28.1.235}{doi: 10.1093/nar/28.1.235}.}
+\bibitemSI{2}{Varadi, M.; Anyango, S.; Deshpande, M.; et al. AlphaFold Protein Structure Database: Massively Expanding the Structural Coverage of Protein-Sequence Space with High-Accuracy Models. Nucleic Acids Res. 2022, 50, D439–D444. \href{https://doi.org/10.1093/nar/gkab1061}{doi: 10.1093/nar/gkab1061}.}
+\bibitemSI{3}{The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2025. Nucleic Acids Res. 2025, 53, D609–D617. \href{https://doi.org/10.1093/nar/gkae1010}{doi: 10.1093/nar/gkae1010}.}
+\bibitemSI{4}{van Kempen, M.; Kim, S. S.; Tumescheit, C.; et al. Fast and Accurate Protein Structure Search with Foldseek. Nat. Biotechnol. 2024, 42, 243–246. \href{https://doi.org/10.1038/s41587-023-01773-0}{doi: 10.1038/s41587-023-01773-0}.}
+\bibitemSI{5}{Smith, P. K.; Krohn, R. I.; Hermanson, G. T.; et al. Measurement of protein using bicinchoninic acid. Anal. Biochem. 1985, 150, 76–85. \href{https://doi.org/10.1016/0003-2697(85)90442-7}{doi: 10.1016/0003-2697(85)90442-7}.}
+\bibitemSI{6}{Xu, Y.; Li, Y.; Zheng, H.; Delfosse, E. S.; Gao, Y.; Baker, D.; Ji, P. De Novo Design of Miniature and Efficient Metallo-Ketoreductases. J. Am. Chem. Soc. 2026, 148, 21518–21529. \href{https://doi.org/10.1021/jacs.6c00732}{doi: 10.1021/jacs.6c00732}.}
+\bibitemSI{7}{Gu, J.; Li, L.; Wang, J.; Su, X.; Zou, M.; Xu, Y.; Nie, Y. Integrated engineering at distal site and active center regulates stereoselectivity and activity of carbonyl reductase towards N-Boc-pyrrolidone. Mol. Catal. 2024, 558, 114057. \href{https://doi.org/10.1016/j.mcat.2024.114057}{doi: 10.1016/j.mcat.2024.114057}.}
+\bibitemSI{8}{Ji, P.; Park, J.; Gu, Y.; Clark, D. S.; Hartwig, J. F. Abiotic reduction of ketones with silanes catalysed by carbonic anhydrase through an enzymatic zinc hydride. Nat. Chem. 2021, 13, 312–318. \href{https://doi.org/10.1038/s41557-020-00633-7}{doi: 10.1038/s41557-020-00633-7}.}
+\bibitemSI{9}{Qu, G.; Liu, B.; Jiang, Y.; Nie, Y.; Yu, H.; Sun, Z. Laboratory evolution of an alcohol dehydrogenase towards enantioselective reduction of difficult-to-reduce ketones. Bioresour. Bioprocess. 2019, 6, 18. \href{https://doi.org/10.1186/s40643-019-0253-9}{doi: 10.1186/s40643-019-0253-9}.}
+\bibitemSI{10}{Zhang, Y.; Skolnick, J. TM-align: A Protein Structure Alignment Algorithm Based on the TM-score. Nucleic Acids Res. 2005, 33, 2302–2309. \href{https://doi.org/10.1093/nar/gki524}{doi: 10.1093/nar/gki524}.}
+\bibitemSI{11}{Feehan, R.; Franklin, M. W.; Slusky, J. S. G. Machine Learning Differentiates Enzymatic and Non-Enzymatic Metals in Proteins. Nat. Commun. 2021, 12, 3712. \href{https://doi.org/10.1038/s41467-021-24070-3}{doi: 10.1038/s41467-021-24070-3}.}
+\bibitemSI{12}{Feehan, R.; Copeland, M.; Franklin, M. W.; Slusky, J. S. G. MAHOMES II: A Webserver for Predicting If a Metal Binding Site Is Enzymatic. Protein Sci. 2023, 32, e4626. \href{https://doi.org/10.1002/pro.4626}{doi: 10.1002/pro.4626}.}
+\bibitemSI{13}{Kyte, J.; Doolittle, R. F. A simple method for displaying the hydropathic character of a protein. J. Mol. Biol. 1982, 157, 105–132. \href{https://doi.org/10.1016/0022-2836(82)90515-0}{doi: 10.1016/0022-2836(82)90515-0}.}
+\bibitemSI{14}{Eisenberg, D.; Schwarz, E.; Komaromy, M.; Wall, R. Analysis of Membrane and Surface Protein Sequences with the Hydrophobic Moment Plot. J. Mol. Biol. 1984, 179, 125–142. \href{https://doi.org/10.1016/0022-2836(84)90309-7}{doi: 10.1016/0022-2836(84)90309-7}.}
+\bibitemSI{15}{Shrake, A.; Rupley, J. A. Environment and exposure to solvent of protein atoms. Lysozyme and insulin. J. Mol. Biol. 1973, 79, 351–371. \href{https://doi.org/10.1016/0022-2836(73)90011-9}{doi: 10.1016/0022-2836(73)90011-9}.}
+\bibitemSI{16}{Tien, M. Z.; Meyer, A. G.; Sydykova, D. K.; Spielman, S. J.; Wilke, C. O. Maximum Allowed Solvent Accessibilities of Residues in Proteins. PLOS ONE 2013, 8, e80635. \href{https://doi.org/10.1371/journal.pone.0080635}{doi: 10.1371/journal.pone.0080635}.}
+\bibitemSI{17}{Le Guilloux, V.; Schmidtke, P.; Tuffery, P. Fpocket: An Open Source Platform for Ligand Pocket Detection. BMC Bioinformatics 2009, 10, 168. \href{https://doi.org/10.1186/1471-2105-10-168}{doi: 10.1186/1471-2105-10-168}.}
+\bibitemSI{18}{Chovancova, E.; Pavelka, A.; Benes, P.; et al. CAVER 3.0: A Tool for the Analysis of Transport Pathways in Dynamic Protein Structures. PLOS Comput. Biol. 2012, 8, e1002708. \href{https://doi.org/10.1371/journal.pcbi.1002708}{doi: 10.1371/journal.pcbi.1002708}.}
+\bibitemSI{19}{Corso, G.; Stärk, H.; Jing, B.; Barzilay, R.; Jaakkola, T. DiffDock: Diffusion Steps, Twists, and Turns for Molecular Docking. International Conference on Learning Representations, 2023. https://arxiv.org/abs/2210.01776.}
+\bibitemSI{20}{Trott, O.; Olson, A. J. AutoDock Vina: Improving the Speed and Accuracy of Docking with a New Scoring Function, Efficient Optimization, and Multithreading. J. Comput. Chem. 2010, 31, 455–461. \href{https://doi.org/10.1002/jcc.21334}{doi: 10.1002/jcc.21334}.}
+\bibitemSI{21}{Eberhardt, J.; Santos-Martins, D.; Tillack, A. F.; Forli, S. AutoDock Vina 1.2.0: New Docking Methods, Expanded Force Field, and Python Bindings. J. Chem. Inf. Model. 2021, 61, 3891–3898. \href{https://doi.org/10.1021/acs.jcim.1c00203}{doi: 10.1021/acs.jcim.1c00203}.}
+\bibitemSI{22}{Pedregosa, F.; Varoquaux, G.; Gramfort, A.; et al. Scikit-learn: Machine Learning in Python. J. Mach. Learn. Res. 2011, 12, 2825–2830. https://jmlr.org/papers/v12/pedregosa11a.html.}
+\bibitemSI{23}{Fan, R.-E.; Chang, K.-W.; Hsieh, C.-J.; Wang, X.-R.; Lin, C.-J. LIBLINEAR: A Library for Large Linear Classification. J. Mach. Learn. Res. 2008, 9, 1871–1874. https://jmlr.org/papers/v9/fan08a.html.}
+\bibitemSI{24}{Breiman, L. Random Forests. Mach. Learn. 2001, 45, 5–32. \href{https://doi.org/10.1023/A:1010933404324}{doi: 10.1023/A:1010933404324}.}
+\bibitemSI{25}{Friedman, J. H. Greedy function approximation: A gradient boosting machine. Ann. Statist. 2001, 29, 1189–1232. \href{https://doi.org/10.1214/aos/1013203451}{doi: 10.1214/aos/1013203451}.}
+\bibitemSI{26}{Cameron, A. D.; Ridderström, M.; Olin, B.; Mannervik, B. Crystal Structure of Human Glyoxalase II and Its Complex with a Glutathione Thiolester Substrate Analogue. Structure 1999, 7, 1067–1078. \href{https://doi.org/10.1016/S0969-2126(99)80174-9}{doi: 10.1016/S0969-2126(99)80174-9}.}
+\bibitemSI{27}{Chen, S.-L.; Fang, W.-H.; Himo, F. Reaction Mechanism of the Binuclear Zinc Enzyme Glyoxalase II—A Theoretical Study. J. Inorg. Biochem. 2009, 103, 274–281. \href{https://doi.org/10.1016/j.jinorgbio.2008.10.016}{doi: 10.1016/j.jinorgbio.2008.10.016}.}
+\bibitemSI{28}{Johnson, A. E.; Tanner, M. E. Epimerization via Carbon−Carbon Bond Cleavage. l-Ribulose-5-phosphate 4-Epimerase as a Masked Class II Aldolase. Biochemistry 1998, 37, 5746–5754. \href{https://doi.org/10.1021/bi972984j}{doi: 10.1021/bi972984j}.}
+\bibitemSI{29}{Boldt, A.; Ansorge‐Schumacher, M. B. Formate Dehydrogenase from Rhodococcus jostii (RjFDH) – A High‐Performance Tool for NADH Regeneration. Advanced Synthesis \& Catalysis 2020, 362, 4109–4118. \href{https://doi.org/10.1002/adsc.202000536}{doi: 10.1002/adsc.202000536}.}
+\bibitemSI{30}{Ríos‐Lombardía, N.; Morís‐Menéndez, G.; Lavandera, I.; et al. Merging Organolithium Chemistry and Stereoselective Biocatalysis: Transformation of Aromatic Nitriles into Chiral Alcohols. Advanced Synthesis \& Catalysis 2024, 366, 3144–3152. \href{https://doi.org/10.1002/adsc.202400460}{doi: 10.1002/adsc.202400460}.}
+\bibitemSI{31}{Chen, R.; Kayrouz, C. S.; McAmis, E.; et al. Carbonic Anhydrase Variants Catalyze the Reduction of Dialkyl Ketones with High Enantioselectivity. Angew Chem Int Ed 2024, 63, e202407111. \href{https://doi.org/10.1002/anie.202407111}{doi: 10.1002/anie.202407111}.}
+\bibitemSI{32}{Voss, M.; Küng, R.; Hayashi, T.; et al. Multi‐faceted Set‐up of a Diverse Ketoreductase Library Enables the Synthesis of Pharmaceutically‐relevant Secondary Alcohols. ChemCatChem 2021, 13, 1538–1545. \href{https://doi.org/10.1002/cctc.202001871}{doi: 10.1002/cctc.202001871}.}
+\bibitemSI{33}{Filgueira, S.; López‐Gallego, F.; Gotor‐Fernández, V. Photobiocatalytic Linear Deracemization of β‐Hydroxynitriles. ChemSusChem 2026, 19, e71108. \href{https://doi.org/10.1002/cssc.71108}{doi: 10.1002/cssc.71108}.}
+\bibitemSI{34}{Tang, Z.; Takagi, Y.; Koesoema, A. A.; et al. Substrate expansion of Geotrichum candidum alcohol dehydrogenase towards diaryl ketones by mutation. Appl Microbiol Biotechnol 2024, 108, 545. \href{https://doi.org/10.1007/s00253-024-13375-0}{doi: 10.1007/s00253-024-13375-0}.}
+\bibitemSI{35}{Tang, Z.; Otárola Tejada, G. G.; Koesoema, A. A.; et al. Highly enantioselective reduction of benzophenones by engineered Geotrichum candidum alcohol dehydrogenase. Appl Microbiol Biotechnol 2026, 110, 48. \href{https://doi.org/10.1007/s00253-026-13717-0}{doi: 10.1007/s00253-026-13717-0}.}
+\bibitemSI{36}{Cui, Z. M.; Zhang, J. D.; Fan, X. J.; et al. Highly efficient bioreduction of 2-hydroxyacetophenone to (\textit{S})- and (\textit{R})-1-phenyl-1,2-ethanediol by two substrate tolerance carbonyl reductases with cofactor regeneration. Journal of Biotechnology 2017, 243, 1–9. \href{https://doi.org/10.1016/j.jbiotec.2016.12.016}{doi: 10.1016/j.jbiotec.2016.12.016}.}
+\bibitemSI{37}{Sang, X.; Tong, F.; Zeng, Z.; et al. A Biocatalytic Platform for the Synthesis of Enantiopure Propargylic Alcohols and Amines. Organic Letters 2022, 24, 4252–4257. \href{https://doi.org/10.1021/acs.orglett.2c01547}{doi: 10.1021/acs.orglett.2c01547}.}
+\bibitemSI{38}{Ascaso-Alegre, C.; Linacero-Gracia, Á.; Ferreira, P.; et al. A Multicatalytic Cascade for the Stereoselective Synthesis of 1,4-Chiral Nitro Alcohols. Org. Lett. 2026, 28, 879–883. \href{https://doi.org/10.1021/acs.orglett.5c05184}{doi: 10.1021/acs.orglett.5c05184}.}
+\bibitemSI{39}{Borzęcka, W.; Lavandera, I.; Gotor, V. Synthesis of Enantiopure Fluorohydrins Using Alcohol Dehydrogenases at High Substrate Concentrations. J. Org. Chem. 2013, 78, 7312–7317. \href{https://doi.org/10.1021/jo400962c}{doi: 10.1021/jo400962c}.}
+\bibitemSI{40}{Morra, S.; Pordea, A. Biocatalyst–artificial metalloenzyme cascade based on alcohol dehydrogenase. Chem. Sci. 2018, 9, 7447–7454. \href{https://doi.org/10.1039/C8SC02371A}{doi: 10.1039/C8SC02371A}.}
+\bibitemSI{41}{Cai, X.; Cui, D.; Chu, Y.; et al. A biocatalytic platform for the stereoselective synthesis of diverse atropisomeric compounds using engineered metalloenzymes. Science Advances 2026, 12, eaeg3025. \href{https://doi.org/10.1126/sciadv.aeg3025}{doi: 10.1126/sciadv.aeg3025}.}
+\bibitemSI{42}{Haq, S. F.; Shanbhag, A. P.; Karthikeyan, S.; et al. A strategy to identify a ketoreductase that preferentially synthesizes pharmaceutically relevant (\textit{S})-alcohols using whole-cell biotransformation. Microb Cell Fact 2018, 17, 192. \href{https://doi.org/10.1186/s12934-018-1036-2}{doi: 10.1186/s12934-018-1036-2}.}
+\bibitemSI{43}{Yamamoto, H.; Matsuyama, A.; Kobayashi, Y. Synthesis of Ethyl (\textit{R})-4-Chloro-3-hydroxybutanoate with RecombinantEscherichia coliCells Expressing (\textit{S})-Specific Secondary Alcohol Dehydrogenase. Bioscience, Biotechnology, and Biochemistry 2002, 66, 481–483. \href{https://doi.org/10.1271/bbb.66.481}{doi: 10.1271/bbb.66.481}.}
+\bibitemSI{44}{Varga, V.; Štefuca, V.; Mihálová, L.; et al. Recombinant Enzymatic Redox Systems for Preparation of Aroma Compounds by Biotransformation. Front. Microbiol. 2021, 12, 684640. \href{https://doi.org/10.3389/fmicb.2021.684640}{doi: 10.3389/fmicb.2021.684640}.}
+\bibitemSI{45}{Luo, Y.; Samuel, J.; Mosimann, S. C.; Lee, J. E.; Tanner, M. E.; Strynadka, N. C. J. The Structure of L-Ribulose-5-phosphate 4-Epimerase: An Aldolase-like Platform for Epimerization. Biochemistry 2001, 40, 14763–14771. \href{https://doi.org/10.1021/bi0112513}{doi: 10.1021/bi0112513}.}
+\bibitemSI{46}{Redelberger, D.; et al. YcdY Protein of Escherichia coli, an Atypical Member of the TorD Chaperone Family. J. Bacteriol. 2011, 193, 6512–6516. \href{https://doi.org/10.1128/JB.05927-11}{doi: 10.1128/JB.05927-11}.}
+\bibitemSI{47}{Kroemer, M.; Merkel, I.; Schulz, G. E. Structure and Catalytic Mechanism of L-Rhamnulose-1-Phosphate Aldolase. Biochemistry 2003, 42, 10560–10568. \href{https://doi.org/10.1021/bi0349266}{doi: 10.1021/bi0349266}.}
+\bibitemSI{48}{Banks, J.; Cane, D. E. Biosynthesis of Vitamin B6: Direct Identification of the Product of the PdxA-Catalyzed Oxidation of 4-Hydroxy-L-threonine-4-phosphate Using Electrospray Ionization Mass Spectrometry. Bioorg. Med. Chem. Lett. 2004, 14, 1633–1636. \href{https://doi.org/10.1016/j.bmcl.2004.01.065}{doi: 10.1016/j.bmcl.2004.01.065}.}
+\bibitemSI{49}{de la Sierra-Gallay, I. L.; Pellegrini, O.; Condon, C. Structural Basis for Substrate Binding, Cleavage and Allostery in the tRNA Maturase RNase Z. Nature 2005, 433, 657–661. \href{https://doi.org/10.1038/nature03284}{doi: 10.1038/nature03284}.}
+\clearpage\hypertarget{leaf66}{}\label{pgleaf66}
+\hypertarget{files}{}
+\pdfbookmark[0]{Supplementary files}{bfiles}
+\head{Supplementary files}
+\par\addvspace{10bp}{\bodyfont\textbf{Supplementary File 1.}\quad\href{run:Library.xlsx}{\underline{Library.xlsx}}\par Candidate sequences and EC annotations. The PDB sheet lists 1,263 structures and the AlphaFold sheet lists 2,635 models.\par}
+\par\addvspace{10bp}{\bodyfont\textbf{Supplementary File 2.}\quad\href{run:Proteins.xlsx}{\underline{Proteins.xlsx}}\par Protein identities, training protein functions and source organisms, activity labels and concentrations.\par}
+\par\addvspace{10bp}{\bodyfont\textbf{Supplementary File 3.}\quad\href{run:Assays.xlsx}{\underline{Assays.xlsx}}\par GC standards, T, R and S peak areas for each injection and paired assay results.\par}
+\par\addvspace{10bp}{\bodyfont\textbf{Supplementary File 4.}\quad\href{run:Features.xlsx}{\underline{Features.xlsx}}\par Unscaled descriptor matrix (128 proteins × 118 features).\par}
+\par\addvspace{10bp}{\bodyfont\textbf{Supplementary File 5.}\quad\href{run:Models.xlsx}{\underline{Models.xlsx}}\par Model configurations (1,440 per training set), Fig. 5 scores, predictions, ablation and activity associations for 128 proteins.\par}
+\par\addvspace{10bp}{\bodyfont\textbf{Supplementary File 6.}\quad\href{run:SI_code_data.zip}{\underline{SI\_code\_data.zip}}\par Analysis code, source data and LaTeX files.\par}
+\par\addvspace{10bp}{\bodyfont\textbf{Supplementary File 7.}\quad\href{run:GC_raw.zip}{\underline{GC\_raw.zip}}\par Original GC–FID acquisitions (270 files), file manifest and retention times for the 21 calibration standards.\par}
+\par\addvspace{10bp}{\bodyfont\textbf{Supplementary File 8.}\quad\href{run:GC_traces.pdf}{\underline{GC\_traces.pdf}}\par Indexed GC–FID chromatograms for all 270 acquisitions, including the 183 runs assigned to the 25 TestSet-1 proteins, blanks and standards.\par}
+\end{document}

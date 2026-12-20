@@ -1,0 +1,119 @@
+﻿Group,Category,Feature
+A,Local structure and metal coordination,CarbonCentroid_15A_Residues
+A,Local structure and metal coordination,Clean_3His
+A,Local structure and metal coordination,Coordination_Donors2.5A_Count
+A,Local structure and metal coordination,Coordination_Donors2.5A_N
+A,Local structure and metal coordination,Coordination_Donors2.5A_O
+A,Local structure and metal coordination,Coordination_Donors2.5A_S
+A,Local structure and metal coordination,Coordination_Donors3A_Count
+A,Local structure and metal coordination,Coordination_Donors3A_N
+A,Local structure and metal coordination,Coordination_Donors3A_O
+A,Local structure and metal coordination,Coordination_Donors3A_S
+A,Local structure and metal coordination,Coordination_FourthDonorDistance_A
+A,Local structure and metal coordination,Density_AtomsPerA3_5A
+A,Local structure and metal coordination,Density_AtomsPerA3_8A
+A,Local structure and metal coordination,Density_AtomsPerA3_10A
+A,Local structure and metal coordination,Density_AtomsPerA3_15A
+A,Local structure and metal coordination,Density_HeavyAtoms_5A
+A,Local structure and metal coordination,Density_HeavyAtoms_8A
+A,Local structure and metal coordination,Density_HeavyAtoms_10A
+A,Local structure and metal coordination,Density_HeavyAtoms_15A
+A,Local structure and metal coordination,Density_InterResidueContactsPerAtom_5A
+A,Local structure and metal coordination,Density_InterResidueContactsPerAtom_8A
+A,Local structure and metal coordination,Density_InterResidueContactsPerAtom_10A
+A,Local structure and metal coordination,Density_InterResidueContactsPerAtom_15A
+A,Local structure and metal coordination,Density_Residues_5A
+A,Local structure and metal coordination,Density_Residues_8A
+A,Local structure and metal coordination,Density_Residues_10A
+A,Local structure and metal coordination,Density_Residues_15A
+A,Local structure and metal coordination,dmkr50_core_similarity
+A,Local structure and metal coordination,dmkr50_distance_similarity
+A,Local structure and metal coordination,dmkr50_mixed_similarity
+A,Local structure and metal coordination,dmkr50_residue_similarity
+A,Local structure and metal coordination,HeavyAtom_15A_Residues
+A,Local structure and metal coordination,Interaction_DispersionContactProxy8A
+A,Local structure and metal coordination,Interaction_PolarContactCount8A
+A,Local structure and metal coordination,Interaction_VdWOverlapSquared8A_A2
+A,Local structure and metal coordination,kop1_shell2_similarity
+A,Local structure and metal coordination,Zn_5A_ResidueCount
+A,Local structure and metal coordination,Zn_His_D1_A
+A,Local structure and metal coordination,Zn_Shell5_Residues
+A,Local structure and metal coordination,Zn_Shell8_Residues
+B,Hydrophobicity and solvent exposure,Hydrophobicity_Eisenberg_Max_8A
+B,Hydrophobicity and solvent exposure,Hydrophobicity_Eisenberg_Mean_8A
+B,Hydrophobicity and solvent exposure,Hydrophobicity_Eisenberg_Mean_15A
+B,Hydrophobicity and solvent exposure,Hydrophobicity_Eisenberg_Min_8A
+B,Hydrophobicity and solvent exposure,Hydrophobicity_Eisenberg_Std_8A
+B,Hydrophobicity and solvent exposure,Hydrophobicity_Eisenberg_Std_15A
+B,Hydrophobicity and solvent exposure,Hydrophobicity_KD_Max_8A
+B,Hydrophobicity and solvent exposure,Hydrophobicity_KD_Mean_8A
+B,Hydrophobicity and solvent exposure,Hydrophobicity_KD_Mean_15A
+B,Hydrophobicity and solvent exposure,Hydrophobicity_KD_Min_8A
+B,Hydrophobicity and solvent exposure,Hydrophobicity_KD_Std_8A
+B,Hydrophobicity and solvent exposure,Hydrophobicity_KD_Std_15A
+B,Hydrophobicity and solvent exposure,Hydrophobicity_PositiveKDFraction_8A
+B,Hydrophobicity and solvent exposure,Hydrophobicity_PositiveKDFraction_15A
+B,Hydrophobicity and solvent exposure,Solvation_BuriedFraction_5A
+B,Hydrophobicity and solvent exposure,Solvation_BuriedFraction_8A
+B,Hydrophobicity and solvent exposure,Solvation_BuriedFraction_10A
+B,Hydrophobicity and solvent exposure,Solvation_BuriedFraction_15A
+B,Hydrophobicity and solvent exposure,Solvation_LocalSASA_5A_A2
+B,Hydrophobicity and solvent exposure,Solvation_LocalSASA_8A_A2
+B,Hydrophobicity and solvent exposure,Solvation_LocalSASA_10A_A2
+B,Hydrophobicity and solvent exposure,Solvation_LocalSASA_15A_A2
+B,Hydrophobicity and solvent exposure,Solvation_MeanRSA_5A
+B,Hydrophobicity and solvent exposure,Solvation_MeanRSA_8A
+B,Hydrophobicity and solvent exposure,Solvation_MeanRSA_10A
+B,Hydrophobicity and solvent exposure,Solvation_MeanRSA_15A
+B,Hydrophobicity and solvent exposure,SolvEnergy_HydrophobicBurialProxy_8A
+B,Hydrophobicity and solvent exposure,SolvEnergy_HydrophobicBurialProxy_15A
+B,Hydrophobicity and solvent exposure,zn_depth_A
+B,Hydrophobicity and solvent exposure,Zn_SASA_A2
+B,Hydrophobicity and solvent exposure,Zn_Shell5_Hydrophobic
+B,Hydrophobicity and solvent exposure,Zn_Shell5_Polar
+C,Acidic or basic residues and second coordination shell,AcidBase_ARG_Count_8A
+C,Acidic or basic residues and second coordination shell,AcidBase_ARG_Count_15A
+C,Acidic or basic residues and second coordination shell,AcidBase_ASP_Count_8A
+C,Acidic or basic residues and second coordination shell,AcidBase_ASP_Count_15A
+C,Acidic or basic residues and second coordination shell,AcidBase_BuriedIonizableFraction_8A
+C,Acidic or basic residues and second coordination shell,AcidBase_BuriedIonizableFraction_15A
+C,Acidic or basic residues and second coordination shell,AcidBase_GLU_Count_8A
+C,Acidic or basic residues and second coordination shell,AcidBase_GLU_Count_15A
+C,Acidic or basic residues and second coordination shell,AcidBase_HIS_Count_8A
+C,Acidic or basic residues and second coordination shell,AcidBase_HIS_Count_15A
+C,Acidic or basic residues and second coordination shell,AcidBase_IntrinsicPKaMean_8A
+C,Acidic or basic residues and second coordination shell,AcidBase_IntrinsicPKaMean_15A
+C,Acidic or basic residues and second coordination shell,AcidBase_IonizableCount_8A
+C,Acidic or basic residues and second coordination shell,AcidBase_IonizableCount_15A
+C,Acidic or basic residues and second coordination shell,AcidBase_LYS_Count_8A
+C,Acidic or basic residues and second coordination shell,AcidBase_LYS_Count_15A
+C,Acidic or basic residues and second coordination shell,SecondShell_Ionizable_Count
+C,Acidic or basic residues and second coordination shell,SecondShell_Ionizable_MeanRSA
+C,Acidic or basic residues and second coordination shell,SecondShell_Ionizable_WeightedRSA
+C,Acidic or basic residues and second coordination shell,Zn_Shell5_Acidic
+C,Acidic or basic residues and second coordination shell,Zn_Shell5_Basic
+D,Pockets and channels,caver_channel_count
+D,Pockets and channels,Fpocket_NearestAlphaSphere_A
+D,Pockets and channels,Fpocket_ZnSlice_ProjectedArea_A2
+D,Pockets and channels,Fpocket_ZnSlice_Vertices
+D,Pockets and channels,Pocket_AlphaSpheres
+D,Pockets and channels,Pocket_ApolarSASA_A2
+D,Pockets and channels,Pocket_Druggability
+D,Pockets and channels,Pocket_LocalFreeVolume8A_Probe1p4_A3
+D,Pockets and channels,Pocket_MinDistToZn_A
+D,Pockets and channels,Pocket_PolarSASA_A2
+D,Pockets and channels,Pocket_RayBestBottleneckProxy_A
+D,Pockets and channels,Pocket_RayOpenFraction_Probe0A
+D,Pockets and channels,Pocket_RayOpenFraction_Probe1.4A
+D,Pockets and channels,Pocket_TotalSASA_A2
+D,Pockets and channels,Pocket_Volume_A3
+E,Charge and electrostatics,Electrostatic_ReferenceChargeSum_8A
+E,Charge and electrostatics,Electrostatic_ReferenceChargeSum_15A
+E,Charge and electrostatics,Electrostatic_ZnFieldMagnitudeProxy_8A
+E,Charge and electrostatics,Electrostatic_ZnFieldMagnitudeProxy_15A
+E,Charge and electrostatics,Electrostatic_ZnPotentialProxy_8A
+E,Charge and electrostatics,Electrostatic_ZnPotentialProxy_15A
+E,Charge and electrostatics,nearest_negative_A
+E,Charge and electrostatics,net_charge_5A
+E,Charge and electrostatics,SolvEnergy_ChargeBurialPenaltyProxy_8A
+E,Charge and electrostatics,SolvEnergy_ChargeBurialPenaltyProxy_15A

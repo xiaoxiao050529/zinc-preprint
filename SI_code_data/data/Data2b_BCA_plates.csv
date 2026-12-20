@@ -1,0 +1,26 @@
+﻿date,sample,well,n_wells,A562,concentration_mg_mL,sample_SD_mg_mL,status
+2026-11-04,C5,—,3,0.368,0.830,0.007,within range
+2026-11-04,H2,—,3,0.141,0.035,0.011,below lowest nonzero standard
+2026-11-04,J9,—,3,0.208,0.271,0.026,within range
+2026-11-04,C2,—,3,1.041,3.189,0.156,within range
+2026-11-04,F4,—,3,0.833,2.459,0.037,within range
+2026-11-04,A3,—,3,0.452,1.126,0.020,within range
+2026-11-04,J7,—,3,0.435,1.065,0.033,within range
+2026-11-04,C-no IPTG,—,3,0.620,1.714,0.004,within range
+2026-11-12,C2,A7:A9,3,1.860,2.713,0.047,within range
+2026-11-12,A1,B7:B9,3,0.196,0.071,0.006,low estimate
+2026-11-12,V2,C7:C9,3,1.039,1.342,0.058,within range
+2026-11-12,C2-37,D7:D9,3,1.619,2.302,0.171,within range
+2026-11-12,U7,E7:E9,3,2.367,3.611,0.185,within range
+2026-11-12,U6,F7:F9,3,0.273,0.160,0.012,low estimate
+2026-11-12,V4,G7:G9,3,0.510,0.505,0.038,within range
+2026-11-12,J2,H7:H9,3,0.164,0.034,0.004,low estimate
+2026-11-12,J2 (front),A10:A11,2,0.202,0.078,0.032,low estimate
+2026-11-14,F3,A2,1,0.327,0.130,,low estimate
+2026-11-14,F1,B2,1,2.547,2.454,,within range
+2026-11-14,F6,C2,1,1.137,0.861,,within range
+2026-11-14,U5,D2,1,0.431,0.206,,low estimate
+2026-11-14,C2,E2,1,2.658,2.606,,within range
+2026-11-14,V3,F2,1,1.227,0.949,,within range
+2026-11-14,OC,G2,1,1.014,0.742,,within range
+2026-11-14,V1,H2,1,2.032,1.811,,within range

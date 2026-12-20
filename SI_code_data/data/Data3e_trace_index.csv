@@ -1,0 +1,26 @@
+﻿panel,original_SI_figure,workbook_row,injection_or_standard,file,date,apparent_yield_pct,abs_ee_pct,major_tentative,peak_qualifiers,archive_panel
+S3A,S14,,"Acetophenone (T), 0.53125 mM, 5.361 min",T-2.5-STA.gcd,,,,,,
+S3B,S15,,"(R)-1-Phenylethanol (E1), 0.5125 mM, 8.766 min",R-2.5-STA.gcd,,,,,,
+S3C,S16,,"(S)-1-Phenylethanol (E2), 0.5125 mM, 9.293 min",S-2.5-STA.gcd,,,,,,
+S4A,S17,98,C,C.gcd,2026-10-26,0,,,"R missing, S missing",
+S4B,S22,211,P-OC,20261113-xqc/P-OC.gcd,2026-11-15,0,,,"R missing, S missing",
+S4C,S19,111,P-C5,P-C5.gcd,2026-11-05,98.6427323747733,98.53552352356482,R,"T low, S low",
+S6K,S18,19,P-F2++,P-F2++.gcd,2026-10-28,73.8214158676059,83.06212318389748,S,R low,S5A
+S6A,S20,114,E-F4,E-F4.gcd,2026-11-05,54.7786874256665,9.772632154467708,S,,S5B
+S6R,S21,138,PP-H2,J9-PP.gcd,2026-11-06,61.9595535146751,96.63047027122381,R,S low,S5C
+S6S,S23,156,PP-C2,20261113-xqc/PP-C2.gcd,2026-11-15,18.848022732601,30.900256139939508,S,"R low, S low",S5D
+S6B,S24,147,E-A1,20261113-xqc/E-A1.gcd,2026-11-14,0.39801940922558804,,,"R low, S low",S5E
+S6L,S25,153,P-C2++,20261113-xqc/P-C2++.gcd,2026-11-15,7.04486889329851,59.99562815783598,S,"R low, S low",S5F
+S6C,S26,158,E-C4,20261113-xqc/E-C4.gcd,2026-11-15,0,,,"R missing, S missing",S5G
+S6M,S27,164,P-F1++,20261113-xqc/P-F1++.gcd,2026-11-16,2.04544748358019,9.104187510434574,S,"R low, S low",S5H
+S6D,S28,166,E-F3,20261113-xqc/E-F3.gcd,2026-11-15,0,,,"R missing, S missing",S5I
+S6N,S29,172,P-F6++,20261113-xqc/P-F6++.gcd,2026-11-16,1.8394365366162801,,,"R low, S low",S5J
+S6G,S30,174,P-J2,20261113-xqc/P-J2.gcd,2026-11-14,0,,,"R missing, S missing",S5K
+S6H,S31,178,P-J2E,20261113-xqc/P-J2E.gcd,2026-11-14,0,,,"R missing, S missing",S5L
+S6E,S32,181,E-U5,20261113-xqc/E-U5.gcd,2026-11-15,0.494236044977989,,,"R missing, S low",S5M
+S6I,S33,185,P-U6,20261113-xqc/P-U6.gcd,2026-11-14,0,,,"R missing, S missing",S5N
+S6O,S34,190,P-U7++,20261113-xqc/P-U7++.gcd,2026-11-15,1.08129280049995,,,"R low, S low",S5O
+S6F,S35,193,E-V1,20261113-xqc/E-V1.gcd,2026-11-15,0,,,"R missing, S missing",S5P
+S6J,S36,197,P-V2,20261113-xqc/P-V2.gcd,2026-11-14,0.12655057144071402,,,"R low, S low",S5Q
+S6P,S37,203,P-V3++,20261113-xqc/P-V3++.gcd,2026-11-15,1.4564498285274299,,,"R low, S low",S5R
+S6Q,S38,206,P-V4++,20261113-xqc/P-V4++.gcd,2026-11-15,1.6341999364167599,,,"R low, S low",S5S

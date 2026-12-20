@@ -1,0 +1,129 @@
+﻿Dataset,ID,Protein,Parent or design family,Reference,Parent EC,Endpoint,Value (%),Activity,DOI,Substrate(s) as reported,Reported values (%)
+Dataset-1,DMKR-1,Designed metallo-ketoreductase,Design I,—,—,Yield,55.0,Positive,10.1021/jacs.6c00732,acetophenone,55
+Dataset-1,DMKR-2,Designed metallo-ketoreductase,Design I,—,—,Yield,12.0,Positive,10.1021/jacs.6c00732,acetophenone,12
+Dataset-1,DMKR-3,Designed metallo-ketoreductase,Design II,—,—,Yield,2.0,Negative,10.1021/jacs.6c00732,acetophenone,2
+Dataset-1,DMKR-4,Designed metallo-ketoreductase,Design II,—,—,Yield,7.0,Negative,10.1021/jacs.6c00732,acetophenone,7
+Dataset-1,DMKR-5,Designed metallo-ketoreductase,Design II,—,—,Yield,2.0,Negative,10.1021/jacs.6c00732,acetophenone,2
+Dataset-1,DMKR-6,Designed metallo-ketoreductase,Design III,—,—,Yield,2.0,Negative,10.1021/jacs.6c00732,acetophenone,2
+Dataset-1,DMKR-7,Designed metallo-ketoreductase,Design VII,—,—,Yield,23.0,Positive,10.1021/jacs.6c00732,acetophenone,23
+Dataset-1,DMKR-8,Designed metallo-ketoreductase,Design VII,—,—,Yield,6.0,Negative,10.1021/jacs.6c00732,acetophenone,6
+Dataset-1,DMKR-9,Designed metallo-ketoreductase,Design VII,—,—,Yield,9.0,Negative,10.1021/jacs.6c00732,acetophenone,9
+Dataset-1,DMKR-10,Designed metallo-ketoreductase,Design VII,—,—,Yield,2.0,Negative,10.1021/jacs.6c00732,acetophenone,2
+Dataset-1,DMKR-11,Designed metallo-ketoreductase,Design VII,—,—,Yield,13.0,Positive,10.1021/jacs.6c00732,acetophenone,13
+Dataset-1,DMKR-12,Designed metallo-ketoreductase,Design VII,—,—,Yield,2.0,Negative,10.1021/jacs.6c00732,acetophenone,2
+Dataset-1,DMKR-13,Designed metallo-ketoreductase,Design VII,—,—,Yield,51.0,Positive,10.1021/jacs.6c00732,acetophenone,51
+Dataset-1,DMKR-14,Designed metallo-ketoreductase,Design VII,—,—,Yield,1.0,Negative,10.1021/jacs.6c00732,acetophenone,1
+Dataset-1,DMKR-15,Designed metallo-ketoreductase,Design VII,—,—,Yield,12.0,Positive,10.1021/jacs.6c00732,acetophenone,12
+Dataset-1,DMKR-16,Designed metallo-ketoreductase,Design IV,—,—,Yield,3.0,Negative,10.1021/jacs.6c00732,acetophenone,3
+Dataset-1,DMKR-17,Designed metallo-ketoreductase,Design V,—,—,Yield,2.0,Negative,10.1021/jacs.6c00732,acetophenone,2
+Dataset-1,DMKR-18,Designed metallo-ketoreductase,Design V,—,—,Yield,1.0,Negative,10.1021/jacs.6c00732,acetophenone,1
+Dataset-1,DMKR-19,Designed metallo-ketoreductase,Design V,—,—,Yield,2.0,Negative,10.1021/jacs.6c00732,acetophenone,2
+Dataset-1,DMKR-20,Designed metallo-ketoreductase,Design V,—,—,Yield,1.0,Negative,10.1021/jacs.6c00732,acetophenone,1
+Dataset-1,DMKR-21,Designed metallo-ketoreductase,Design V,—,—,Yield,2.0,Negative,10.1021/jacs.6c00732,acetophenone,2
+Dataset-1,DMKR-22,Designed metallo-ketoreductase,Design V,—,—,Yield,4.0,Negative,10.1021/jacs.6c00732,acetophenone,4
+Dataset-1,DMKR-23,Designed metallo-ketoreductase,Design V,—,—,Yield,1.0,Negative,10.1021/jacs.6c00732,acetophenone,1
+Dataset-1,DMKR-24,Designed metallo-ketoreductase,Design VI,—,—,Yield,1.0,Negative,10.1021/jacs.6c00732,acetophenone,1
+Dataset-1,DMKR-25,Designed metallo-ketoreductase,Design VII,—,—,Yield,1.0,Negative,10.1021/jacs.6c00732,acetophenone,1
+Dataset-1,DMKR-26,Designed metallo-ketoreductase,Design VII,—,—,Yield,5.0,Negative,10.1021/jacs.6c00732,acetophenone,5
+Dataset-1,DMKR-27,Designed metallo-ketoreductase,Design VII,—,—,Yield,3.0,Negative,10.1021/jacs.6c00732,acetophenone,3
+Dataset-1,DMKR-28,Designed metallo-ketoreductase,Design VII,—,—,Yield,2.0,Negative,10.1021/jacs.6c00732,acetophenone,2
+Dataset-1,DMKR-29,Designed metallo-ketoreductase,Design VII,—,—,Yield,3.0,Negative,10.1021/jacs.6c00732,acetophenone,3
+Dataset-1,DMKR-30,Designed metallo-ketoreductase,Design VII,—,—,Yield,24.0,Positive,10.1021/jacs.6c00732,acetophenone,24
+Dataset-1,DMKR-31,Designed metallo-ketoreductase,Design VII,—,—,Yield,5.0,Negative,10.1021/jacs.6c00732,acetophenone,5
+Dataset-1,DMKR-32,Designed metallo-ketoreductase,Design VII,—,—,Yield,6.0,Negative,10.1021/jacs.6c00732,acetophenone,6
+Dataset-1,DMKR-33,Designed metallo-ketoreductase,Design VII,—,—,Yield,6.0,Negative,10.1021/jacs.6c00732,acetophenone,6
+Dataset-1,DMKR-34,Designed metallo-ketoreductase,Design VII,—,—,Yield,2.0,Negative,10.1021/jacs.6c00732,acetophenone,2
+Dataset-1,DMKR-35,Designed metallo-ketoreductase,Design VII,—,—,Yield,11.0,Positive,10.1021/jacs.6c00732,acetophenone,11
+Dataset-1,DMKR-36,Designed metallo-ketoreductase,Design VII,—,—,Yield,1.0,Negative,10.1021/jacs.6c00732,acetophenone,1
+Dataset-1,DMKR-37,Designed metallo-ketoreductase,Design VII,—,—,Yield,1.0,Negative,10.1021/jacs.6c00732,acetophenone,1
+Dataset-1,DMKR-38,Designed metallo-ketoreductase,Design VII,—,—,Yield,1.0,Negative,10.1021/jacs.6c00732,acetophenone,1
+Dataset-1,DMKR-39,Designed metallo-ketoreductase,Design VII,—,—,Yield,1.0,Negative,10.1021/jacs.6c00732,acetophenone,1
+Dataset-1,DMKR-40,Designed metallo-ketoreductase,Design VII,—,—,Yield,7.0,Negative,10.1021/jacs.6c00732,acetophenone,7
+Dataset-1,DMKR-41,Designed metallo-ketoreductase,Design VII,—,—,Yield,1.0,Negative,10.1021/jacs.6c00732,acetophenone,1
+Dataset-1,DMKR-42,Designed metallo-ketoreductase,Design VII,—,—,Yield,29.0,Positive,10.1021/jacs.6c00732,acetophenone,29
+Dataset-1,DMKR-43,Designed metallo-ketoreductase,Design VII,—,—,Yield,1.0,Negative,10.1021/jacs.6c00732,acetophenone,1
+Dataset-1,DMKR-44,Designed metallo-ketoreductase,Design VII,—,—,Yield,9.0,Negative,10.1021/jacs.6c00732,acetophenone,9
+Dataset-1,DMKR-45,Designed metallo-ketoreductase,Design VII,—,—,Yield,1.0,Negative,10.1021/jacs.6c00732,acetophenone,1
+Dataset-1,DMKR-46,Designed metallo-ketoreductase,Design VII,—,—,Yield,26.0,Positive,10.1021/jacs.6c00732,acetophenone,26
+Dataset-1,DMKR-47,Designed metallo-ketoreductase,Design VII,—,—,Yield,1.0,Negative,10.1021/jacs.6c00732,acetophenone,1
+Dataset-1,DMKR-48,Designed metallo-ketoreductase,Design VII,—,—,Yield,19.0,Positive,10.1021/jacs.6c00732,acetophenone,19
+Dataset-1,DMKR-49,Designed metallo-ketoreductase,Design VII,—,—,Yield,28.0,Positive,10.1021/jacs.6c00732,acetophenone,28
+Dataset-1,DMKR-50,Designed metallo-ketoreductase,Design VII,—,—,Yield,83.0,Positive,10.1021/jacs.6c00732,acetophenone,83
+Dataset-1,DMKR-51,Designed metallo-ketoreductase,Design VII,—,—,Yield,19.0,Positive,10.1021/jacs.6c00732,acetophenone,19
+Dataset-1,DMKR-52,Designed metallo-ketoreductase,Design VII,—,—,Yield,2.0,Negative,10.1021/jacs.6c00732,acetophenone,2
+Dataset-2,3D92,Carbonic anhydrase II,hCAII,P00918,4.2.1.1,Yield / conversion,>99,Positive,10.1002/anie.202407111;10.1038/s41557-020-00633-7;10.1126/sciadv.aeg3025,"4-acetylpyridine | 1-phenylbutane-1,3-dione | 1-phenylpropane-1,2-dione | 2-heptanone | 3-octanone | 2,5-octanedione | acetophenone | 4-chloroacetophenone | 4-bromoacetophenone | 2-acetylnaphthalene | 2-prime-bromoacetophenone (ortho aryl Br) | 1a","99, 78, >99, 95, 93, >99, 65, 94, 89, 81, 51, 97, 66, 23"
+Dataset-2,3MDZ,Carbonic anhydrase VII,hCAVII,P43166,4.2.1.1,Yield,67.0,Positive,10.1038/s41557-020-00633-7,4-acetylpyridine,67
+Dataset-2,3D0N,Carbonic anhydrase XIII,hCAXIII,Q8N1Q1,4.2.1.1,Yield,21.0,Positive,10.1038/s41557-020-00633-7,4-acetylpyridine,21
+Dataset-2,1YKF,Secondary alcohol dehydrogenase,TbSADH,P14941,1.1.1.80,Yield / conversion,>99,Positive,10.1021/acs.orglett.2c01547;10.1039/C8SC02371A;10.1186/s40643-019-0253-9,rac4-(4-fluorophenyl)but-3-yn-2-ol1a | 4-phenyl-2-butanone | phenyl(pyridin-2-yl)methanone | (3-chlorophenyl)(pyridin-2-yl)methanone | 4-chlorobenzophenone | 1-hydroxybutan-2-one | 4-hydroxybutan-2-one | pentan-2-one | acetophenone | 4-chloroacetophenone | 2-acetylpyridine,"77, 76, 67, 57, 71, 58, 98, 16, 41, >99, 13, 85, 68"
+Dataset-2,3JV7,Alcohol dehydrogenase A,RrADH-A,3JV7,1.1.1.1,Yield / conversion,>99,Positive,10.1002/adsc.202000536;10.1002/adsc.202400460;10.1002/cssc.71108;10.1021/acs.orglett.5c05184;10.1021/jo400962c;10.3389/fmicb.2021.684640,"(R)-4aa nitroketone; structure-name unparsed | (S)-4aa nitroketone; structure-name unparsed | acetophenone | R-CO-CH2-CN; R=3-chlorophenyl; code=2e | R-CO-CH2-CN; R=3-trifluoromethylphenyl; code=2j | 2-bromo-1-(4-fluorophenyl)ethan-1-one | 2-bromo-1-(3-fluorophenyl)ethan-1-one | 2-fluoro-1-phenylethan-1-one | 2-fluoro-1-(4-fluorophenyl)ethan-1-one | 2-fluoro-1-(4-chlorophenyl)ethan-1-one | 2-fluoro-1-(4-bromophenyl)ethan-1-one | 2-fluoro-1-(4-iodophenyl)ethan-1-one | 2-fluoro-1-(4-methylphenyl)ethan-1-one | 2-fluoro-1-(4-methoxyphenyl)ethan-1-one | 2-fluoro-1-(4-nitrophenyl)ethan-1-one | 2-fluoro-1-(3-fluorophenyl)ethan-1-one | 2-fluoro-1-(3-chlorophenyl)ethan-1-one | 2-fluoro-1-(3-methoxyphenyl)ethan-1-one | 2-fluoro-1-(3-nitrophenyl)ethan-1-one | 2,2-difluoro-1-phenylethan-1-one | 2,2,2-trifluoro-1-phenylethan-1-one","45, 62, 78, 66, 52, 80, 60, 87, 89, 94, 75, 40, 67, 88, 94, >99, 70, 61"
+Dataset-2,GcAPRD_F56I_W288A,Acetophenone reductase,GcAPRD,6ISV,—,Yield,96.0,Positive,10.1007/s00253-024-13375-0;10.1007/s00253-026-13717-0,benzophenone | 3-methylbenzophenone | 3-chlorobenzophenone | 2-(4'-methylbenzoyl)pyridine | 2-(4'-chlorobenzoyl)pyridine | 12a | 14a | 17a | 3-fluorobenzophenone | 4-fluorobenzophenone,"83, 96, 92, 80, 93, 73, 76, 68, 68"
+Dataset-2,GcAPRD_W288A,Acetophenone reductase,GcAPRD,6ISV,—,Yield,85.0,Positive,10.1007/s00253-024-13375-0;10.1007/s00253-026-13717-0,benzophenone | 12a | 3-methylbenzophenone | 4-methylbenzophenone | 3-bromobenzophenone | 3-chlorobenzophenone | 4-chlorobenzophenone | 3-fluorobenzophenone,"80, 76, 72, 85, 25, 66, 79, 50, 59, 17, 45, 61"
+Dataset-2,TbSADH_A85G_I86A,Secondary alcohol dehydrogenase,TbSADH,P14941,1.1.1.80,Conversion,>99,Positive,10.1186/s40643-019-0253-9,(4-chlorophenyl)(pyridin-2-yl)methanone | phenyl(pyridin-2-yl)methanone | 4-chlorobenzophenone | 4-nitrobenzophenone | 1-hydroxybutan-2-one | 4-hydroxybutan-2-one | pentan-2-one | acetophenone | 4-chloroacetophenone | 2-acetylpyridine,"76, 49, 42, 38, >99, 15, 94, 98"
+Dataset-2,TbSADH_A85G_I86A_C295A,Secondary alcohol dehydrogenase,TbSADH,P14941,1.1.1.80,Conversion,99.0,Positive,10.1186/s40643-019-0253-9,(4-chlorophenyl)(pyridin-2-yl)methanone | phenyl(pyridin-2-yl)methanone | (2-methylphenyl)(pyridin-2-yl)methanone | (4-methylphenyl)(pyridin-2-yl)methanone | (4-methoxyphenyl)(pyridin-2-yl)methanone | 4-chlorobenzophenone | 4-nitrobenzophenone | 1-hydroxybutan-2-one | 4-hydroxybutan-2-one | pentan-2-one | acetophenone | 4-chloroacetophenone | 2-acetylpyridine,"93, 49, 35, 11, 34, 95, 98, 12, 83, 78, 99"
+Dataset-2,TbSADH_A85G_I86A_Q101A,Secondary alcohol dehydrogenase,TbSADH,P14941,1.1.1.80,Conversion,>99,Positive,10.1186/s40643-019-0253-9,(4-chlorophenyl)(pyridin-2-yl)methanone | 4-nitrobenzophenone | 1-hydroxybutan-2-one | 4-hydroxybutan-2-one | pentan-2-one | acetophenone | 2-acetylpyridine,"98, >99, 14, 44"
+Dataset-2,4C4O,Secondary alcohol dehydrogenase,CpSADH / CPCR2,4C4O,1.1.1.1,Conversion,97.1,Positive,10.1271/bbb.66.481,ethyl4-chloroacetoacetate,"13.8, 97.1, 66.4, 71.9, 78.8, 62.4, 91.7, 95.2"
+Dataset-2,TbSADH_A85G,Secondary alcohol dehydrogenase,TbSADH,P14941,1.1.1.80,Conversion,6.0,Negative,10.1186/s40643-019-0253-9,(4-chlorophenyl)(pyridin-2-yl)methanone,6
+Dataset-2,TbSADH_A85G_I86A_C295S,Secondary alcohol dehydrogenase,TbSADH,P14941,1.1.1.80,Conversion,86.0,Positive,10.1186/s40643-019-0253-9,(4-chlorophenyl)(pyridin-2-yl)methanone,86
+Dataset-2,TbSADH_A85G_I86A_L294A,Secondary alcohol dehydrogenase,TbSADH,P14941,1.1.1.80,Conversion,38.0,Positive,10.1186/s40643-019-0253-9,(4-chlorophenyl)(pyridin-2-yl)methanone,38
+Dataset-2,TbSADH_A85G_I86A_L294S,Secondary alcohol dehydrogenase,TbSADH,P14941,1.1.1.80,Conversion,28.0,Positive,10.1186/s40643-019-0253-9,(4-chlorophenyl)(pyridin-2-yl)methanone,28
+Dataset-2,TbSADH_A85G_I86A_Q101S,Secondary alcohol dehydrogenase,TbSADH,P14941,1.1.1.80,Conversion,79.0,Positive,10.1186/s40643-019-0253-9,(4-chlorophenyl)(pyridin-2-yl)methanone,79
+Dataset-2,TbSADH_A85G_I86A_W110A,Secondary alcohol dehydrogenase,TbSADH,P14941,1.1.1.80,Conversion,42.0,Positive,10.1186/s40643-019-0253-9,(4-chlorophenyl)(pyridin-2-yl)methanone,42
+Dataset-2,TbSADH_A85G_I86A_W110S,Secondary alcohol dehydrogenase,TbSADH,P14941,1.1.1.80,Conversion,17.0,Positive,10.1186/s40643-019-0253-9,(4-chlorophenyl)(pyridin-2-yl)methanone,17
+Dataset-2,TbSADH_I86A,Secondary alcohol dehydrogenase,TbSADH,P14941,1.1.1.80,Conversion,13.0,Positive,10.1186/s40643-019-0253-9,(4-chlorophenyl)(pyridin-2-yl)methanone,13
+Dataset-2,6IE0,"(R,R)-Butanediol dehydrogenase",BsBDHA,6IE0,1.1.1.4,Yield / conversion,99.0,Positive,10.1016/j.jbiotec.2016.12.016,2-hydroxyacetophenone,"99, 99"
+Dataset-2,GcAPRD_F56A_W288A,Acetophenone reductase,GcAPRD,6ISV,—,Yield,83.0,Positive,10.1007/s00253-024-13375-0,12a | 14a | 17a,"54, 83, 33"
+Dataset-2,SsADH_1R37,Alcohol dehydrogenase,SsADH,1R37,1.1.1.1,Yield,9.6,Negative,10.1186/s12934-018-1036-2,3 | 8 | 6,"0.8, 9.6, 2.98"
+Dataset-2,hCAII_ILKW,Carbonic anhydrase II,hCAII,P00918,4.2.1.1,Yield,0.0,Negative,10.1038/s41557-020-00633-7,acetophenone,0
+Dataset-2,hCAII_IVVW,Carbonic anhydrase II,hCAII,P00918,4.2.1.1,Yield,1.5,Negative,10.1038/s41557-020-00633-7,acetophenone,1.5
+Dataset-2,hCAII_LIVW,Carbonic anhydrase II,hCAII,P00918,4.2.1.1,Yield,0.0,Negative,10.1038/s41557-020-00633-7,acetophenone,0
+Dataset-2,hCAII_LLVW,Carbonic anhydrase II,hCAII,P00918,4.2.1.1,Yield,0.0,Negative,10.1038/s41557-020-00633-7,acetophenone,0
+Dataset-2,hCAII_VIIW,Carbonic anhydrase II,hCAII,P00918,4.2.1.1,Yield,6.0,Negative,10.1038/s41557-020-00633-7,acetophenone,6
+Dataset-2,hCAII_VVKL,Carbonic anhydrase II,hCAII,P00918,4.2.1.1,Yield,0.0,Negative,10.1038/s41557-020-00633-7,acetophenone,0
+Dataset-2,CpCR_WT,Carbonyl reductase,CpCR,3WLE,1.1.1.1,Conversion,28.0,Positive,10.1016/j.mcat.2024.114057,N-Boc-pyrrolidone,28
+Dataset-2,CpCR_L34A,Carbonyl reductase,CpCR,3WLE,1.1.1.1,Conversion,35.0,Positive,10.1016/j.mcat.2024.114057,N-Boc-pyrrolidone,35
+Dataset-2,CpCR_L34A_W116A,Carbonyl reductase,CpCR,3WLE,1.1.1.1,Conversion,99.0,Positive,10.1016/j.mcat.2024.114057,N-Boc-pyrrolidone,99
+Dataset-2,CpCR_L34A_W116C,Carbonyl reductase,CpCR,3WLE,1.1.1.1,Conversion,30.0,Positive,10.1016/j.mcat.2024.114057,N-Boc-pyrrolidone,30
+Dataset-2,CpCR_L34A_W116D,Carbonyl reductase,CpCR,3WLE,1.1.1.1,Conversion,28.0,Positive,10.1016/j.mcat.2024.114057,N-Boc-pyrrolidone,28
+Dataset-2,CpCR_L34A_W116N,Carbonyl reductase,CpCR,3WLE,1.1.1.1,Conversion,10.0,Positive,10.1016/j.mcat.2024.114057,N-Boc-pyrrolidone,10
+Dataset-2,CpCR_L34A_W116T,Carbonyl reductase,CpCR,3WLE,1.1.1.1,Conversion,26.0,Positive,10.1016/j.mcat.2024.114057,N-Boc-pyrrolidone,26
+Dataset-2,CpCR_L34A_L262A,Carbonyl reductase,CpCR,3WLE,1.1.1.1,Conversion,43.0,Positive,10.1016/j.mcat.2024.114057,N-Boc-pyrrolidone,43
+Dataset-2,CpCR_L34A_L262G,Carbonyl reductase,CpCR,3WLE,1.1.1.1,Conversion,12.0,Positive,10.1016/j.mcat.2024.114057,N-Boc-pyrrolidone,12
+Dataset-2,CpCR_L34A_L262H,Carbonyl reductase,CpCR,3WLE,1.1.1.1,Conversion,5.0,Negative,10.1016/j.mcat.2024.114057,N-Boc-pyrrolidone,5
+Dataset-2,CpCR_L34A_F285C,Carbonyl reductase,CpCR,3WLE,1.1.1.1,Conversion,20.0,Positive,10.1016/j.mcat.2024.114057,N-Boc-pyrrolidone,20
+Dataset-2,CpCR_L34A_W286S,Carbonyl reductase,CpCR,3WLE,1.1.1.1,Conversion,30.0,Positive,10.1016/j.mcat.2024.114057,N-Boc-pyrrolidone,30
+Dataset-2,CpCR_L34A_F285C_W286S,Carbonyl reductase,CpCR,3WLE,1.1.1.1,Conversion,35.0,Positive,10.1016/j.mcat.2024.114057,N-Boc-pyrrolidone,35
+Dataset-2,CpCR_L34A_W116T_F285C_W286S,Carbonyl reductase,CpCR,3WLE,1.1.1.1,Conversion,39.0,Positive,10.1016/j.mcat.2024.114057,N-Boc-pyrrolidone,39
+Dataset-2,CpCR_L34A_F285A_W286A,Carbonyl reductase,CpCR,3WLE,1.1.1.1,Conversion,8.0,Negative,10.1016/j.mcat.2024.114057,N-Boc-pyrrolidone,8
+Dataset-2,CpCR_L34A_W116V,Carbonyl reductase,CpCR,3WLE,1.1.1.1,Conversion,33.0,Positive,10.1016/j.mcat.2024.114057,N-Boc-pyrrolidone,33
+Dataset-2,CpCR_L34A_L262W,Carbonyl reductase,CpCR,3WLE,1.1.1.1,Conversion,12.0,Positive,10.1016/j.mcat.2024.114057,N-Boc-pyrrolidone,12
+Dataset-2,hCAII_VFFW,Carbonic anhydrase II,hCAII,P00918,4.2.1.1,Yield,0.0,Negative,10.1038/s41557-020-00633-7,acetophenone,0
+Dataset-2,hCAII_ILFK,Carbonic anhydrase II,hCAII,P00918,4.2.1.1,Yield,0.0,Negative,10.1038/s41557-020-00633-7,acetophenone,0
+Dataset-2,hCAII_IFFK,Carbonic anhydrase II,hCAII,P00918,4.2.1.1,Yield,0.0,Negative,10.1038/s41557-020-00633-7,acetophenone,0
+Dataset-2,hCAII_LVFR,Carbonic anhydrase II,hCAII,P00918,4.2.1.1,Yield,0.0,Negative,10.1038/s41557-020-00633-7,acetophenone,0
+Dataset-2,KRED39,Secondary-alcohol dehydrogenase,KRED39,Q2MJT8,1.1.1.2,Derived yield,14.0,Positive,10.1002/cctc.202001871,6a,14
+Dataset-2,KRED37,Alcohol dehydrogenase,KRED37,Q6YBW1,1.1.1.1,Derived yield,45.0,Positive,10.1002/cctc.202001871,5a,45
+TestSet-1,9LIN,"dGCA1 (L83A), positive control",9LIN,9LIN_1,—,Apparent yield,100.0,Positive,,Acetophenone,
+TestSet-1,1M65,Probable phosphatase YcdX,1M65,P75914,3.1.3.-,Apparent yield,100.0,Positive,,Acetophenone,
+TestSet-1,1KOP,Carbonic anhydrase,1KOP,Q50940,4.2.1.1,Apparent yield,73.8214158676059,Positive,,Acetophenone,
+TestSet-1,Q04RQ6,Hydroxyacylglutathione hydrolase,Q04RQ6,Q04RQ6,3.1.2.6,Apparent yield,61.9595535146751,Positive,,Acetophenone,
+TestSet-1,1JDI,L-Ribulose-5-phosphate 4-epimerase AraD,1JDI,P08203,5.1.3.4,Apparent yield,18.848022732601,Positive,,Acetophenone,
+TestSet-1,9DGH,Rhamnulose-1-phosphate aldolase,9DGH,P32169,4.1.2.19,Apparent yield,29.325282543416698,Positive,,Acetophenone,
+TestSet-1,1PS6,4-Hydroxythreonine-4-phosphate dehydrogenase,1PS6,P19624,1.1.1.262,Apparent yield,16.8830314721429,Positive,,Acetophenone,
+TestSet-1,Q49744,Putative ribonuclease Z,Q49744,Q49744,3.1.26.11,Apparent yield,9.88404492834317,Positive,,Acetophenone,
+TestSet-1,3LUO,Peptidyl-prolyl cis-trans isomerase,3LUO,Q5SLE7,5.2.1.8,Apparent yield,7.251705827687201,Negative,,Acetophenone,
+TestSet-1,3FUA,L-Fuculose-1-phosphate aldolase,3FUA,P0AB87,4.1.2.17,Apparent yield,6.95333445928275,Negative,,Acetophenone,
+TestSet-1,1QX0,TrwC,1QX0,Q47673,—,Apparent yield,6.34930813431979,Negative,,Acetophenone,
+TestSet-1,4E5V,ThuA domain-containing protein,4E5V,A0ABW9S8I0,—,Apparent yield,6.2376732487555,Negative,,Acetophenone,
+TestSet-1,2PEB,DOPA-dioxygenase-like protein,2PEB,B2J3V7,—,Apparent yield,5.939983611999001,Negative,,Acetophenone,
+TestSet-1,2FQP,Cupin type-2 domain-containing protein,2FQP,Q7VWF8,—,Apparent yield,3.05424642096912,Negative,,Acetophenone,
+TestSet-1,1B57,Class II fructose-bisphosphate aldolase,1B57,P0AB71,4.1.2.13,Apparent yield,2.85173960887405,Negative,,Acetophenone,
+TestSet-1,2P6Y,PPC domain-containing protein,2P6Y,Q9KM02,—,Apparent yield,2.25213538145702,Negative,,Acetophenone,
+TestSet-1,Q21A54,Phosphate propanoyltransferase,Q21A54,Q21A54,2.3.1.222,Apparent yield,1.8882415334251699,Negative,,Acetophenone,
+TestSet-1,6J4C,Cupin superfamily protein,6J4C,A0ABQ3RSN6,—,Apparent yield,1.8394365366162801,Negative,,Acetophenone,
+TestSet-1,7Y7O,Endoribonuclease YbeY,7Y7O,P67136,3.1.-.-,Apparent yield,1.78156865301487,Negative,,Acetophenone,
+TestSet-1,1TXL,Metal-binding protein ZinT (YodA),1TXL,P76344,—,Apparent yield,0.8140034728566149,Negative,,Acetophenone,
+TestSet-1,6Z2D,O-glycan protease,6Z2D,B2UR60,—,Apparent yield,0.494236044977989,Negative,,Acetophenone,
+TestSet-1,Q9WYK8,Phosphate propanoyltransferase,Q9WYK8,Q9WYK8,2.3.1.222,Apparent yield,0.39801940922558804,Negative,,Acetophenone,
+TestSet-1,3H3E,Metallo-β-lactamase domain-containing protein,3H3E,Q9X207,—,Apparent yield,0.12655057144071402,Negative,,Acetophenone,
+TestSet-1,7U5Q,GntR family transcriptional regulator,7U5Q,C0RLW1,—,Apparent yield,0.0,Negative,,Acetophenone,
+TestSet-1,1PQ4,Periplasmic zinc-binding protein of an ABC transporter,1PQ4,P73085,—,Apparent yield,0.0,Negative,,Acetophenone,
